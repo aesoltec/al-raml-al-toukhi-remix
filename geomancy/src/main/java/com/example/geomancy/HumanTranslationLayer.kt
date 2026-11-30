@@ -62,13 +62,79 @@ object HumanTranslationLayer {
   }
 
   // ============================================================================
-  // VERDICT FINAL
+  // HUMANIZE — traduction de texte technique en langage pédagogique
   // ============================================================================
 
   /**
-   * Génère le verdict final avec autorité et bienveillance.
-   * Le Juge parle — pas de conditionnel, pas d'hésitation.
+   * Transforme un texte technique en texte naturel et humain.
+   * Remplace les formulations algorithmiques par des images, des analogies,
+   * des phrases courtes et affirmatives.
    */
+  fun humanize(text: String): String {
+    var result = unifyTerms(text)
+
+    // Remplacements de formulations techniques par des formulations pédagogiques
+    val replacements = mapOf(
+      "Le Juge (M15)" to "Le Juge Suprême",
+      "synthétise le Témoin droit" to "rassemble le Témoin droit",
+      "et le Témoin gauche" to "et le Témoin gauche pour donner son verdict",
+      "Orientation faste sous" to "Bonne nouvelle : le Juge",
+      "Épreuve ou mise en garde sous" to "Attention : le Juge",
+      "Sentence équilibrée / conditionnelle sous" to "Le Juge rend un verdict mesuré sous",
+      "est Entrante : elle ramène" to "est Entrante : elle ouvre le chemin vers",
+      "est Sortante : elle favorise le dégagement" to "est Sortante : elle invite au lâcher-prise",
+      "est Fixe : la situation tend à s'installer durablement." to "est Fixe : la situation se pose, stable et solide.",
+      "est Mobile : évolution rapide et conditions changeantes." to "est Mobile : le mouvement est là, restez attentif.",
+      "Le Consultant (M1)" to "Vous, le consultant",
+      "reste localisé en Maison 1 : autonomie et recentrage." to "reste chez vous, en Maison 1 : c'est le moment de vous recentrer sur vous-même.",
+      "se déplace en" to "se déplace vers",
+      "Lien direct : le consultant rejoint la Maison" to "Lien direct : vous allez vers la Maison",
+      "Le Significateur (M" to "Le significateur de votre question (M",
+      "apparaît aussi en Maison 1 : l'objet de la quête vient au-devant du consultant." to "apparaît aussi en Maison 1 : ce que vous cherchez vient vers vous.",
+      "résonne également en" to "résonne également en",
+      "L'objet de la quête vient au-devant du consultant." to "Ce que vous cherchez vient vers vous.",
+      "demeure uniquement en Maison" to "demeure sereinement en Maison",
+      "sans se disperser." to "sans se disperser.",
+      "Soutenu (Muʾayyad)" to "Soutenu",
+      "entouré de figures fastes qui renforcent la stabilité." to "entouré de figures bienveillantes qui vous soutiennent.",
+      "Assiégé (Maḥṣūr)" to "Assiégé",
+      "encadré par des figures défavorables, appelant à la prudence." to "encadré par des figures lourdes — soyez prudent.",
+      "Compagnie partagée (Mujāwara)" to "Compagnie partagée",
+      "des influences voisines mixtes tempèrent les extrêmes." to "des influences voisines se mêlent — à vous de discerner.",
+      "Résonance forte : l'heure planétaire choisie" to "Résonance forte : l'heure planétaire",
+      "correspond à une figure maîtresse du thème, renforçant la clarté." to "correspond à une figure clé du thème : tout est clair.",
+      "Décalage planétaire : tirage effectué sous" to "Décalage planétaire : vous tirez sous",
+      "tandis que le Juge dépend de" to "tandis que le Juge dépend de",
+      "Al-Toukhi conseille d'agir le" to "Al-Toukhi conseille d'agir le",
+      "ou à l'heure de" to "ou à l'heure de",
+      "Tempérament du consultant :" to "Votre tempérament :",
+      "atmosphère dominante du thème :" to "L'atmosphère du thème :",
+      "Juge" to "Le Juge",
+      "Médite sur" to "Méditez sur",
+      "le verdict final." to "le verdict final est rendu.",
+      "Le sable vous bénit et vous accompagne sur votre chemin." to "Le sable vous bénit et vous accompagne.",
+      "Le sable vous protège en vous prévenant." to "Le sable vous protège en vous prévenant.",
+      "votre esprit est occupé par" to "votre esprit est occupé par",
+      "Le sable ne juge pas ; il éclaire." to "Le sable ne juge pas : il éclaire.",
+      "pour que vous puissiez agir avec lucidité et confiance." to "pour que vous puissiez agir avec lucidité.",
+    )
+
+    replacements.forEach { (old, new) ->
+      result = result.replace(old, new)
+    }
+
+    // Simplifier les phrases trop longues
+    result = result.replace("et que", "et")
+    result = result.replace("de sorte que", ", donc")
+    result = result.replace("afin que", "pour que")
+
+    return result
+  }
+
+  // ============================================================================
+  // VERDICT FINAL
+  // ============================================================================
+
   fun verdictMessage(judgeFigure: String, isFavorable: Boolean, isDraw: Boolean = false): String {
     return when {
       isDraw -> {
@@ -97,9 +163,6 @@ object HumanTranslationLayer {
   // LECTURE GÉNÉRALE D'UNE MAISON
   // ============================================================================
 
-  /**
-   * Interprète une figure dans une maison donnée, de manière naturelle et imagée.
-   */
   fun generalPrediction(
     figureName: String,
     arabicName: String,
@@ -126,10 +189,6 @@ object HumanTranslationLayer {
   // DAMIR (INTENTION CACHÉE)
   // ============================================================================
 
-  /**
-   * Révèle la pensée secrète du consultant avec douceur et profondeur.
-   * Le Damir est le cœur de la consultation — ce que le consultant ne dit pas encore.
-   */
   fun damirPrediction(
     dominantElement: String,
     unspokenFocus: String,
@@ -142,9 +201,6 @@ object HumanTranslationLayer {
       "pour que vous puissiez agir avec lucidité et confiance."
   }
 
-  /**
-   * Version approfondie du Damir avec domaine, figure et état émotionnel.
-   */
   fun damirDeepMessage(domain: String, figureName: String, emotionalState: String): String {
     return "Le sable révèle votre intention cachée. " +
       "Domaine préoccupant : $domain. " +
@@ -158,15 +214,7 @@ object HumanTranslationLayer {
   // MÉTROLOGIE
   // ============================================================================
 
-  /**
-   * Rend les calculs métrologiques vivants et compréhensibles.
-   * Les nombres deviennent des mesures concrètes.
-   */
-  fun metrologyPrediction(
-    type: String,
-    value: Int,
-    unit: String,
-  ): String {
+  fun metrologyPrediction(type: String, value: Int, unit: String): String {
     return "Le sable vous donne une indication précieuse : $type est d'environ $value $unit. " +
       "Cette mesure vient de la figure qui gouverne la maison concernée, " +
       "comme un compas qui oriente le navigateur. " +
@@ -178,13 +226,7 @@ object HumanTranslationLayer {
   // MÉTÉO
   // ============================================================================
 
-  /**
-   * Parle du temps à venir comme un sage qui lit le ciel.
-   */
-  fun weatherPrediction(
-    dominantElement: String,
-    delay: Int,
-  ): String {
+  fun weatherPrediction(dominantElement: String, delay: Int): String {
     return when (dominantElement) {
       "EAU" -> "Le sable murmure que la pluie viendra dans environ $delay jours. " +
         "Comme un nuage qui s'amoncelle à l'horizon, l'eau se prépare à tomber. " +
@@ -207,9 +249,6 @@ object HumanTranslationLayer {
   // COULEURS
   // ============================================================================
 
-  /**
-   * Poétique et précise — les couleurs qui résonnent avec chaque élément.
-   */
   fun colorPrediction(element: String): String {
     return when (element) {
       "FEU" -> "Les couleurs qui résonnent avec cette figure sont le rouge flamboyant, l'orange chaud et l'or éclatant. " +
@@ -228,9 +267,6 @@ object HumanTranslationLayer {
   // ODEURS
   // ============================================================================
 
-  /**
-   * Sensible et précise — les odeurs qui accompagnent chaque élément.
-   */
   fun odorPrediction(element: String): String {
     return when (element) {
       "FEU" -> "L'odeur associée est âcre, brûlée, épicée ou encens fort. " +
@@ -249,15 +285,7 @@ object HumanTranslationLayer {
   // SYNTHÈSE DU THÈME
   // ============================================================================
 
-  /**
-   * Synthèse finale du thème avec Juge et Sentence.
-   * Parle avec autorité et bienveillance.
-   */
-  fun themeSynthesis(
-    judgeFigure: String,
-    sentenceFigure: String,
-    isFavorable: Boolean,
-  ): String {
+  fun themeSynthesis(judgeFigure: String, sentenceFigure: String, isFavorable: Boolean): String {
     return if (isFavorable) {
       "En conclusion, le thème révèle une tendance favorable. " +
         "Le Juge ($judgeFigure) et la Sentence ($sentenceFigure) sont en harmonie, " +
@@ -276,9 +304,6 @@ object HumanTranslationLayer {
   // MIGRATION DU CONSULTANT
   // ============================================================================
 
-  /**
-   * Explique le déplacement du consultant dans le thème.
-   */
   fun querentMigration(
     figureName: String,
     destinations: String,
@@ -299,9 +324,6 @@ object HumanTranslationLayer {
   // FLANC (VOISINAGE)
   // ============================================================================
 
-  /**
-   * Décrit l'environnement d'une maison — ses voisines bénéfiques ou néfastes.
-   */
   fun flankingStatus(
     targetHouse: Int,
     targetFigure: String,
@@ -326,9 +348,6 @@ object HumanTranslationLayer {
   // MIGRATION DU DOMAINE
   // ============================================================================
 
-  /**
-   * Décrit où se déplace le significateur du domaine questionné.
-   */
   fun domainMigration(
     figureName: String,
     houseNumber: Int,
@@ -348,18 +367,16 @@ object HumanTranslationLayer {
   // TEMPS ET DURÉE
   // ============================================================================
 
-  /**
-   * Interprète le délai donné par la direction du Juge.
-   */
-  fun timingPrediction(
-    motion: String,
-    delay: String,
-  ): String {
+  fun timingPrediction(motion: String, delay: String): String {
     return when (motion) {
-      "ENTRANTE" -> "Le délai est en JOURS : $delay. L'action est proche, rapide."
-      "SORTANTE" -> "Le délai est en SEMAINES : $delay. Prenez le temps, ne forcez rien."
-      "FIXE" -> "Le délai est en MOIS : $delay. Lenteur et stabilité — rien ne presse."
-      "MOBILE" -> "Le délai est en ANNÉES : $delay. L'inscription se fait dans le long terme."
+      "ENTRANTE" -> "Le sable murmure que l'événement se produira dans environ $delay jours. " +
+        "L'action est proche, rapide."
+      "SORTANTE" -> "Le sable annonce un délai d'environ $delay semaines. " +
+        "Prenez le temps, ne forcez rien."
+      "FIXE" -> "Le sable indique un délai d'environ $delay mois. " +
+        "Lenteur et stabilité — rien ne presse."
+      "MOBILE" -> "Le sable prévoit un délai d'environ $delay années. " +
+        "L'inscription se fait dans le long terme."
       else -> "Le délai est de $delay."
     }
   }
@@ -368,13 +385,5 @@ object HumanTranslationLayer {
   // UNIFICATION DE TERMINOLOGIE
   // ============================================================================
 
-  /**
-   * Unifie la terminologie : "NomOuestAfricain (NomArabe)".
-   */
   fun unify(text: String): String = unifyTerms(text)
-
-  /**
-   * Alias pour humanize — garde la rétrocompatibilité avec le moteur.
-   */
-  fun humanize(text: String): String = unify(text)
 }
