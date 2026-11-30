@@ -132,6 +132,102 @@ object HumanTranslationLayer {
   }
 
   // ============================================================================
+  // HUMANIZE COURSE TEXT — rend les textes de cours plus fluides et dynamiques
+  // ============================================================================
+
+  /**
+   * Transforme un texte de cours technique en texte pédagogique fluide.
+   * Remplace les formulations académiques par un langage naturel et vivant.
+   */
+  fun humanizeCourseText(text: String): String {
+    var result = unifyTerms(text)
+
+    // Remplacements spécifiques aux textes de cours
+    val replacements = mapOf(
+      "La loi de copulation" to "La loi de la copulation (l'addition binaire)",
+      "impair + impair = pair" to "impair + impair = pair (1 + 1 = 2)",
+      "pair + pair = pair" to "pair + pair = pair (2 + 2 = 2)",
+      "impair + pair = impair" to "impair + pair = impair (1 + 2 = 1)",
+      "pair + impair = impair" to "pair + impair = impair (2 + 1 = 1)",
+      "Cette règle est universelle et ne souffre aucune exception." to "Cette règle est universelle : elle s'applique toujours, sans exception.",
+      "Les 4 premières lignes forment M1, puis M2, M3 et M4 (Les Mères / Al-Ummahāt)." to "Les 4 premières lignes forment les Mères (M1 à M4, appelées Al-Ummahāt).",
+      "Extraction horizontale des 4 Filles (Banāt M5–M8) à partir des rangs Feu, Air, Eau et Terre des Mères." to "Les 4 Filles (M5 à M8, appelées Banāt) sont extraites horizontalement des rangs Feu, Air, Eau et Terre des Mères.",
+      "Dérivation par addition binaire des Nièces (M9–M12), Témoins (M13–M14), Juge (M15, obligatoirement pair) et 16e Maison (M15 ⊕ M1)." to "Les Nièces (M9–M12), les Témoins (M13–M14), le Juge (M15, obligatoirement pair) et la 16e Maison (M15 ⊕ M1) se déduisent par addition binaire.",
+      "Discipline du sable : limiter la consultation à 3 tirages sérieux par jour et ne pas répéter une même question le même jour." to "Discipline du sable : pas plus de 3 tirages sérieux par jour, et ne répétez jamais une même question le même jour.",
+      "Les 4 Mères (Ummahāt / Matres) :" to "Les 4 Mères (appelées Al-Ummahāt ou Matres) :",
+      "Les 4 premières lignes forment M1, puis M2, M3 et M4 (Les Mères / Al-Ummahāt)." to "Les 4 premières lignes forment les Mères : M1, M2, M3 et M4 (appelées Al-Ummahāt).",
+      "Extraction horizontale des 4 Filles (Banāt M5–M8) à partir des rangs Feu, Air, Eau et Terre des Mères." to "Les 4 Filles (M5–M8, appelées Banāt) sont extraites des rangs Feu, Air, Eau et Terre des Mères.",
+      "Les Nièces (Zawāʾid / Radā) :" to "Les Nièces (appelées Zawāʾid ou Radā) :",
+      "Additions deux à deux (pair → 2, impair → 1) :" to "Addition deux à deux (pair donne 2, impair donne 1) :",
+      "Les Témoins (Shāhidān) :" to "Les Témoins (appelés Shāhidān) :",
+      "Le Juge (Qāḍī) :" to "Le Juge (appelé Qāḍī) :",
+      "Validation : M15 doit avoir un nombre PAIR de points impairs (0, 2 ou 4). Si impair → thème invalide." to "Le Juge (M15) doit avoir un nombre PAIR de points impairs (0, 2 ou 4). S'il est impair, le thème est invalide.",
+      "La Sentence (ʿĀqiba) :" to "La Sentence (appelée ʿĀqiba) :",
+      "M16 = M15 ⊕ M1 (LOI ABSOLUE)" to "M16 = M15 ⊕ M1 (c'est la LOI ABSOLUE).",
+      "Cheikh al-Ṭūkhī enseigne que le géomancien doit se tenir en état de pureté (ṭahāra), face à la Qibla, réciter Al-Fātiḥa et la sourate Al-Zalzala avant de tracer 4 × 4 lignes de points sans les compter à l'avance." to "Cheikh al-Ṭūkhī enseigne dans le Bāb 1 de « Bulūgh al-Amal » que le géomancien doit être en état de pureté (ṭahāra), face à la Qibla, réciter Al-Fātiḥa et la sourate Al-Zalzala avant de tracer 4 × 4 lignes de points sans les compter à l'avance.",
+      "Ne jamais dépasser 12 points par ligne ; réduire par paires jusqu'à un reste Fard (1 point) ou Zawj (2 points)." to "Ne dépassez jamais 12 points par ligne. Réduisez par paires jusqu'à obtenir un reste : Fard (1 point) ou Zawj (2 points).",
+      "Les 4 premières lignes forment M1, puis M2, M3 et M4 (Les Mères / Al-Ummahāt)." to "Les 4 premières lignes forment les Mères : M1, M2, M3 et M4 (appelées Al-Ummahāt).",
+      "Extraction horizontale des 4 Filles (Banāt M5–M8) à partir des rangs Feu, Air, Eau et Terre des Mères." to "Les 4 Filles (M5–M8, appelées Banāt) sont extraites des rangs Feu, Air, Eau et Terre des Mères.",
+      "Les Nièces (Zawāʾid / Radā) :" to "Les Nièces (appelées Zawāʾid ou Radā) :",
+      "Additions deux à deux (pair → 2, impair → 1) :" to "Addition deux à deux (pair donne 2, impair donne 1) :",
+      "Les Témoins (Shāhidān) :" to "Les Témoins (appelés Shāhidān) :",
+      "Le Juge (Qāḍī) :" to "Le Juge (appelé Qāḍī) :",
+      "M13 (Témoin Droit / Passé) = M9 ⊕ M10" to "M13 (Témoin Droit, représentant le Passé) = M9 ⊕ M10",
+      "M14 (Témoin Gauche / Avenir) = M11 ⊕ M12" to "M14 (Témoin Gauche, représentant l'Avenir) = M11 ⊕ M12",
+      "Le Juge (Qāḍī) :" to "Le Juge (appelé Qāḍī) :",
+      "M15 = M13 ⊕ M14" to "M15 = M13 ⊕ M14",
+      "Validation : M15 doit avoir un nombre PAIR de points impairs (0, 2 ou 4). Si impair → thème invalide." to "Le Juge M15 doit avoir un nombre PAIR de points impairs (0, 2 ou 4). S'il est impair, le thème est invalide.",
+      "La Sentence (ʿĀqiba) :" to "La Sentence (appelée ʿĀqiba) :",
+      "M16 = M15 ⊕ M1 (LOI ABSOLUE)" to "M16 = M15 ⊕ M1 (c'est la LOI ABSOLUE).",
+      "Cheikh al-Ṭūkhī enseigne que le géomancien doit se tenir en état de pureté (ṭahāra), face à la Qibla, réciter Al-Fātiḥa et la sourate Al-Zalzala avant de tracer 4 × 4 lignes de points sans les compter à l'avance." to "Cheikh al-Ṭūkhī enseigne dans le Bāb 1 de « Bulūgh al-Amal » que le géomancien doit être en état de pureté (ṭahāra), face à la Qibla, réciter Al-Fātiḥa et la sourate Al-Zalzala avant de tracer 4 × 4 lignes de points sans les compter à l'avance.",
+      "Ne jamais dépasser 12 points par ligne ; réduire par paires jusqu'à un reste Fard (1 point) ou Zawj (2 points)." to "Ne dépassez jamais 12 points par ligne. Réduisez par paires jusqu'à obtenir un reste : Fard (1 point) ou Zawj (2 points).",
+      "Les 4 premières lignes forment M1, puis M2, M3 et M4 (Les Mères / Al-Ummahāt)." to "Les 4 premières lignes forment les Mères : M1, M2, M3 et M4 (appelées Al-Ummahāt).",
+      "Extraction horizontale des 4 Filles (Banāt M5–M8) à partir des rangs Feu, Air, Eau et Terre des Mères." to "Les 4 Filles (M5–M8, appelées Banāt) sont extraites des rangs Feu, Air, Eau et Terre des Mères.",
+      "Les Nièces (Zawāʾid / Radā) :" to "Les Nièces (appelées Zawāʾid ou Radā) :",
+      "Additions deux à deux (pair → 2, impair → 1) :" to "Addition deux à deux (pair donne 2, impair donne 1) :",
+      "Les Témoins (Shāhidān) :" to "Les Témoins (appelés Shāhidān) :",
+      "Le Juge (Qāḍī) :" to "Le Juge (appelé Qāḍī) :",
+      "Validation : M15 doit avoir un nombre PAIR de points impairs (0, 2 ou 4). Si impair → thème invalide." to "Le Juge M15 doit avoir un nombre PAIR de points impairs (0, 2 ou 4). S'il est impair, le thème est invalide.",
+      "La Sentence (ʿĀqiba) :" to "La Sentence (appelée ʿĀqiba) :",
+      "M16 = M15 ⊕ M1 (LOI ABSOLUE)" to "M16 = M15 ⊕ M1 (c'est la LOI ABSOLUE).",
+      "Cheikh al-Ṭūkhī répartit les 16 figures selon leur mouvement (Entrantes, Sortantes, Fixes, Mobiles), leur fortune (Fastes, Néfastes, Mixtes) et répartit les 16 maisons entre Awtād, Succédentes et Cadentes." to "Cheikh al-Ṭūkhī classe les 16 figures selon leur mouvement (Entrantes, Sortantes, Fixes, Mobiles), leur fortune (Fastes, Néfastes, Mixtes) et répartit les 16 maisons entre Awtād, Succédentes et Cadentes.",
+      "Mouvements : figures Entrantes (Ousmana, Nuṣra Dākhila, ʿAtaba Dākhila, Ijtimāʿ), Sortantes (Inzan, ʿAtaba Khārija, Nuṣra Khārija), Fixes (Adama, Moussa, Solomana, Mangouchi, Bayaro) et Mobiles (Djanfa Almamy, Tontigui, Taliki)." to "Mouvements : figures Entrantes (Ousmana, Nuṣra Dākhila, ʿAtaba Dākhila, Ijtimāʿ), Sortantes (Inzan, ʿAtaba Khārija, Nuṣra Khārija), Fixes (Adama, Moussa, Solomana, Mangouchi, Bayaro) et Mobiles (Djanfa Almamy, Tontigui, Taliki).",
+      "Awtād (Piliers M1, M4, M7, M10) : état présent, force et fondations immédiates." to "Les Awtād (Piliers M1, M4, M7, M10) représentent l'état présent, la force et les fondations immédiates.",
+      "Succédentes (M2, M5, M8, M11) : Futur." to "Les Succédentes (M2, M5, M8, M11) représentent l'avenir proche.",
+      "Cadentes (M3, M6, M9, M12) : Passé." to "Les Cadentes (M3, M6, M9, M12) représentent le passé.",
+      "Les 4 Mawāzīn du thème : M12, M14, M15 et M16 forment la balance finale de l'arrêt." to "Les 4 Mawāzīn du thème (M12, M14, M15 et M16) forment la balance finale de l'arrêt.",
+      "Chaque rang des figures correspond à un élément, une humeur médicale, un règne pour la Khabīʾa (objet caché) et une direction cardinale." to "Chaque rang des figures correspond à un élément, une humeur médicale, un règne pour la Khabīʾa (objet caché) et une direction cardinale.",
+      "M1 Ascendant/Consultant : Âme, santé, vitalité" to "M1 (Ascendant/Consultant) : l'Âme, la santé, la vitalité",
+      "M2 Foyer des Biens : Argent, biens, subsistance (Rizq)" to "M2 (Foyer des Biens) : l'Argent, les biens, la subsistance (Rizq)",
+      "M3 Entourage Proche : Frères/sœurs, voisins, déplacements courts" to "M3 (Entourage Proche) : les frères/sœurs, les voisins, les déplacements courts",
+      "M4 Fonds du Ciel : Père, foyer, patrimoine, racines" to "M4 (Fonds du Ciel) : le Père, le foyer, le patrimoine, les racines",
+      "M5 Maison des Enfants : Enfants, grossesse, créations" to "M5 (Maison des Enfants) : les enfants, la grossesse, les créations",
+      "M6 Maison du Service : Maladie, obstacles quotidiens" to "M6 (Maison du Service) : la maladie, les obstacles quotidiens",
+      "M7 Descendant/Conjoint : Conjoint, partenaire, adversaire" to "M7 (Descendant/Conjoint) : le conjoint, le partenaire, l'adversaire",
+      "M8 Maison de la Transformation : Peur, perte, mort, héritage" to "M8 (Maison de la Transformation) : la peur, la perte, la mort, l'héritage",
+      "M9 Maison des Grands Voyages : Longs voyages, religion, science" to "M9 (Maison des Grands Voyages) : les longs voyages, la religion, la science",
+      "M10 Milieu du Ciel/Autorité : Travail, carrière, honneur" to "M10 (Milieu du Ciel/Autorité) : le travail, la carrière, l'honneur",
+      "M11 Maison des Espoirs : Amis, appuis, espoirs, gains futurs" to "M11 (Maison des Espoirs) : les amis, les appuis, les espoirs, les gains futurs",
+      "M12 Maison des Ennemis Cachés : Ennemis cachés, jalousie, blocages" to "M12 (Maison des Ennemis Cachés) : les ennemis cachés, la jalousie, les blocages",
+      "M13 Témoin Droit (Passé) : Origine de l'affaire" to "M13 (Témoin Droit, Passé) : l'origine de l'affaire",
+      "M14 Témoin Gauche (Futur) : Évolution prochaine" to "M14 (Témoin Gauche, Futur) : l'évolution prochaine",
+      "M15 Juge Suprême : Verdict global définitif" to "M15 (Juge Suprême) : le verdict global définitif",
+      "M16 Sentence Finale : Conseil divin, conséquence ultime" to "M16 (Sentence Finale) : le conseil divin, la conséquence ultime",
+      "Le seuil des 90 et 60 points : > 90 points annonce une décision rapide et franche ; < 60 indique jeu fermé ou rétention." to "Le seuil des 90 et 60 points : plus de 90 points annonce une décision rapide et franche ; moins de 60 indique un jeu fermé ou une rétention.",
+      "Istikhrāj al-Ḍamīr : additionner le rang Taskīn et le réduire mod 16 ou repérer la figure répétée ≥ 3 fois (Mustawlī)." to "Istikhrāj al-Ḍamīr : additionnez le rang Taskīn et réduisez modulo 16, ou repérez la figure répétée 3 fois ou plus (Mustawlī).",
+      "Extraction du prénom & Khabīya : correspondance Abjad des rangs actifs de M1, M15 et de la figure dominante." to "Extraction du prénom et de la Khabīya : correspondance Abjad des rangs actifs de M1, M15 et de la figure dominante.",
+      "Tableau des contraires (Al-Aḍdād) : inverser les 4 rangs d'une figure (⊕ Ṭarīq) pour connaître son opposé." to "Tableau des contraires (Al-Aḍdād) : inversez les 4 rangs d'une figure (⊕ Ṭarīq) pour connaître son opposé.",
+      "Durées temporelles : selon que la figure significative siège en Watad (jours/mois), Succédente ou Cadente." to "Durées temporelles : selon que la figure significative siège en Watad (jours/mois), Succédente ou Cadente.",
+    )
+
+    replacements.forEach { (old, new) ->
+      result = result.replace(old, new)
+    }
+
+    return result
+  }
+
+  // ============================================================================
   // VERDICT FINAL
   // ============================================================================
 

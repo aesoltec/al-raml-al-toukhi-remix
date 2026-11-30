@@ -64,6 +64,7 @@ import com.example.geomancy.CourseFigureFocus
 import com.example.geomancy.CourseLessonSection
 import com.example.geomancy.CourseModule
 import com.example.geomancy.CourseTakhtExample
+import com.example.geomancy.HumanTranslationLayer
 import com.example.geomancy.GeomancyCoursesCatalog
 import com.example.geomancy.GeomanticFigure
 import com.example.ui.components.CourseTakhtPreview
@@ -587,7 +588,7 @@ private fun CourseModuleCard(
       AnimatedVisibility(visible = isExpanded) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
           Text(
-            text = module.summary,
+            text = HumanTranslationLayer.humanizeCourseText(module.summary),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurface,
           )
@@ -608,7 +609,7 @@ private fun CourseModuleCard(
               )
               module.classicalRules.forEachIndexed { idx, rule ->
                 Text(
-                  text = "${idx + 1}. $rule",
+                  text = "${idx + 1}. ${HumanTranslationLayer.humanizeCourseText(rule)}",
                   style = MaterialTheme.typography.bodySmall,
                   color = MaterialTheme.colorScheme.onSurface,
                 )
