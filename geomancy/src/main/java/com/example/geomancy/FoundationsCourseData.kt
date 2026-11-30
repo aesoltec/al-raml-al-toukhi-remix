@@ -1,0 +1,66 @@
+package com.example.geomancy
+
+val foundationsCourseBook: CourseBook =
+  CourseBook(
+    id = "book_8_foundations",
+    orderIndex = 8,
+    levelBadge = "Fondamentaux",
+    frenchTitle = "Fondements de la Géomancie (Ilm al-Raml)",
+    arabicTitle = "أساس علم الرمل",
+    author = "Synthèse des sources classiques",
+    editionOrManuscript = "Basé sur les 76 documents OCR",
+    totalPagesOrFolios = "Synthèse",
+    accentElement = Element.FIRE,
+    overview = "Ce module pose les bases universelles de l'Ilm al-Raml : définition, principes binaires, tracé des 16 lignes, extraction des figures, grille Taskin, Damir, métrologie, lecture du Juge et de la Sentence, aspects, confirmation, éthique et posture du maître.",
+    modules = listOf(
+      CourseModule(
+        id = "m_found_1",
+        moduleNumber = "Module F.1",
+        bookCitation = "Synthèse des sources (Al-Toukhi, Al-Bahri, Al-Qawl, Manba', manuscrits)",
+        chapterRef = "Fondements",
+        title = "Fondements de la géomancie",
+        summary = "Les bases universelles de l'Ilm al-Raml.",
+        classicalRules = listOf("Définition de la géomancie", "Principes binaires", "Tracé des 16 lignes"),
+        featuredFigures = listOf(CourseFigureFocus(1, "Adama — Ouverture noble")),
+        takhtExample = CourseTakhtExample(
+          title = "Thème d'initiation : Ouverture",
+          sourceRef = "Fondements — Synthèse des sources classiques",
+          domain = QuestionDomain.GENERAL,
+          planetHour = Planet.JUPITER,
+          question = "Ouverture et réussite d'une entreprise",
+          motherDotCounts = listOf(5, 6, 8, 4, 6, 7, 8, 5, 4, 6, 5, 7, 6, 4, 8, 6),
+          interpretationSteps = listOf(
+            "M1 (Adama) : intention droite etdroite.",
+            "M2 (Ousmana) : gain entrant.",
+            "M15 (Juge) : verdict favorable.",
+          ),
+        ),
+        detailedLessons = fondementsCourseLessons,
+        visualAids = listOf("Taliki = • • • •", "Lawsana = • • • ••", "Djanfa Almamy = • • •• •", "Kalalaw = • • •• ••"),
+      ),
+      CourseModule(
+        id = "m_found_2",
+        moduleNumber = "Module F.2",
+        bookCitation = "Synthèse des sources",
+        chapterRef = "Enrichissement",
+        title = "Enrichissement fondamental",
+        summary = "Contenu d'enrichissement pour approfondir les fondements.",
+        classicalRules = listOf("Taskin", "Damir", "Métrologie", "Interprétation"),
+        featuredFigures = listOf(CourseFigureFocus(16, "Moussa — Conclusion")),
+        takhtExample = CourseTakhtExample(
+          title = "Thème d'enrichissement : Sentence",
+          sourceRef = "Fondements — Synthèse des sources classiques",
+          domain = QuestionDomain.GENERAL,
+          planetHour = Planet.SATURN,
+          question = "Sentence finale et conseil divin",
+          motherDotCounts = listOf(6, 5, 5, 5, 5, 6, 5, 6, 5, 6, 6, 5, 5, 6, 5, 5),
+          interpretationSteps = listOf(
+            "M15 (Juge) : verdict final.",
+            "M16 (Sentence) : conseil divin.",
+          ),
+        ),
+        detailedLessons = comprehensiveEnrichmentLessons,
+        visualAids = listOf("Taliki = • • • •", "Lawsana = • • • ••", "Djanfa Almamy = • • •• •", "Kalalaw = • • •• ••"),
+      ),
+    ),
+  )

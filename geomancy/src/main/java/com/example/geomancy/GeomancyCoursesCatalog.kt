@@ -16,6 +16,7 @@ object GeomancyCoursesCatalog {
       hawiCourseBook,
       ms2380CourseBook,
       ms2405CourseBook,
+      foundationsCourseBook,
     )
 
   val totalModulesCount: Int

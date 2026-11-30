@@ -17,7 +17,7 @@ class GeomancyCoursesCatalogTest {
     assertEquals(2, books[1].orderIndex)
     assertTrue(books[0].author.contains("Ṭūkhī"))
     assertTrue(books[1].author.contains("Ṭūkhī"))
-    assertEquals(listOf(1, 2, 3, 4, 5, 6, 7), books.map { it.orderIndex })
+    assertEquals(listOf(1, 2, 3, 4, 5, 6, 7, 8), books.map { it.orderIndex })
     assertEquals(8, books[1].modules.size)
     assertTrue(books[1].modules.first().chapterRef.contains("Leçons 1 à 10"))
     assertTrue(books[1].modules.last().chapterRef.contains("Leçons 71 à 80"))
@@ -26,7 +26,7 @@ class GeomancyCoursesCatalogTest {
   @Test
   fun `every book and module cites its source book and validates figures and Takht examples`() {
     val books = GeomancyCoursesCatalog.allBooks
-    assertTrue(GeomancyCoursesCatalog.totalModulesCount >= 29)
+    assertTrue(GeomancyCoursesCatalog.totalModulesCount >= 31)
 
     for (book in books) {
       assertTrue(book.frenchTitle.isNotBlank())
