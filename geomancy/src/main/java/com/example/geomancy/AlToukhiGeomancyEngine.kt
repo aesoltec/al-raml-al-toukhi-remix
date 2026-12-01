@@ -769,16 +769,7 @@ object AlToukhiGeomancyEngine {
         deltaB = alFulkDeltaB,
       )
 
-    val matchPrecision =
-      computeContestMatchPrecision(
-        houses = houses,
-        predictedOutcome = predictedOutcome,
-        sideAScore = sideAScore,
-        sideBScore = sideBScore,
-        totalChartDots = totalChartDots,
-        rightSideOpenPoints = rightSideOpenPoints,
-        leftSideOpenPoints = leftSideOpenPoints,
-      )
+    val matchPrecision = emptyContestMatchPrecision()
 
     val alQawlDuel = computeAlQawlDuelInsights(houses)
 
