@@ -1,7 +1,7 @@
 package com.example.data
 
-import com.example.geomancy.AlToukhiFigures
-import com.example.geomancy.AlToukhiHouses
+import com.example.geomancy.AlTourabFigures
+import com.example.geomancy.AlTourabHouses
 import com.example.geomancy.Element
 import com.example.geomancy.FortunePolarity
 import com.example.geomancy.GeomanticFigure
@@ -52,18 +52,18 @@ class FigureEncyclopediaRepository(
   }
 
   fun toDomainFigure(entity: GeomanticFigureEntity): GeomanticFigure =
-    AlToukhiFigures.findById(entity.id)
+    AlTourabFigures.findById(entity.id)
 
   companion object {
     fun buildSeedEntities(favoriteIds: Set<Int> = emptySet()): List<GeomanticFigureEntity> =
-      AlToukhiFigures.allInWestAfricanOrder.map { fig ->
+      AlTourabFigures.allInWestAfricanOrder.map { fig ->
         val encEntry = com.example.geomancy.GeomanticFigureEncyclopedia.findByCode(fig.code)
-        val taskinHouse = AlToukhiHouses.findByNumber(fig.id)
-        val sharafNum = AlToukhiHouses.sharafHouseFor(fig.planet)
-        val hubutNum = AlToukhiHouses.hubutHouseFor(fig.planet)
-        val sharafHouse = AlToukhiHouses.findByNumber(sharafNum)
-        val hubutHouse = AlToukhiHouses.findByNumber(hubutNum)
-        val hawiTier = AlToukhiFigures.hawiStrengthTier(fig)
+        val taskinHouse = AlTourabHouses.findByNumber(fig.id)
+        val sharafNum = AlTourabHouses.sharafHouseFor(fig.planet)
+        val hubutNum = AlTourabHouses.hubutHouseFor(fig.planet)
+        val sharafHouse = AlTourabHouses.findByNumber(sharafNum)
+        val hubutHouse = AlTourabHouses.findByNumber(hubutNum)
+        val hawiTier = AlTourabFigures.hawiStrengthTier(fig)
 
         val associationsSummary =
           listOf(

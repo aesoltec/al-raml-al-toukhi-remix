@@ -57,7 +57,7 @@ import androidx.compose.foundation.layout.defaultMinSize
 import com.example.R
 import com.example.geomancy.AlFulkGeneralInsights
 import com.example.geomancy.AlQawlAlJamiGeneralInsights
-import com.example.geomancy.AlToukhiHouses
+import com.example.geomancy.AlTourabHouses
 import com.example.geomancy.CardIntensityLevel
 import com.example.geomancy.ChartHouse
 import com.example.geomancy.Element
@@ -1040,10 +1040,10 @@ private fun InspectedHouseDetailCard(
   onOpenFigureDetail: () -> Unit,
 ) {
   val extColors = AlRamlColors.extended
-  val dignity = remember(house) { AlToukhiHouses.dignityOf(house.figure, house.info.number) }
-  val temporalRole = remember(house.info.number) { AlToukhiHouses.temporalRoleFor(house.info.number) }
-  val strengthRank = remember(house.info.number) { AlToukhiHouses.houseStrengthRank(house.info.number) }
-  val triangularVal = remember(house.info.number) { AlToukhiHouses.hawiTriangularValue(house.info.number) }
+  val dignity = remember(house) { AlTourabHouses.dignityOf(house.figure, house.info.number) }
+  val temporalRole = remember(house.info.number) { AlTourabHouses.temporalRoleFor(house.info.number) }
+  val strengthRank = remember(house.info.number) { AlTourabHouses.houseStrengthRank(house.info.number) }
+  val triangularVal = remember(house.info.number) { AlTourabHouses.hawiTriangularValue(house.info.number) }
   val dignityColor =
     when (dignity) {
       PlanetaryDignity.OWN_AND_EXALTATION, PlanetaryDignity.EXALTATION, PlanetaryDignity.OWN_HOUSE -> extColors.fortunate

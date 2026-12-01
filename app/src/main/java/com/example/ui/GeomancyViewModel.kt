@@ -13,8 +13,8 @@ import com.example.data.FigureEncyclopediaRepository
 import com.example.data.GeomanticFigureEntity
 import com.example.data.SavedThemeEntity
 import com.example.data.SavedThemeRepository
-import com.example.geomancy.AlToukhiFigures
-import com.example.geomancy.AlToukhiGeomancyEngine
+import com.example.geomancy.AlTourabFigures
+import com.example.geomancy.AlTourabGeomancyEngine
 import com.example.geomancy.ArchiveFrequencyReport
 import com.example.geomancy.ArchiveRecurrenceReport
 import com.example.geomancy.CalibrationReport
@@ -117,10 +117,10 @@ data class GeomancyUiState(
   val sandGrains: List<SandGrain> = emptyList(),
   val selectedMothers: List<GeomanticFigure> =
     listOf(
-      AlToukhiFigures.findById(1),
-      AlToukhiFigures.findById(2),
-      AlToukhiFigures.findById(11),
-      AlToukhiFigures.findById(16),
+      AlTourabFigures.findById(1),
+      AlTourabFigures.findById(2),
+      AlTourabFigures.findById(11),
+      AlTourabFigures.findById(16),
     ),
   val currentReading: TakhtReading? = null,
   val selectedCategoryInput: String = "",
@@ -163,7 +163,7 @@ data class GeomancyUiState(
     if (!isSandCastingComplete) return null
     return (0 until 4).map { motherIdx ->
       val base = motherIdx * 4
-      AlToukhiFigures.findByRanks(
+      AlTourabFigures.findByRanks(
         fire = if (sandLineCounts[base] % 2 == 1) PointParity.ODD else PointParity.EVEN,
         air = if (sandLineCounts[base + 1] % 2 == 1) PointParity.ODD else PointParity.EVEN,
         water = if (sandLineCounts[base + 2] % 2 == 1) PointParity.ODD else PointParity.EVEN,
@@ -371,7 +371,7 @@ class GeomancyViewModel(
         _uiState.update { state ->
           val existing = state.currentReading ?: return@update state
           val refreshed =
-            AlToukhiGeomancyEngine.castFromDotCounts(
+            AlTourabGeomancyEngine.castFromDotCounts(
               sixteenCounts = existing.rawMotherDotCounts,
               domain = existing.domain,
               questionText = existing.questionText,
@@ -401,7 +401,7 @@ class GeomancyViewModel(
       val composedQuestion = nextState.composedIntentionText()
       val refreshedReading =
         state.currentReading?.let { existing ->
-          AlToukhiGeomancyEngine.castFromDotCounts(
+          AlTourabGeomancyEngine.castFromDotCounts(
             sixteenCounts = existing.rawMotherDotCounts,
             domain = domain,
             questionText = composedQuestion,
@@ -545,7 +545,7 @@ class GeomancyViewModel(
     _uiState.update { state ->
       val refreshedReading =
         state.currentReading?.let { existing ->
-          AlToukhiGeomancyEngine.castFromDotCounts(
+          AlTourabGeomancyEngine.castFromDotCounts(
             sixteenCounts = existing.rawMotherDotCounts,
             domain = state.selectedDomain,
             questionText = state.composedIntentionText(),
@@ -647,7 +647,7 @@ class GeomancyViewModel(
           }
         }
       updated[motherIndex] =
-        AlToukhiFigures.findByRanks(newRanks[0], newRanks[1], newRanks[2], newRanks[3])
+        AlTourabFigures.findByRanks(newRanks[0], newRanks[1], newRanks[2], newRanks[3])
       state.copy(selectedMothers = updated)
     }
   }
@@ -733,7 +733,7 @@ class GeomancyViewModel(
     val reading =
       when (state.castingMode) {
         CastingMode.STRIKE_SAND -> {
-          AlToukhiGeomancyEngine.castFromDotCounts(
+          AlTourabGeomancyEngine.castFromDotCounts(
             sixteenCounts = state.sandLineCounts,
             domain = state.selectedDomain,
             questionText = composedQuestion,
@@ -742,7 +742,7 @@ class GeomancyViewModel(
           )
         }
         CastingMode.DIRECT_MOTHERS -> {
-          AlToukhiGeomancyEngine.castFromMothers(
+          AlTourabGeomancyEngine.castFromMothers(
             mothers = state.selectedMothers,
             domain = state.selectedDomain,
             questionText = composedQuestion,
@@ -787,7 +787,7 @@ class GeomancyViewModel(
     val weightTable = activeWeightTable.value
     val composedQuestion = state.composedIntentionText()
     val reading =
-      AlToukhiGeomancyEngine.castSpontaneous(
+      AlTourabGeomancyEngine.castSpontaneous(
         domain = state.selectedDomain,
         questionText = composedQuestion,
         activePlanetHour = state.activePlanetHour,

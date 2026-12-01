@@ -6,7 +6,7 @@ package com.example.geomancy
  * Bayada / Bayaro / Idrissa, Taliki, Inzan, Lomara, Mangouchi, Kalalaw, Solomana, Badra Ali,
  * Nouhoun, Lawsana, Tontigui Garya, Ousmana, Moussa), ainsi que leurs attributs spirituels.
  */
-object AlToukhiFigures {
+object AlTourabFigures {
 
   val all: List<GeomanticFigure> =
     listOf(

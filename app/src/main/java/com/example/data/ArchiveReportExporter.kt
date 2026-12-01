@@ -1,7 +1,7 @@
 package com.example.data
 
-import com.example.geomancy.AlToukhiFigures
-import com.example.geomancy.AlToukhiGeomancyEngine
+import com.example.geomancy.AlTourabFigures
+import com.example.geomancy.AlTourabGeomancyEngine
 import com.example.geomancy.CalibrationReport
 import com.example.geomancy.FigureWeightTable
 import com.example.geomancy.MatchOutcome
@@ -51,7 +51,7 @@ object ArchiveReportExporter {
     val outcome16 = reading.house(16).figure
     val contestPrediction =
       if (reading.domain == QuestionDomain.CONTEST) {
-        AlToukhiGeomancyEngine.predictContestOutcome(reading.houses, weightTable)
+        AlTourabGeomancyEngine.predictContestOutcome(reading.houses, weightTable)
       } else {
         null
       }
@@ -168,7 +168,7 @@ object ArchiveReportExporter {
     entities.forEach { entity ->
       val reading = reconstructReading(entity)
       if (reading.domain != QuestionDomain.CONTEST) return@forEach
-      val pred = AlToukhiGeomancyEngine.predictContestOutcome(reading.houses, weightTable)
+      val pred = AlTourabGeomancyEngine.predictContestOutcome(reading.houses, weightTable)
       val mp = pred.matchPrecision
       val (storedOutcome, storedScore) =
         MatchOutcomeParser.parse(entity.actualOutcomeName, entity.actualScoreText, entity.contextOutcomeNotes)
@@ -653,11 +653,11 @@ object ArchiveReportExporter {
 
       entities.forEachIndexed { idx, entity ->
         val reading = reconstructReading(entity)
-        val judge = AlToukhiFigures.findById(entity.judgeFigureId)
-        val outcome = AlToukhiFigures.findById(entity.outcomeFigureId)
+        val judge = AlTourabFigures.findById(entity.judgeFigureId)
+        val outcome = AlTourabFigures.findById(entity.outcomeFigureId)
         val contestPred =
           if (reading.domain == QuestionDomain.CONTEST) {
-            AlToukhiGeomancyEngine.predictContestOutcome(reading.houses, weightTable).predictedOutcome.label
+            AlTourabGeomancyEngine.predictContestOutcome(reading.houses, weightTable).predictedOutcome.label
           } else {
             reading.analysis.overallPolarity.label
           }
@@ -756,7 +756,7 @@ object ArchiveReportExporter {
         val judge = reading.house(15).figure
         val contestPred =
           if (reading.domain == QuestionDomain.CONTEST) {
-            AlToukhiGeomancyEngine.predictContestOutcome(reading.houses, weightTable)
+            AlTourabGeomancyEngine.predictContestOutcome(reading.houses, weightTable)
           } else {
             null
           }
@@ -840,11 +840,11 @@ object ArchiveReportExporter {
         appendLine("=== CATÉGORIE : $cat (${catEntities.size}) ===")
         catEntities.forEachIndexed { idx, entity ->
           val reading = reconstructReading(entity)
-          val judge = AlToukhiFigures.findById(entity.judgeFigureId)
-          val outcome = AlToukhiFigures.findById(entity.outcomeFigureId)
+          val judge = AlTourabFigures.findById(entity.judgeFigureId)
+          val outcome = AlTourabFigures.findById(entity.outcomeFigureId)
           val contestPred =
             if (reading.domain == QuestionDomain.CONTEST) {
-              AlToukhiGeomancyEngine.predictContestOutcome(reading.houses, weightTable).predictedOutcome.label
+              AlTourabGeomancyEngine.predictContestOutcome(reading.houses, weightTable).predictedOutcome.label
             } else {
               reading.analysis.overallPolarity.label
             }
@@ -922,7 +922,7 @@ object ArchiveReportExporter {
         val domainOrLeague = SavedThemeRepository.categoryFor(entity)
         val predictionLabel =
           if (reading.domain == QuestionDomain.CONTEST) {
-            AlToukhiGeomancyEngine.predictContestOutcome(reading.houses, weightTable).predictedOutcome.label
+            AlTourabGeomancyEngine.predictContestOutcome(reading.houses, weightTable).predictedOutcome.label
           } else {
             reading.analysis.overallPolarity.label
           }

@@ -6,7 +6,7 @@ import kotlin.random.Random
  * Moteur de calcul et d'interprétation de la méthode géomantique de Cheikh al-Toukhi (Ilm al-Raml)
  * avec appellations ouest-africaines traditionnelles.
  */
-object AlToukhiGeomancyEngine {
+object AlTourabGeomancyEngine {
 
   private val abjadAlphabet28 =
     listOf(
@@ -62,7 +62,7 @@ object AlToukhiGeomancyEngine {
     val mothers =
       (0 until 4).map { motherIdx ->
         val base = motherIdx * 4
-        AlToukhiFigures.findByRanks(
+        AlTourabFigures.findByRanks(
           fire = parities[base],
           air = parities[base + 1],
           water = parities[base + 2],
@@ -136,31 +136,31 @@ object AlToukhiGeomancyEngine {
     val h4 = mothers[3]
 
     // Filles (Banat 5..8) : extraction horizontale depuis les 4 Mères
-    val h5 = AlToukhiFigures.findByRanks(h1.fire, h2.fire, h3.fire, h4.fire)
-    val h6 = AlToukhiFigures.findByRanks(h1.air, h2.air, h3.air, h4.air)
-    val h7 = AlToukhiFigures.findByRanks(h1.water, h2.water, h3.water, h4.water)
-    val h8 = AlToukhiFigures.findByRanks(h1.earth, h2.earth, h3.earth, h4.earth)
+    val h5 = AlTourabFigures.findByRanks(h1.fire, h2.fire, h3.fire, h4.fire)
+    val h6 = AlTourabFigures.findByRanks(h1.air, h2.air, h3.air, h4.air)
+    val h7 = AlTourabFigures.findByRanks(h1.water, h2.water, h3.water, h4.water)
+    val h8 = AlTourabFigures.findByRanks(h1.earth, h2.earth, h3.earth, h4.earth)
 
     // Nièces (Hafidat 9..12)
-    val h9 = AlToukhiFigures.combine(h1, h2)
-    val h10 = AlToukhiFigures.combine(h3, h4)
-    val h11 = AlToukhiFigures.combine(h5, h6)
-    val h12 = AlToukhiFigures.combine(h7, h8)
+    val h9 = AlTourabFigures.combine(h1, h2)
+    val h10 = AlTourabFigures.combine(h3, h4)
+    val h11 = AlTourabFigures.combine(h5, h6)
+    val h12 = AlTourabFigures.combine(h7, h8)
 
     // Témoins (13..14)
-    val h13 = AlToukhiFigures.combine(h9, h10)
-    val h14 = AlToukhiFigures.combine(h11, h12)
+    val h13 = AlTourabFigures.combine(h9, h10)
+    val h14 = AlTourabFigures.combine(h11, h12)
 
     // Juge (Al-Mizan, 15)
-    val h15 = AlToukhiFigures.combine(h13, h14)
+    val h15 = AlTourabFigures.combine(h13, h14)
 
     // 16e Maison (Aqibat al-Aqiba) : Juge combiné avec le Consultant (M1)
-    val h16 = AlToukhiFigures.combine(h15, h1)
+    val h16 = AlTourabFigures.combine(h15, h1)
 
     val allFigures = listOf(h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16)
     val chartHouses =
       allFigures.mapIndexed { index, fig ->
-        ChartHouse(info = AlToukhiHouses.findByNumber(index + 1), figure = fig)
+        ChartHouse(info = AlTourabHouses.findByNumber(index + 1), figure = fig)
       }
 
     val analysis =
@@ -274,7 +274,7 @@ object AlToukhiGeomancyEngine {
 
     val taskinResonance =
       buildString {
-        val naturalSeatOfJudge = AlToukhiHouses.findByNumber(judge.id)
+        val naturalSeatOfJudge = AlTourabHouses.findByNumber(judge.id)
         append(
           "Selon le Taskīn al-Zanātī, ${judge.westAfricanName} (${judge.transliteration}) gouverne naturellement la Maison ${judge.id} (${naturalSeatOfJudge.englishName}), ",
         )
@@ -939,7 +939,7 @@ object AlToukhiGeomancyEngine {
           3, 7 -> 1 // Inzan, Mangouchi
           else -> 0
         }
-      if (AlToukhiHouses.dignityOf(fig, houseNum) == PlanetaryDignity.FALL) {
+      if (AlTourabHouses.dignityOf(fig, houseNum) == PlanetaryDignity.FALL) {
         t += 1
       }
       return t
@@ -975,7 +975,7 @@ object AlToukhiGeomancyEngine {
     val marsCount = houses.count { it.figure.id == 8 || it.figure.id == 14 }
     val marsCritical = listOf(6, 8, 12, 15).filter { houses[it - 1].figure.id == 8 || houses[it - 1].figure.id == 14 }
     val ruptureCritical = listOf(12, 15).filter { houses[it - 1].figure.id in setOf(5, 6, 8) }
-    val fallCount = houses.count { AlToukhiHouses.dignityOf(it.figure, it.info.number) == PlanetaryDignity.FALL }
+    val fallCount = houses.count { AlTourabHouses.dignityOf(it.figure, it.info.number) == PlanetaryDignity.FALL }
 
     val redScore =
       (if (marsCritical.isNotEmpty()) 3 else 0) +
@@ -1037,9 +1037,9 @@ object AlToukhiGeomancyEngine {
     require(houses.size == 16) { "Un Takht complet à 16 maisons est requis." }
 
     // 1) Ṣidq al-Raml wa Kadhibuh (pp. 89–90) : (M3 + M5) + (M11 + M15)
-    val partA = AlToukhiFigures.combine(houses[2].figure, houses[4].figure)
-    val partB = AlToukhiFigures.combine(houses[10].figure, houses[14].figure)
-    val validationFig = AlToukhiFigures.combine(partA, partB)
+    val partA = AlTourabFigures.combine(houses[2].figure, houses[4].figure)
+    val partB = AlTourabFigures.combine(houses[10].figure, houses[14].figure)
+    val validationFig = AlTourabFigures.combine(partA, partB)
     val appearsInHouses = houses.filter { it.figure.id == validationFig.id }.map { it.info.number }
     val isSincere = appearsInHouses.isNotEmpty()
     val m15EvenValid = houses[14].figure.totalDots % 2 == 0
@@ -1073,28 +1073,28 @@ object AlToukhiGeomancyEngine {
 
     // 2) Quatre figures élémentaires pures (pp. 77–78 & vitesse p. 134)
     val fireOfFire =
-      AlToukhiFigures.findByRanks(
+      AlTourabFigures.findByRanks(
         houses[0].figure.fire,
         houses[4].figure.fire,
         houses[8].figure.fire,
         houses[12].figure.fire,
       )
     val airOfAir =
-      AlToukhiFigures.findByRanks(
+      AlTourabFigures.findByRanks(
         houses[1].figure.air,
         houses[5].figure.air,
         houses[9].figure.air,
         houses[13].figure.air,
       )
     val waterOfWater =
-      AlToukhiFigures.findByRanks(
+      AlTourabFigures.findByRanks(
         houses[2].figure.water,
         houses[6].figure.water,
         houses[10].figure.water,
         houses[14].figure.water,
       )
     val earthOfEarth =
-      AlToukhiFigures.findByRanks(
+      AlTourabFigures.findByRanks(
         houses[3].figure.earth,
         houses[7].figure.earth,
         houses[11].figure.earth,
@@ -1121,8 +1121,8 @@ object AlToukhiGeomancyEngine {
     // 3) Bāṭin al-Takht (pp. 141–143) : M_i combinée au gouverneur naturel Taskīn(i)
     val allBatin =
       houses.map { ch ->
-        val ruler = AlToukhiHouses.taskinRulerFor(ch.info.number)
-        AlToukhiFigures.combine(ch.figure, ruler)
+        val ruler = AlTourabHouses.taskinRulerFor(ch.info.number)
+        AlTourabFigures.combine(ch.figure, ruler)
       }
     val keyHouseNumbers = listOf(1, domain.primaryHouse, 12, 15, 16).distinct().sorted()
     val batinHighlights =
@@ -1132,7 +1132,7 @@ object AlToukhiGeomancyEngine {
           houseNumber = num,
           houseLabel = "M$num · ${ch.info.englishName}",
           surfaceFigure = ch.figure,
-          taskinRuler = AlToukhiHouses.taskinRulerFor(num),
+          taskinRuler = AlTourabHouses.taskinRulerFor(num),
           batinFigure = allBatin[num - 1],
         )
       }
@@ -1207,7 +1207,7 @@ object AlToukhiGeomancyEngine {
 
     // 7) Résonances relationnelles (Ḥāwī al-Akhbār pp. 112–113, 144, 148)
     val h1 = houses[0].figure
-    val m1Rel = AlToukhiFigures.relationsFor(h1)
+    val m1Rel = AlTourabFigures.relationsFor(h1)
     val watchedHouses = listOf(domain.primaryHouse, 7, 10, 13, 14, 15, 16).distinct().filter { it != 1 }
     val relationalResonances = mutableListOf<RelationalResonanceSummary>()
     watchedHouses.forEach { houseNum ->
@@ -1271,7 +1271,7 @@ object AlToukhiGeomancyEngine {
     val ownHouses = mutableListOf<String>()
     val fallenHouses = mutableListOf<String>()
     houses.forEach { ch ->
-      when (AlToukhiHouses.dignityOf(ch.figure, ch.info.number)) {
+      when (AlTourabHouses.dignityOf(ch.figure, ch.info.number)) {
         PlanetaryDignity.OWN_AND_EXALTATION -> exaltedHouses += "M${ch.info.number}(${ch.figure.westAfricanName}★)"
         PlanetaryDignity.EXALTATION -> exaltedHouses += "M${ch.info.number}(${ch.figure.westAfricanName})"
         PlanetaryDignity.OWN_HOUSE -> ownHouses += "M${ch.info.number}(${ch.figure.westAfricanName})"
@@ -1366,18 +1366,18 @@ object AlToukhiGeomancyEngine {
     val s2 = houses[3].figure
     val s3 = houses[6].figure
     val s4 = houses[9].figure
-    val s5 = AlToukhiFigures.findByRanks(s1.fire, s2.fire, s3.fire, s4.fire)
-    val s6 = AlToukhiFigures.findByRanks(s1.air, s2.air, s3.air, s4.air)
-    val s7 = AlToukhiFigures.findByRanks(s1.water, s2.water, s3.water, s4.water)
-    val s8 = AlToukhiFigures.findByRanks(s1.earth, s2.earth, s3.earth, s4.earth)
-    val s9 = AlToukhiFigures.combine(s1, s2)
-    val s10 = AlToukhiFigures.combine(s3, s4)
-    val s11 = AlToukhiFigures.combine(s5, s6)
-    val s12 = AlToukhiFigures.combine(s7, s8)
-    val s13 = AlToukhiFigures.combine(s9, s10)
-    val s14 = AlToukhiFigures.combine(s11, s12)
-    val s15 = AlToukhiFigures.combine(s13, s14)
-    val s16 = AlToukhiFigures.combine(s15, s1)
+    val s5 = AlTourabFigures.findByRanks(s1.fire, s2.fire, s3.fire, s4.fire)
+    val s6 = AlTourabFigures.findByRanks(s1.air, s2.air, s3.air, s4.air)
+    val s7 = AlTourabFigures.findByRanks(s1.water, s2.water, s3.water, s4.water)
+    val s8 = AlTourabFigures.findByRanks(s1.earth, s2.earth, s3.earth, s4.earth)
+    val s9 = AlTourabFigures.combine(s1, s2)
+    val s10 = AlTourabFigures.combine(s3, s4)
+    val s11 = AlTourabFigures.combine(s5, s6)
+    val s12 = AlTourabFigures.combine(s7, s8)
+    val s13 = AlTourabFigures.combine(s9, s10)
+    val s14 = AlTourabFigures.combine(s11, s12)
+    val s15 = AlTourabFigures.combine(s13, s14)
+    val s16 = AlTourabFigures.combine(s15, s1)
 
     fun bahriHierarchyScore(fig: GeomanticFigure): Int =
       when (fig.polarity) {
@@ -1418,14 +1418,14 @@ object AlToukhiGeomancyEngine {
         else -> MatchOutcome.DRAW
       }
     val campAFire =
-      AlToukhiFigures.findByRanks(
+      AlTourabFigures.findByRanks(
         houses[0].figure.fire,
         houses[1].figure.fire,
         houses[8].figure.fire,
         houses[12].figure.fire,
       )
     val campBFire =
-      AlToukhiFigures.findByRanks(
+      AlTourabFigures.findByRanks(
         houses[4].figure.fire,
         houses[5].figure.fire,
         houses[10].figure.fire,
@@ -1447,22 +1447,22 @@ object AlToukhiGeomancyEngine {
 
     // 5) Duel des Awtād Croisés (Al-Fulk al-Mashḥūn p. 316) & Dignités Sharaf/Hubūṭ
     val crossedAwtadA =
-      AlToukhiFigures.findByRanks(
+      AlTourabFigures.findByRanks(
         houses[0].figure.fire,
         houses[3].figure.air,
         houses[6].figure.water,
         houses[9].figure.earth,
       )
     val crossedAwtadB =
-      AlToukhiFigures.findByRanks(
+      AlTourabFigures.findByRanks(
         houses[9].figure.fire,
         houses[6].figure.air,
         houses[3].figure.water,
         houses[0].figure.earth,
       )
-    val crossedCombined = AlToukhiFigures.combine(crossedAwtadA, crossedAwtadB)
-    val crossScoreA = AlToukhiFigures.hawiStrengthTier(crossedAwtadA).rankWeight * 2 + crossedAwtadA.activeRankCount
-    val crossScoreB = AlToukhiFigures.hawiStrengthTier(crossedAwtadB).rankWeight * 2 + crossedAwtadB.activeRankCount
+    val crossedCombined = AlTourabFigures.combine(crossedAwtadA, crossedAwtadB)
+    val crossScoreA = AlTourabFigures.hawiStrengthTier(crossedAwtadA).rankWeight * 2 + crossedAwtadA.activeRankCount
+    val crossScoreB = AlTourabFigures.hawiStrengthTier(crossedAwtadB).rankWeight * 2 + crossedAwtadB.activeRankCount
     val crossedAwtadVerdict =
       when {
         crossedAwtadA.id == crossedAwtadB.id || crossedCombined.id == 4 -> MatchOutcome.DRAW
@@ -1473,7 +1473,7 @@ object AlToukhiGeomancyEngine {
     activeNotes += "Awtād croisés (p. 316) : ${crossedAwtadA.westAfricanName} vs ${crossedAwtadB.westAfricanName} → ${crossedAwtadVerdict.shortLabel}"
 
     val campAHousesDignity = listOf(1, 2, 10, 13).sumOf { hNum ->
-      when (AlToukhiHouses.dignityOf(houses[hNum - 1].figure, hNum)) {
+      when (AlTourabHouses.dignityOf(houses[hNum - 1].figure, hNum)) {
         PlanetaryDignity.OWN_AND_EXALTATION -> 2
         PlanetaryDignity.EXALTATION, PlanetaryDignity.OWN_HOUSE -> 1
         PlanetaryDignity.FALL -> -1
@@ -1481,7 +1481,7 @@ object AlToukhiGeomancyEngine {
       }
     }
     val campBHousesDignity = listOf(4, 7, 8, 14).sumOf { hNum ->
-      when (AlToukhiHouses.dignityOf(houses[hNum - 1].figure, hNum)) {
+      when (AlTourabHouses.dignityOf(houses[hNum - 1].figure, hNum)) {
         PlanetaryDignity.OWN_AND_EXALTATION -> 2
         PlanetaryDignity.EXALTATION, PlanetaryDignity.OWN_HOUSE -> 1
         PlanetaryDignity.FALL -> -1
@@ -1538,17 +1538,17 @@ object AlToukhiGeomancyEngine {
     val h14 = houses[13].figure
     val h15 = houses[14].figure
 
-    val pairA = AlToukhiFigures.combine(h1, h2)
-    val pairB = AlToukhiFigures.combine(h7, h8)
+    val pairA = AlTourabFigures.combine(h1, h2)
+    val pairB = AlTourabFigures.combine(h7, h8)
 
     val pairScoreA =
-      AlToukhiFigures.hawiStrengthTier(h1).rankWeight +
-        AlToukhiFigures.hawiStrengthTier(h2).rankWeight +
-        AlToukhiFigures.hawiStrengthTier(pairA).rankWeight
+      AlTourabFigures.hawiStrengthTier(h1).rankWeight +
+        AlTourabFigures.hawiStrengthTier(h2).rankWeight +
+        AlTourabFigures.hawiStrengthTier(pairA).rankWeight
     val pairScoreB =
-      AlToukhiFigures.hawiStrengthTier(h7).rankWeight +
-        AlToukhiFigures.hawiStrengthTier(h8).rankWeight +
-        AlToukhiFigures.hawiStrengthTier(pairB).rankWeight
+      AlTourabFigures.hawiStrengthTier(h7).rankWeight +
+        AlTourabFigures.hawiStrengthTier(h8).rankWeight +
+        AlTourabFigures.hawiStrengthTier(pairB).rankWeight
 
     val pairVerdict =
       when {
@@ -1565,7 +1565,7 @@ object AlToukhiGeomancyEngine {
     val truceJamaa = h15.id == 4 || (h1.id == 4 && h7.id == 4)
 
     fun houseDignityScore(houseNum: Int): Int =
-      when (AlToukhiHouses.dignityOf(houses[houseNum - 1].figure, houseNum)) {
+      when (AlTourabHouses.dignityOf(houses[houseNum - 1].figure, houseNum)) {
         PlanetaryDignity.OWN_AND_EXALTATION -> 2
         PlanetaryDignity.EXALTATION, PlanetaryDignity.OWN_HOUSE -> 1
         PlanetaryDignity.FALL -> -1
@@ -1695,9 +1695,9 @@ object AlToukhiGeomancyEngine {
     val targetFig = houses[targetHouseNum - 1].figure
     val judge = houses[14].figure
 
-    val pCompatTarget = AlToukhiHouses.planetaryCompatibility(h1.planet, targetFig.planet)
-    val eCompatTarget = AlToukhiHouses.elementalCompatibility(h1.dominantElement, targetFig.dominantElement)
-    val pCompatJudge = AlToukhiHouses.planetaryCompatibility(h1.planet, judge.planet)
+    val pCompatTarget = AlTourabHouses.planetaryCompatibility(h1.planet, targetFig.planet)
+    val eCompatTarget = AlTourabHouses.elementalCompatibility(h1.dominantElement, targetFig.dominantElement)
+    val pCompatJudge = AlTourabHouses.planetaryCompatibility(h1.planet, judge.planet)
     val planetarySympathyNote =
       "M1 (${h1.westAfricanName}) ↔ M$targetHouseNum (${targetFig.westAfricanName}) : $pCompatTarget ; $eCompatTarget · " +
         "M1 ↔ Juge M15 : $pCompatJudge."
@@ -1709,7 +1709,7 @@ object AlToukhiGeomancyEngine {
         val figA = houses[a - 1].figure
         val figB = houses[b - 1].figure
         if (figA.id == figB.id) {
-          val aspect = AlToukhiHouses.aspectBetweenHouses(a, b)
+          val aspect = AlTourabHouses.aspectBetweenHouses(a, b)
           if (aspect != null) {
             aspectLinks +=
               HouseAspectLink(
@@ -1735,11 +1735,11 @@ object AlToukhiGeomancyEngine {
 
     val domainFigId = houses[domain.primaryHouse - 1].figure.id
     val appearances = houses.filter { it.figure.id == domainFigId }.map { it.info.number }
-    val primaryDuration = AlToukhiHouses.tarabulusiDurationForHouse(domain.primaryHouse)
+    val primaryDuration = AlTourabHouses.tarabulusiDurationForHouse(domain.primaryHouse)
     val firstRepeat = appearances.firstOrNull { it != domain.primaryHouse }
     val tarabulusiTimingHint =
       if (firstRepeat != null) {
-        "Échelle Al-Ṭarābulusī (MS 2380/2405) : M${domain.primaryHouse} ($primaryDuration) résonne avec M$firstRepeat (${AlToukhiHouses.tarabulusiDurationForHouse(firstRepeat)})."
+        "Échelle Al-Ṭarābulusī (MS 2380/2405) : M${domain.primaryHouse} ($primaryDuration) résonne avec M$firstRepeat (${AlTourabHouses.tarabulusiDurationForHouse(firstRepeat)})."
       } else {
         "Échelle Al-Ṭarābulusī (MS 2380/2405) : cadence de base de M${domain.primaryHouse} ≈ $primaryDuration."
       }
@@ -1775,15 +1775,15 @@ object AlToukhiGeomancyEngine {
     val h10 = houses[9].figure
     val judge = houses[14].figure
 
-    val m1M10Composite = AlToukhiFigures.combine(h1, h10)
-    val m7M4Composite = AlToukhiFigures.combine(h7, h4)
+    val m1M10Composite = AlTourabFigures.combine(h1, h10)
+    val m7M4Composite = AlTourabFigures.combine(h7, h4)
 
     var scoreA = 0
     var scoreB = 0
     if (mothersOpenPoints > daughtersOpenPoints) scoreA += 1 else if (daughtersOpenPoints > mothersOpenPoints) scoreB += 1
 
-    val tierA = AlToukhiFigures.hawiStrengthTier(m1M10Composite).rankWeight
-    val tierB = AlToukhiFigures.hawiStrengthTier(m7M4Composite).rankWeight
+    val tierA = AlTourabFigures.hawiStrengthTier(m1M10Composite).rankWeight
+    val tierB = AlTourabFigures.hawiStrengthTier(m7M4Composite).rankWeight
     if (tierA > tierB) scoreA += 2 else if (tierB > tierA) scoreB += 2
 
     if (m1M10Composite.id == judge.id) scoreA += 1
@@ -1795,11 +1795,11 @@ object AlToukhiGeomancyEngine {
     var aspectScoreB = if (10 in sameM7M10) 2 else 0
 
     sameM1M10.forEach { hNum ->
-      val asp = AlToukhiHouses.aspectBetweenHouses(1, hNum)
+      val asp = AlTourabHouses.aspectBetweenHouses(1, hNum)
       if (asp != null) aspectScoreA += if (asp.isHarmonious) 1 else -1
     }
     sameM7M10.forEach { hNum ->
-      val asp = AlToukhiHouses.aspectBetweenHouses(7, hNum)
+      val asp = AlTourabHouses.aspectBetweenHouses(7, hNum)
       if (asp != null) aspectScoreB += if (asp.isHarmonious) 1 else -1
     }
 

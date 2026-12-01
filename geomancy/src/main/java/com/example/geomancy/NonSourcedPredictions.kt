@@ -195,7 +195,7 @@ fun computeContestMatchPrecision(
         3, 7 -> 1 // Inzan, Mangouchi
         else -> 0
       }
-    if (AlToukhiHouses.dignityOf(fig, houseNum) == PlanetaryDignity.FALL) {
+    if (AlTourabHouses.dignityOf(fig, houseNum) == PlanetaryDignity.FALL) {
       t += 1
     }
     return t
@@ -231,7 +231,7 @@ fun computeContestMatchPrecision(
   val marsCount = houses.count { it.figure.id == 8 || it.figure.id == 14 }
   val marsCritical = listOf(6, 8, 12, 15).filter { houses[it - 1].figure.id == 8 || houses[it - 1].figure.id == 14 }
   val ruptureCritical = listOf(12, 15).filter { houses[it - 1].figure.id in setOf(5, 6, 8) }
-  val fallCount = houses.count { AlToukhiHouses.dignityOf(it.figure, it.info.number) == PlanetaryDignity.FALL }
+  val fallCount = houses.count { AlTourabHouses.dignityOf(it.figure, it.info.number) == PlanetaryDignity.FALL }
 
   val redScore =
     (if (marsCritical.isNotEmpty()) 3 else 0) +

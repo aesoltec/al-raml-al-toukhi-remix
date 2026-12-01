@@ -73,7 +73,7 @@ import com.example.R
 import com.example.data.ArchiveExportFormat
 import com.example.data.SavedThemeEntity
 import kotlinx.coroutines.launch
-import com.example.geomancy.AlToukhiFigures
+import com.example.geomancy.AlTourabFigures
 import com.example.geomancy.ArchiveFrequencyReport
 import com.example.geomancy.ArchiveRecurrenceReport
 import com.example.geomancy.CalibrationReport
@@ -773,9 +773,9 @@ private fun SavedThemeCard(
   onEditContext: () -> Unit,
   onDelete: () -> Unit,
 ) {
-  val judgeFigure = remember(entity.judgeFigureId) { AlToukhiFigures.findById(entity.judgeFigureId) }
+  val judgeFigure = remember(entity.judgeFigureId) { AlTourabFigures.findById(entity.judgeFigureId) }
   val outcomeFigure =
-    remember(entity.outcomeFigureId) { AlToukhiFigures.findById(entity.outcomeFigureId) }
+    remember(entity.outcomeFigureId) { AlTourabFigures.findById(entity.outcomeFigureId) }
   val polarity =
     remember(entity.overallPolarityName) {
       runCatching { FortunePolarity.valueOf(entity.overallPolarityName) }

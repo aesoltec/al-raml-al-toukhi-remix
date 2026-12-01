@@ -52,8 +52,8 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.FigureEncyclopediaRepository
 import com.example.data.GeomanticFigureEntity
-import com.example.geomancy.AlToukhiFigures
-import com.example.geomancy.AlToukhiHouses
+import com.example.geomancy.AlTourabFigures
+import com.example.geomancy.AlTourabHouses
 import com.example.geomancy.Element
 import com.example.geomancy.FortunePolarity
 import com.example.geomancy.GeomanticFigure
@@ -126,8 +126,8 @@ fun FiguresCatalogScreen(
   val filteredHouses =
     remember(uiState.figureSearchQuery, uiState.figureElementFilter) {
       val q = uiState.figureSearchQuery.trim().lowercase()
-      AlToukhiHouses.all.filter { house ->
-        val ruler = AlToukhiHouses.taskinRulerFor(house.number)
+      AlTourabHouses.all.filter { house ->
+        val ruler = AlTourabHouses.taskinRulerFor(house.number)
         val matchesQuery =
           q.isEmpty() ||
             "m${house.number}".contains(q) ||
@@ -299,7 +299,7 @@ fun FiguresCatalogScreen(
           }
         } else {
           items(displayedFigureEntities, key = { it.id }) { entity ->
-            val domainFig = remember(entity.id) { AlToukhiFigures.findById(entity.id) }
+            val domainFig = remember(entity.id) { AlTourabFigures.findById(entity.id) }
             FigureCatalogRow(
               entity = entity,
               figure = domainFig,
@@ -323,7 +323,7 @@ fun FiguresCatalogScreen(
           items(filteredHouses, key = { it.number }) { house ->
             HouseCatalogRow(
               house = house,
-              onOpenRulerFigure = { onSelectFigure(AlToukhiHouses.taskinRulerFor(house.number)) },
+              onOpenRulerFigure = { onSelectFigure(AlTourabHouses.taskinRulerFor(house.number)) },
             )
           }
         }
@@ -488,7 +488,7 @@ private fun HouseCatalogRow(
   onOpenRulerFigure: () -> Unit,
 ) {
   val extColors = AlRamlColors.extended
-  val ruler = remember(house.taskinRulerId) { AlToukhiHouses.taskinRulerFor(house.number) }
+  val ruler = remember(house.taskinRulerId) { AlTourabHouses.taskinRulerFor(house.number) }
 
   LiquidGlassCard(
     modifier =
@@ -560,13 +560,13 @@ fun FigureDetailBottomSheet(
   onSelectFigure: (GeomanticFigure) -> Unit = {},
 ) {
   val extColors = AlRamlColors.extended
-  val taskinHouse = AlToukhiHouses.findByNumber(figure.id)
-  val sharafHouseNum = AlToukhiHouses.sharafHouseFor(figure.planet)
-  val hubutHouseNum = AlToukhiHouses.hubutHouseFor(figure.planet)
-  val sharafHouse = AlToukhiHouses.findByNumber(sharafHouseNum)
-  val hubutHouse = AlToukhiHouses.findByNumber(hubutHouseNum)
-  val hawiTier = remember(figure) { AlToukhiFigures.hawiStrengthTier(figure) }
-  val relations = remember(figure) { AlToukhiFigures.relationsFor(figure) }
+  val taskinHouse = AlTourabHouses.findByNumber(figure.id)
+  val sharafHouseNum = AlTourabHouses.sharafHouseFor(figure.planet)
+  val hubutHouseNum = AlTourabHouses.hubutHouseFor(figure.planet)
+  val sharafHouse = AlTourabHouses.findByNumber(sharafHouseNum)
+  val hubutHouse = AlTourabHouses.findByNumber(hubutHouseNum)
+  val hawiTier = remember(figure) { AlTourabFigures.hawiStrengthTier(figure) }
+  val relations = remember(figure) { AlTourabFigures.relationsFor(figure) }
   val rankElements = listOf(Element.FIRE, Element.AIR, Element.WATER, Element.EARTH)
   val rankTitles = listOf("Tête (Raʾs)", "Poitrine (Ṣadr)", "Ventre (Baṭn)", "Pieds (Qadam)")
 

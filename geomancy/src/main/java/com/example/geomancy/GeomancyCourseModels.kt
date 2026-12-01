@@ -10,7 +10,7 @@ data class CourseFigureFocus(
   val visualRepresentation: String = "",
 ) {
   val figure: GeomanticFigure
-    get() = AlToukhiFigures.findById(figureId)
+    get() = AlTourabFigures.findById(figureId)
 
   val displayVisual: String
     get() = if (visualRepresentation.isNotEmpty()) visualRepresentation else figure.visualRepresentation
@@ -36,7 +36,7 @@ data class CourseTakhtExample(
   }
 
   fun computeReading(weightTable: FigureWeightTable = FigureWeightTable.default()): TakhtReading =
-    AlToukhiGeomancyEngine.castFromDotCounts(
+    AlTourabGeomancyEngine.castFromDotCounts(
       sixteenCounts = motherDotCounts,
       domain = domain,
       questionText = question,

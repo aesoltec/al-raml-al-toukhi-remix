@@ -79,7 +79,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
-import com.example.geomancy.AlToukhiFigures
+import com.example.geomancy.AlTourabFigures
 import com.example.geomancy.Element
 import com.example.geomancy.GeomanticFigure
 import com.example.geomancy.Planet
@@ -429,7 +429,7 @@ fun CastScreen(
           modifier = Modifier.height(380.dp),
           verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-          items(AlToukhiFigures.allInWestAfricanOrder, key = { it.id }) { fig ->
+          items(AlTourabFigures.allInWestAfricanOrder, key = { it.id }) { fig ->
             Surface(
               modifier =
                 Modifier.fillMaxWidth().clickable {

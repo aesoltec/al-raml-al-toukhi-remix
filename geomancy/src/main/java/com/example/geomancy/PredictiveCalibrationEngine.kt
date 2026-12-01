@@ -27,7 +27,7 @@ object PredictiveCalibrationEngine {
         accuracyByLeague = emptyList(),
         accuracyByMatchType = emptyList(),
         figureDeltas =
-          AlToukhiFigures.allInWestAfricanOrder.map { fig ->
+          AlTourabFigures.allInWestAfricanOrder.map { fig ->
             val w = baseline.weightFor(fig)
             FigureWeightDelta(
               figure = fig,
@@ -42,7 +42,7 @@ object PredictiveCalibrationEngine {
     val readings =
       samples.map { sample ->
         sample to
-          AlToukhiGeomancyEngine.castFromDotCounts(
+          AlTourabGeomancyEngine.castFromDotCounts(
             sixteenCounts = sample.motherDotCounts,
             domain = QuestionDomain.CONTEST,
             questionText = sample.title,
@@ -78,7 +78,7 @@ object PredictiveCalibrationEngine {
       val decay = 1.0 / (1.0 + epoch * 0.04)
       for ((sample, reading) in readings) {
         val candidateTable = FigureWeightTable(currentWeights.toMap(), baseline.drawThreshold, isCalibrated = true)
-        val pred = AlToukhiGeomancyEngine.predictContestOutcome(reading.houses, candidateTable)
+        val pred = AlTourabGeomancyEngine.predictContestOutcome(reading.houses, candidateTable)
         val diff = pred.sideAScore - pred.sideBScore
 
         val targetError =
@@ -115,7 +115,7 @@ object PredictiveCalibrationEngine {
       val candidateTable = FigureWeightTable(roundedMap, baseline.drawThreshold, isCalibrated = true)
       val candidateCorrect =
         readings.count { (sample, reading) ->
-          AlToukhiGeomancyEngine.predictContestOutcome(reading.houses, candidateTable).predictedOutcome ==
+          AlTourabGeomancyEngine.predictContestOutcome(reading.houses, candidateTable).predictedOutcome ==
             sample.actualOutcome
         }
       val candidateLoss = computeMarginLoss(readings, candidateTable)
@@ -153,7 +153,7 @@ object PredictiveCalibrationEngine {
       }
 
     val figureDeltas =
-      AlToukhiFigures.allInWestAfricanOrder.map { fig ->
+      AlTourabFigures.allInWestAfricanOrder.map { fig ->
         val baseW = baseline.weightFor(fig)
         val calW = finalTable.weightFor(fig)
         FigureWeightDelta(
@@ -207,7 +207,7 @@ object PredictiveCalibrationEngine {
     houses: List<ChartHouse>,
     weightTable: FigureWeightTable,
   ): MatchEvaluationDetail {
-    val prediction = AlToukhiGeomancyEngine.predictContestOutcome(houses, weightTable)
+    val prediction = AlTourabGeomancyEngine.predictContestOutcome(houses, weightTable)
     return MatchEvaluationDetail(
       sample = sample,
       predictedOutcome = prediction.predictedOutcome,
@@ -246,7 +246,7 @@ object PredictiveCalibrationEngine {
     weightTable: FigureWeightTable,
   ): Double =
     readings.sumOf { (sample, reading) ->
-      val pred = AlToukhiGeomancyEngine.predictContestOutcome(reading.houses, weightTable)
+      val pred = AlTourabGeomancyEngine.predictContestOutcome(reading.houses, weightTable)
       val diff = pred.sideAScore - pred.sideBScore
       when (sample.actualOutcome) {
         MatchOutcome.CAMP_A_WIN -> (1.5 - diff).coerceAtLeast(0.0)
@@ -287,7 +287,7 @@ object PredictiveCalibrationEngine {
     }
 
     val stats =
-      AlToukhiFigures.allInWestAfricanOrder.map { fig ->
+      AlTourabFigures.allInWestAfricanOrder.map { fig ->
         val total = totalCounts[fig.id] ?: 0
         val mothers = motherCounts[fig.id] ?: 0
         val derived = derivedCounts[fig.id] ?: 0
@@ -415,7 +415,7 @@ object PredictiveCalibrationEngine {
         .map { (signature, groupEntries) ->
           val sampleCounts = groupEntries.first().motherDotCounts
           val sampleReading =
-            AlToukhiGeomancyEngine.castFromDotCounts(
+            AlTourabGeomancyEngine.castFromDotCounts(
               sixteenCounts = sampleCounts,
               domain = groupEntries.first().domain,
             )

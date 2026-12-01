@@ -4,7 +4,7 @@ package com.example.geomancy
  * Les 16 Maisons (Buyut al-Raml) du Takht al-Raml selon les manuels de Cheikh al-Toukhi,
  * avec leurs gouverneurs naturels du Taskin et leurs règles de dérivation.
  */
-object AlToukhiHouses {
+object AlTourabHouses {
 
   val all: List<HouseInfo> =
     listOf(
@@ -190,7 +190,7 @@ object AlToukhiHouses {
     all.getOrNull(number - 1) ?: error("Le numéro de maison doit être entre 1 et 16, reçu $number")
 
   fun taskinRulerFor(number: Int): GeomanticFigure =
-    AlToukhiFigures.findById(findByNumber(number).taskinRulerId)
+    AlTourabFigures.findById(findByNumber(number).taskinRulerId)
 
   /**
    * Maison d'Exaltation (al-Sharaf) selon « Al-Fulk al-Mashḥūn » (pp. 67–68).

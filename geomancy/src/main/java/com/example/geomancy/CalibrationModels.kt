@@ -12,7 +12,7 @@ enum class MatchOutcome(val label: String, val shortLabel: String) {
 
 /**
  * Table des poids attribués aux 16 figures géomantiques pour le calcul d'Al-Ghālib wa-l-Maghlūb.
- * Les clés correspondent aux identifiants Taskīn (1..16) de [AlToukhiFigures].
+ * Les clés correspondent aux identifiants Taskīn (1..16) de [AlTourabFigures].
  */
 data class FigureWeightTable(
   val weightsByFigureId: Map<Int, Double>,
@@ -48,7 +48,7 @@ data class FigureWeightTable(
 
     fun default(): FigureWeightTable =
       FigureWeightTable(
-        weightsByFigureId = AlToukhiFigures.all.associate { it.id to defaultWeightFor(it) },
+        weightsByFigureId = AlTourabFigures.all.associate { it.id to defaultWeightFor(it) },
         drawThreshold = 3.0,
         isCalibrated = false,
       )

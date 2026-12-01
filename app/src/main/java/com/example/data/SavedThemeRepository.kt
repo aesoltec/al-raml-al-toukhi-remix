@@ -1,6 +1,6 @@
 package com.example.data
 
-import com.example.geomancy.AlToukhiGeomancyEngine
+import com.example.geomancy.AlTourabGeomancyEngine
 import com.example.geomancy.ArchiveRecurrenceReport
 import com.example.geomancy.CalibrationReport
 import com.example.geomancy.FigureWeightTable
@@ -272,7 +272,7 @@ class SavedThemeRepository(
     PredictiveCalibrationEngine.nov17RealMatchSamples().forEach { sample ->
       if (sample.title.lowercase() !in existingTitles) {
         val reading =
-          AlToukhiGeomancyEngine.castFromDotCounts(
+          AlTourabGeomancyEngine.castFromDotCounts(
             sixteenCounts = sample.motherDotCounts,
             domain = QuestionDomain.CONTEST,
             questionText = sample.title,
@@ -301,14 +301,14 @@ class SavedThemeRepository(
     PredictiveCalibrationEngine.nov18ConsultationDraws().forEach { seed ->
       if (seed.title.lowercase() !in existingTitles) {
         val reading =
-          AlToukhiGeomancyEngine.castFromDotCounts(
+          AlTourabGeomancyEngine.castFromDotCounts(
             sixteenCounts = seed.motherDotCounts,
             domain = QuestionDomain.CONTEST,
             questionText = seed.title,
             activePlanetHour = Planet.MERCURY,
             weightTable = weightTable,
           )
-        val prediction = AlToukhiGeomancyEngine.predictContestOutcome(reading.houses, weightTable)
+        val prediction = AlTourabGeomancyEngine.predictContestOutcome(reading.houses, weightTable)
         val scoreA = FigureWeightTable.formatWeight(prediction.sideAScore)
         val scoreB = FigureWeightTable.formatWeight(prediction.sideBScore)
         val note =
@@ -404,7 +404,7 @@ class SavedThemeRepository(
         .getOrDefault(Planet.JUPITER)
     val dotCounts = parseMotherCounts(entity.motherDotCountsCsv)
 
-    return AlToukhiGeomancyEngine.castFromDotCounts(
+    return AlTourabGeomancyEngine.castFromDotCounts(
       sixteenCounts = dotCounts,
       domain = domain,
       questionText = entity.questionText,
