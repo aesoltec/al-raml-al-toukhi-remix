@@ -4,11 +4,11 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-class AlToukhiGeomancyEngineTest {
+class AlTourabGeomancyEngineTest {
 
   @Test
   fun allSixteenFiguresAreUniqueAndComplete() {
-    val figures = AlToukhiFigures.all
+    val figures = AlTourabFigures.all
     assertEquals(16, figures.size)
     assertEquals(16, figures.map { it.code }.toSet().size)
     assertEquals(16, figures.map { it.id }.toSet().size)
@@ -19,7 +19,7 @@ class AlToukhiGeomancyEngineTest {
 
   @Test
   fun allSixteenHousesMapToValidTaskinRulers() {
-    val houses = AlToukhiHouses.all
+    val houses = AlTourabHouses.all
     assertEquals(16, houses.size)
     assertEquals((1..16).toSet(), houses.map { it.number }.toSet())
     assertEquals((1..16).toSet(), houses.map { it.taskinRulerId }.toSet())
@@ -27,13 +27,13 @@ class AlToukhiGeomancyEngineTest {
 
   @Test
   fun daughterAndNieceAndJudgeDerivationsFollowExactParityRules() {
-    val m1 = AlToukhiFigures.findById(1) // 1222 Adama
-    val m2 = AlToukhiFigures.findById(2) // 2121 Ousmana
-    val m3 = AlToukhiFigures.findById(11) // 2211 Nouhoun
-    val m4 = AlToukhiFigures.findById(16) // 1111 Taliki
+    val m1 = AlTourabFigures.findById(1) // 1222 Adama
+    val m2 = AlTourabFigures.findById(2) // 2121 Ousmana
+    val m3 = AlTourabFigures.findById(11) // 2211 Nouhoun
+    val m4 = AlTourabFigures.findById(16) // 1111 Taliki
 
     val reading =
-      AlToukhiGeomancyEngine.castFromMothers(
+      AlTourabGeomancyEngine.castFromMothers(
         mothers = listOf(m1, m2, m3, m4),
         domain = QuestionDomain.WEALTH,
       )
@@ -50,17 +50,17 @@ class AlToukhiGeomancyEngineTest {
     assertEquals("1122", reading.house(10).figure.code)
     assertEquals("Kalalaw", reading.house(10).figure.westAfricanName)
 
-    val expectedJudge = AlToukhiFigures.combine(reading.house(13).figure, reading.house(14).figure)
+    val expectedJudge = AlTourabFigures.combine(reading.house(13).figure, reading.house(14).figure)
     assertEquals(expectedJudge.code, reading.house(15).figure.code)
 
-    val expected16 = AlToukhiFigures.combine(reading.house(15).figure, reading.house(1).figure)
+    val expected16 = AlTourabFigures.combine(reading.house(15).figure, reading.house(1).figure)
     assertEquals(expected16.code, reading.house(16).figure.code)
   }
 
   @Test
   fun dotCountCastingProducesValidSixteenHouseTakht() {
     val counts = listOf(7, 8, 10, 12, 9, 11, 6, 14, 5, 13, 8, 10, 7, 9, 11, 13)
-    val reading = AlToukhiGeomancyEngine.castFromDotCounts(counts, QuestionDomain.HIDDEN_INTENT)
+    val reading = AlTourabGeomancyEngine.castFromDotCounts(counts, QuestionDomain.HIDDEN_INTENT)
 
     assertEquals(16, reading.houses.size)
     assertTrue(reading.analysis.abjadExtraction.totalAbjadSum > 0)
@@ -69,13 +69,13 @@ class AlToukhiGeomancyEngineTest {
 
   @Test
   fun contestAnalysisAccountsForFoundationMujawaraAndRepeatedJudge() {
-    val m1 = AlToukhiFigures.findByRanks(PointParity.ODD, PointParity.ODD, PointParity.ODD, PointParity.ODD) // Taliki
-    val m2 = AlToukhiFigures.findByRanks(PointParity.ODD, PointParity.ODD, PointParity.ODD, PointParity.EVEN) // Lawsana
-    val m3 = AlToukhiFigures.findByRanks(PointParity.EVEN, PointParity.ODD, PointParity.ODD, PointParity.ODD) // Malidjou
-    val m4 = AlToukhiFigures.findByRanks(PointParity.ODD, PointParity.EVEN, PointParity.ODD, PointParity.EVEN) // Inzan
+    val m1 = AlTourabFigures.findByRanks(PointParity.ODD, PointParity.ODD, PointParity.ODD, PointParity.ODD) // Taliki
+    val m2 = AlTourabFigures.findByRanks(PointParity.ODD, PointParity.ODD, PointParity.ODD, PointParity.EVEN) // Lawsana
+    val m3 = AlTourabFigures.findByRanks(PointParity.EVEN, PointParity.ODD, PointParity.ODD, PointParity.ODD) // Malidjou
+    val m4 = AlTourabFigures.findByRanks(PointParity.ODD, PointParity.EVEN, PointParity.ODD, PointParity.EVEN) // Inzan
 
     val reading =
-      AlToukhiGeomancyEngine.castFromMothers(
+      AlTourabGeomancyEngine.castFromMothers(
         mothers = listOf(m1, m2, m3, m4),
         domain = QuestionDomain.CONTEST,
         questionText = "Mauritanie vs Burkina Faso",
@@ -88,7 +88,7 @@ class AlToukhiGeomancyEngineTest {
   }
 
   private fun figFromCode(code: String): GeomanticFigure =
-    AlToukhiFigures.findByRanks(
+    AlTourabFigures.findByRanks(
       fire = if (code[0] == '1') PointParity.ODD else PointParity.EVEN,
       air = if (code[1] == '1') PointParity.ODD else PointParity.EVEN,
       water = if (code[2] == '1') PointParity.ODD else PointParity.EVEN,
@@ -114,7 +114,7 @@ class AlToukhiGeomancyEngineTest {
 
     matches.forEach { m ->
       val reading =
-        AlToukhiGeomancyEngine.castFromMothers(
+        AlTourabGeomancyEngine.castFromMothers(
           mothers = m.codes.map(::figFromCode),
           domain = QuestionDomain.CONTEST,
           questionText = m.name,
@@ -151,8 +151,8 @@ class AlToukhiGeomancyEngineTest {
     val beforeById = report.evaluationsBefore.associateBy { it.sample.id }
     report.evaluationsAfter.forEach { after ->
       val before = beforeById[after.sample.id]!!
-      val basePred = AlToukhiGeomancyEngine.castFromDotCounts(after.sample.motherDotCounts, QuestionDomain.CONTEST, after.sample.title, weightTable = FigureWeightTable.default())
-      val calPred = AlToukhiGeomancyEngine.castFromDotCounts(after.sample.motherDotCounts, QuestionDomain.CONTEST, after.sample.title, weightTable = report.calibratedWeights)
+      val basePred = AlTourabGeomancyEngine.castFromDotCounts(after.sample.motherDotCounts, QuestionDomain.CONTEST, after.sample.title, weightTable = FigureWeightTable.default())
+      val calPred = AlTourabGeomancyEngine.castFromDotCounts(after.sample.motherDotCounts, QuestionDomain.CONTEST, after.sample.title, weightTable = report.calibratedWeights)
       println(
         "MATCH_${after.sample.id}: ${after.sample.title} | League=${after.sample.leagueOrType} | " +
           "Base=${before.predictedOutcome.shortLabel} (${FigureWeightTable.formatWeight(before.sideAScore)}-${FigureWeightTable.formatWeight(before.sideBScore)}, ok=${before.isCorrect}) | " +
@@ -211,7 +211,7 @@ class AlToukhiGeomancyEngineTest {
     draws.forEachIndexed { idx, draw ->
       val mothers = draw.codes.map(::figFromCode)
       val baseReading =
-        AlToukhiGeomancyEngine.castFromMothers(
+        AlTourabGeomancyEngine.castFromMothers(
           mothers = mothers,
           domain = QuestionDomain.CONTEST,
           questionText = draw.title,
@@ -219,7 +219,7 @@ class AlToukhiGeomancyEngineTest {
           weightTable = FigureWeightTable.default(),
         )
       val calReading =
-        AlToukhiGeomancyEngine.castFromMothers(
+        AlTourabGeomancyEngine.castFromMothers(
           mothers = mothers,
           domain = QuestionDomain.CONTEST,
           questionText = draw.title,
@@ -227,9 +227,9 @@ class AlToukhiGeomancyEngineTest {
           weightTable = calibratedTable,
         )
       val basePred =
-        AlToukhiGeomancyEngine.predictContestOutcome(baseReading.houses, FigureWeightTable.default())
+        AlTourabGeomancyEngine.predictContestOutcome(baseReading.houses, FigureWeightTable.default())
       val calPred =
-        AlToukhiGeomancyEngine.predictContestOutcome(calReading.houses, calibratedTable)
+        AlTourabGeomancyEngine.predictContestOutcome(calReading.houses, calibratedTable)
       assertEquals(16, baseReading.houses.size)
       val housesStr =
         baseReading.houses.joinToString(", ") { h ->
@@ -250,7 +250,7 @@ class AlToukhiGeomancyEngineTest {
   fun archiveFrequencyComputationTracksAllSixteenFiguresAndTrends() {
     val nov17Readings =
       PredictiveCalibrationEngine.nov17RealMatchSamples().map { sample ->
-        AlToukhiGeomancyEngine.castFromDotCounts(
+        AlTourabGeomancyEngine.castFromDotCounts(
           sixteenCounts = sample.motherDotCounts,
           domain = QuestionDomain.CONTEST,
           questionText = sample.title,
@@ -285,7 +285,7 @@ class AlToukhiGeomancyEngineTest {
 
     val sample1 = samples.first()
     val reading =
-      AlToukhiGeomancyEngine.castFromDotCounts(
+      AlTourabGeomancyEngine.castFromDotCounts(
         sixteenCounts = sample1.motherDotCounts,
         domain = QuestionDomain.CONTEST,
         questionText = sample1.title,
@@ -299,11 +299,11 @@ class AlToukhiGeomancyEngineTest {
 
   @Test
   fun allSixteenHousesHaveExplicitElementAndTaskinRuler() {
-    assertEquals(16, AlToukhiHouses.all.size)
-    AlToukhiHouses.all.forEach { house ->
+    assertEquals(16, AlTourabHouses.all.size)
+    AlTourabHouses.all.forEach { house ->
       val expectedCycleElement = Element.entries[(house.number - 1) % 4]
       assertEquals(expectedCycleElement, house.element)
-      val ruler = AlToukhiHouses.taskinRulerFor(house.number)
+      val ruler = AlTourabHouses.taskinRulerFor(house.number)
       assertEquals(house.taskinRulerId, ruler.id)
     }
   }
@@ -377,16 +377,16 @@ class AlToukhiGeomancyEngineTest {
 
     all16.forEach { sample ->
       val reading =
-        AlToukhiGeomancyEngine.castFromDotCounts(
+        AlTourabGeomancyEngine.castFromDotCounts(
           sixteenCounts = sample.motherDotCounts,
           domain = QuestionDomain.CONTEST,
           questionText = sample.title,
         )
       val general = reading.analysis.alFulkInsights!!
       val duel = reading.analysis.contestPrediction!!.alFulkInsights!!
-      val basePred = AlToukhiGeomancyEngine.predictContestOutcome(reading.houses, FigureWeightTable.default())
-      val cal17Pred = AlToukhiGeomancyEngine.predictContestOutcome(reading.houses, calibrated17)
-      val cal16Pred = AlToukhiGeomancyEngine.predictContestOutcome(reading.houses, calibrated16)
+      val basePred = AlTourabGeomancyEngine.predictContestOutcome(reading.houses, FigureWeightTable.default())
+      val cal17Pred = AlTourabGeomancyEngine.predictContestOutcome(reading.houses, calibrated17)
+      val cal16Pred = AlTourabGeomancyEngine.predictContestOutcome(reading.houses, calibrated16)
 
       if (duel.mod9Verdict == sample.actualOutcome) mod9Ok++
       if (duel.oddVsEvenVerdict == sample.actualOutcome) oddEvenOk++
@@ -424,13 +424,13 @@ class AlToukhiGeomancyEngineTest {
     // 4 Mères toutes Fixes (Adama, Moussa, Solomana, Bayada) -> doit déclencher l'alerte Nukta (p. 90)
     val fixedMothers =
       listOf(
-        AlToukhiFigures.findById(1), // Adama FIXED
-        AlToukhiFigures.findById(4), // Moussa FIXED
-        AlToukhiFigures.findById(6), // Solomana FIXED
-        AlToukhiFigures.findById(9), // Bayada FIXED
+        AlTourabFigures.findById(1), // Adama FIXED
+        AlTourabFigures.findById(4), // Moussa FIXED
+        AlTourabFigures.findById(6), // Solomana FIXED
+        AlTourabFigures.findById(9), // Bayada FIXED
       )
     val fixedReading =
-      AlToukhiGeomancyEngine.castFromMothers(
+      AlTourabGeomancyEngine.castFromMothers(
         mothers = fixedMothers,
         domain = QuestionDomain.AUTHORITY,
       )
@@ -439,22 +439,22 @@ class AlToukhiGeomancyEngineTest {
     assertTrue(insights.reliability.m15EvenParityValid)
 
     val expectedSeal =
-      AlToukhiFigures.combine(
-        AlToukhiFigures.combine(fixedReading.house(3).figure, fixedReading.house(5).figure),
-        AlToukhiFigures.combine(fixedReading.house(11).figure, fixedReading.house(15).figure),
+      AlTourabFigures.combine(
+        AlTourabFigures.combine(fixedReading.house(3).figure, fixedReading.house(5).figure),
+        AlTourabFigures.combine(fixedReading.house(11).figure, fixedReading.house(15).figure),
       )
     assertEquals(expectedSeal.code, insights.reliability.validationFigure.code)
 
     // Vérification exacte des 4 Figures Pures (pp. 77–78)
     val expectedFire =
-      AlToukhiFigures.findByRanks(
+      AlTourabFigures.findByRanks(
         fixedReading.house(1).figure.fire,
         fixedReading.house(5).figure.fire,
         fixedReading.house(9).figure.fire,
         fixedReading.house(13).figure.fire,
       )
     val expectedWater =
-      AlToukhiFigures.findByRanks(
+      AlTourabFigures.findByRanks(
         fixedReading.house(3).figure.water,
         fixedReading.house(7).figure.water,
         fixedReading.house(11).figure.water,
@@ -466,9 +466,9 @@ class AlToukhiGeomancyEngineTest {
     // Vérification exacte du Bāṭin al-Takht (pp. 141–143)
     for (houseNum in 1..16) {
       val expectedBatin =
-        AlToukhiFigures.combine(
+        AlTourabFigures.combine(
           fixedReading.house(houseNum).figure,
-          AlToukhiHouses.taskinRulerFor(houseNum),
+          AlTourabHouses.taskinRulerFor(houseNum),
         )
       assertEquals(expectedBatin.code, insights.allBatinFigures[houseNum - 1].code)
     }
@@ -476,19 +476,19 @@ class AlToukhiGeomancyEngineTest {
     // Vérification des 5 cas du verset Mod-9 sur le jeu de données réel
     val samples = PredictiveCalibrationEngine.nov17RealMatchSamples()
     // Match 6: remA=9 (impair), remB=4 (pair) -> parités croisées, plus grand gagne => Camp A
-    val m6 = AlToukhiGeomancyEngine.castFromDotCounts(samples[5].motherDotCounts, QuestionDomain.CONTEST)
+    val m6 = AlTourabGeomancyEngine.castFromDotCounts(samples[5].motherDotCounts, QuestionDomain.CONTEST)
     assertEquals(9, m6.analysis.contestPrediction!!.alFulkInsights!!.campAMod9Remainder)
     assertEquals(4, m6.analysis.contestPrediction!!.alFulkInsights!!.campBMod9Remainder)
     assertEquals(MatchOutcome.CAMP_A_WIN, m6.analysis.contestPrediction!!.alFulkInsights!!.mod9Verdict)
 
     // Match 7: remA=4 (pair), remB=4 (pair) -> égalité paire => Camp B (Maṭlūb)
-    val m7 = AlToukhiGeomancyEngine.castFromDotCounts(samples[6].motherDotCounts, QuestionDomain.CONTEST)
+    val m7 = AlTourabGeomancyEngine.castFromDotCounts(samples[6].motherDotCounts, QuestionDomain.CONTEST)
     assertEquals(4, m7.analysis.contestPrediction!!.alFulkInsights!!.campAMod9Remainder)
     assertEquals(4, m7.analysis.contestPrediction!!.alFulkInsights!!.campBMod9Remainder)
     assertEquals(MatchOutcome.CAMP_B_WIN, m7.analysis.contestPrediction!!.alFulkInsights!!.mod9Verdict)
 
     // Match 1: remA=5 (impair), remB=3 (impair) -> même parité, plus petit gagne => Camp B
-    val m1 = AlToukhiGeomancyEngine.castFromDotCounts(samples[0].motherDotCounts, QuestionDomain.CONTEST)
+    val m1 = AlTourabGeomancyEngine.castFromDotCounts(samples[0].motherDotCounts, QuestionDomain.CONTEST)
     assertEquals(5, m1.analysis.contestPrediction!!.alFulkInsights!!.campAMod9Remainder)
     assertEquals(3, m1.analysis.contestPrediction!!.alFulkInsights!!.campBMod9Remainder)
     assertEquals(MatchOutcome.CAMP_B_WIN, m1.analysis.contestPrediction!!.alFulkInsights!!.mod9Verdict)
@@ -496,14 +496,14 @@ class AlToukhiGeomancyEngineTest {
 
   @Test
   fun hawiRelationalTransformsAndInvolutionLawsAreExact() {
-    AlToukhiFigures.all.forEach { fig ->
-      val rel = AlToukhiFigures.relationsFor(fig)
-      assertEquals(fig.id, AlToukhiFigures.relationsFor(rel.nazar).nazar.id)
-      assertEquals(fig.id, AlToukhiFigures.relationsFor(rel.nutq).nutq.id)
-      assertEquals(fig.id, AlToukhiFigures.relationsFor(rel.ittisal).ittisal.id)
-      assertEquals(fig.id, AlToukhiFigures.relationsFor(rel.infisal).infisal.id)
-      assertEquals(fig.id, AlToukhiFigures.relationsFor(rel.opposite).opposite.id)
-      assertEquals(fig.id, AlToukhiFigures.relationsFor(rel.verticalMirror).verticalMirror.id)
+    AlTourabFigures.all.forEach { fig ->
+      val rel = AlTourabFigures.relationsFor(fig)
+      assertEquals(fig.id, AlTourabFigures.relationsFor(rel.nazar).nazar.id)
+      assertEquals(fig.id, AlTourabFigures.relationsFor(rel.nutq).nutq.id)
+      assertEquals(fig.id, AlTourabFigures.relationsFor(rel.ittisal).ittisal.id)
+      assertEquals(fig.id, AlTourabFigures.relationsFor(rel.infisal).infisal.id)
+      assertEquals(fig.id, AlTourabFigures.relationsFor(rel.opposite).opposite.id)
+      assertEquals(fig.id, AlTourabFigures.relationsFor(rel.verticalMirror).verticalMirror.id)
 
       // Vérifier l'axe exact inversé pour chaque balance
       assertTrue(rel.nazar.fire != fig.fire && rel.nazar.air == fig.air && rel.nazar.water == fig.water && rel.nazar.earth == fig.earth)
@@ -512,7 +512,7 @@ class AlToukhiGeomancyEngineTest {
       assertTrue(rel.infisal.fire == fig.fire && rel.infisal.air == fig.air && rel.infisal.water == fig.water && rel.infisal.earth != fig.earth)
     }
 
-    val tierCounts = AlToukhiFigures.all.groupingBy { AlToukhiFigures.hawiStrengthTier(it) }.eachCount()
+    val tierCounts = AlTourabFigures.all.groupingBy { AlTourabFigures.hawiStrengthTier(it) }.eachCount()
     assertEquals(4, tierCounts[HawiStrengthTier.STRONG_FORTUNE])
     assertEquals(4, tierCounts[HawiStrengthTier.MIXED_FORTUNE])
     assertEquals(4, tierCounts[HawiStrengthTier.MIXED_MISFORTUNE])
@@ -522,36 +522,36 @@ class AlToukhiGeomancyEngineTest {
   @Test
   fun planetaryDignitiesTemporalZonesAndStrengthRankAreConsistent() {
     Planet.entries.forEach { planet ->
-      assertTrue(AlToukhiHouses.sharafHouseFor(planet) in 1..16)
-      assertTrue(AlToukhiHouses.hubutHouseFor(planet) in 1..16)
+      assertTrue(AlTourabHouses.sharafHouseFor(planet) in 1..16)
+      assertTrue(AlTourabHouses.hubutHouseFor(planet) in 1..16)
     }
 
-    val adama = AlToukhiFigures.findById(1) // Jupiter, Taskīn M1
-    val solomana = AlToukhiFigures.findById(6) // Saturne, Hubūṭ M1
-    val mangouchi = AlToukhiFigures.findById(7) // Saturne, Taskīn M7 & Sharaf M7
-    val kalalaw = AlToukhiFigures.findById(10) // Soleil, Sharaf M1
+    val adama = AlTourabFigures.findById(1) // Jupiter, Taskīn M1
+    val solomana = AlTourabFigures.findById(6) // Saturne, Hubūṭ M1
+    val mangouchi = AlTourabFigures.findById(7) // Saturne, Taskīn M7 & Sharaf M7
+    val kalalaw = AlTourabFigures.findById(10) // Soleil, Sharaf M1
 
-    assertEquals(PlanetaryDignity.OWN_HOUSE, AlToukhiHouses.dignityOf(adama, 1))
-    assertEquals(PlanetaryDignity.EXALTATION, AlToukhiHouses.dignityOf(adama, 4))
-    assertEquals(PlanetaryDignity.FALL, AlToukhiHouses.dignityOf(solomana, 1))
-    assertEquals(PlanetaryDignity.OWN_AND_EXALTATION, AlToukhiHouses.dignityOf(mangouchi, 7))
-    assertEquals(PlanetaryDignity.EXALTATION, AlToukhiHouses.dignityOf(kalalaw, 1))
+    assertEquals(PlanetaryDignity.OWN_HOUSE, AlTourabHouses.dignityOf(adama, 1))
+    assertEquals(PlanetaryDignity.EXALTATION, AlTourabHouses.dignityOf(adama, 4))
+    assertEquals(PlanetaryDignity.FALL, AlTourabHouses.dignityOf(solomana, 1))
+    assertEquals(PlanetaryDignity.OWN_AND_EXALTATION, AlTourabHouses.dignityOf(mangouchi, 7))
+    assertEquals(PlanetaryDignity.EXALTATION, AlTourabHouses.dignityOf(kalalaw, 1))
 
-    assertEquals(HouseTemporalRole.AWTAD_PRESENT, AlToukhiHouses.temporalRoleFor(1))
-    assertEquals(HouseTemporalRole.SUCCEDENT_FUTURE, AlToukhiHouses.temporalRoleFor(5))
-    assertEquals(HouseTemporalRole.CADENT_PAST, AlToukhiHouses.temporalRoleFor(9))
-    assertEquals(HouseTemporalRole.ZAWAYID_SYNTHESIS, AlToukhiHouses.temporalRoleFor(15))
+    assertEquals(HouseTemporalRole.AWTAD_PRESENT, AlTourabHouses.temporalRoleFor(1))
+    assertEquals(HouseTemporalRole.SUCCEDENT_FUTURE, AlTourabHouses.temporalRoleFor(5))
+    assertEquals(HouseTemporalRole.CADENT_PAST, AlTourabHouses.temporalRoleFor(9))
+    assertEquals(HouseTemporalRole.ZAWAYID_SYNTHESIS, AlTourabHouses.temporalRoleFor(15))
 
-    assertEquals((1..16).toSet(), (1..16).map { AlToukhiHouses.houseStrengthRank(it) }.toSet())
-    assertEquals(1, AlToukhiHouses.houseStrengthRank(1))
-    assertEquals(2, AlToukhiHouses.houseStrengthRank(10))
-    assertEquals(136, AlToukhiHouses.hawiTriangularValue(16))
+    assertEquals((1..16).toSet(), (1..16).map { AlTourabHouses.houseStrengthRank(it) }.toSet())
+    assertEquals(1, AlTourabHouses.houseStrengthRank(1))
+    assertEquals(2, AlTourabHouses.houseStrengthRank(10))
+    assertEquals(136, AlTourabHouses.hawiTriangularValue(16))
   }
 
   @Test
   fun crossedAwtadHawiDuelAndTemporalDynamicsIntegrateCleanly() {
     val sample = PredictiveCalibrationEngine.nov17RealMatchSamples().first()
-    val reading = AlToukhiGeomancyEngine.castFromDotCounts(sample.motherDotCounts, QuestionDomain.CONTEST, sample.title)
+    val reading = AlTourabGeomancyEngine.castFromDotCounts(sample.motherDotCounts, QuestionDomain.CONTEST, sample.title)
     val pred = reading.analysis.contestPrediction!!
     val alFulkDuel = pred.alFulkInsights!!
     val hawiDuel = pred.hawiInsights!!
@@ -559,8 +559,8 @@ class AlToukhiGeomancyEngineTest {
 
     assertTrue(alFulkDuel.crossedAwtadA != null && alFulkDuel.crossedAwtadB != null && alFulkDuel.crossedAwtadVerdict != null)
     assertTrue(alFulkDuel.dignityBalanceNote.contains("Sharaf/Hubūṭ"))
-    assertEquals(AlToukhiFigures.combine(reading.house(1).figure, reading.house(2).figure).id, hawiDuel.campAPairComposite.id)
-    assertEquals(AlToukhiFigures.combine(reading.house(7).figure, reading.house(8).figure).id, hawiDuel.campBPairComposite.id)
+    assertEquals(AlTourabFigures.combine(reading.house(1).figure, reading.house(2).figure).id, hawiDuel.campAPairComposite.id)
+    assertEquals(AlTourabFigures.combine(reading.house(7).figure, reading.house(8).figure).id, hawiDuel.campBPairComposite.id)
     assertTrue(gen.temporalDynamics != null)
     assertTrue(gen.relationalResonances.isNotEmpty())
     assertTrue(gen.dignitySummaryNote.isNotEmpty())
@@ -570,7 +570,7 @@ class AlToukhiGeomancyEngineTest {
   fun contestPredictionVerdictIsConsistentWithOutcome() {
     val samples = PredictiveCalibrationEngine.nov17RealMatchSamples()
     samples.forEach { sample ->
-      val reading = AlToukhiGeomancyEngine.castFromDotCounts(sample.motherDotCounts, QuestionDomain.CONTEST, sample.title)
+      val reading = AlTourabGeomancyEngine.castFromDotCounts(sample.motherDotCounts, QuestionDomain.CONTEST, sample.title)
       val pred = reading.analysis.contestPrediction!!
 
       // La géomancie authentique peut prédire qui gagne (duel), pas le score exact
@@ -593,28 +593,28 @@ class AlToukhiGeomancyEngineTest {
 
   @Test
   fun alQawlAspectsPlanetaryCompatibilityAndTarabulusiScaleAreExact() {
-    assertEquals(AspectRelationType.SEXTILE, AlToukhiHouses.aspectBetweenHouses(1, 3))
-    assertEquals(AspectRelationType.SEXTILE, AlToukhiHouses.aspectBetweenHouses(1, 11))
-    assertEquals(AspectRelationType.SQUARE, AlToukhiHouses.aspectBetweenHouses(1, 10))
-    assertEquals(AspectRelationType.TRINE, AlToukhiHouses.aspectBetweenHouses(1, 5))
-    assertEquals(AspectRelationType.TRINE, AlToukhiHouses.aspectBetweenHouses(2, 10))
-    assertEquals(AspectRelationType.OPPOSITION, AlToukhiHouses.aspectBetweenHouses(1, 7))
-    assertEquals(null, AlToukhiHouses.aspectBetweenHouses(1, 2))
-    assertEquals(null, AlToukhiHouses.aspectBetweenHouses(1, 13))
+    assertEquals(AspectRelationType.SEXTILE, AlTourabHouses.aspectBetweenHouses(1, 3))
+    assertEquals(AspectRelationType.SEXTILE, AlTourabHouses.aspectBetweenHouses(1, 11))
+    assertEquals(AspectRelationType.SQUARE, AlTourabHouses.aspectBetweenHouses(1, 10))
+    assertEquals(AspectRelationType.TRINE, AlTourabHouses.aspectBetweenHouses(1, 5))
+    assertEquals(AspectRelationType.TRINE, AlTourabHouses.aspectBetweenHouses(2, 10))
+    assertEquals(AspectRelationType.OPPOSITION, AlTourabHouses.aspectBetweenHouses(1, 7))
+    assertEquals(null, AlTourabHouses.aspectBetweenHouses(1, 2))
+    assertEquals(null, AlTourabHouses.aspectBetweenHouses(1, 13))
 
-    assertTrue(AlToukhiHouses.planetaryCompatibility(Planet.JUPITER, Planet.MARS).contains("Inimitié"))
-    assertTrue(AlToukhiHouses.planetaryCompatibility(Planet.JUPITER, Planet.VENUS).contains("Amitié"))
-    assertTrue(AlToukhiHouses.elementalCompatibility(Element.FIRE, Element.AIR).contains("amis"))
-    assertTrue(AlToukhiHouses.elementalCompatibility(Element.FIRE, Element.WATER).contains("contraires"))
-    assertEquals("6 mois", AlToukhiHouses.tarabulusiDurationForHouse(10))
+    assertTrue(AlTourabHouses.planetaryCompatibility(Planet.JUPITER, Planet.MARS).contains("Inimitié"))
+    assertTrue(AlTourabHouses.planetaryCompatibility(Planet.JUPITER, Planet.VENUS).contains("Amitié"))
+    assertTrue(AlTourabHouses.elementalCompatibility(Element.FIRE, Element.AIR).contains("amis"))
+    assertTrue(AlTourabHouses.elementalCompatibility(Element.FIRE, Element.WATER).contains("contraires"))
+    assertEquals("6 mois", AlTourabHouses.tarabulusiDurationForHouse(10))
   }
 
   @Test
   fun alQawlGeneralAndDuelInsightsCompute96ThresholdFiveTrianglesAndAspects() {
     // 1) 4 Mères Djamâa (2222) -> toutes les 16 maisons = Djamâa (8 pts/maison = 128 pts -> Raml Kāmil >= 96)
-    val djamaa = AlToukhiFigures.findByRanks(PointParity.EVEN, PointParity.EVEN, PointParity.EVEN, PointParity.EVEN)
+    val djamaa = AlTourabFigures.findByRanks(PointParity.EVEN, PointParity.EVEN, PointParity.EVEN, PointParity.EVEN)
     val completeReading =
-      AlToukhiGeomancyEngine.castFromMothers(
+      AlTourabGeomancyEngine.castFromMothers(
         mothers = listOf(djamaa, djamaa, djamaa, djamaa),
         domain = QuestionDomain.CONTEST,
         questionText = "Test Al-Qawl Kāmil",
@@ -628,14 +628,14 @@ class AlToukhiGeomancyEngineTest {
     assertTrue(kamil.tarabulusiTimingHint.contains("Échelle Al-Ṭarābulusī"))
 
     val duelQawl = completeReading.analysis.contestPrediction!!.alQawlInsights!!
-    assertEquals(AlToukhiFigures.combine(completeReading.house(1).figure, completeReading.house(10).figure).id, duelQawl.m1M10Composite.id)
-    assertEquals(AlToukhiFigures.combine(completeReading.house(7).figure, completeReading.house(4).figure).id, duelQawl.m7M4Composite.id)
+    assertEquals(AlTourabFigures.combine(completeReading.house(1).figure, completeReading.house(10).figure).id, duelQawl.m1M10Composite.id)
+    assertEquals(AlTourabFigures.combine(completeReading.house(7).figure, completeReading.house(4).figure).id, duelQawl.m7M4Composite.id)
     assertTrue(duelQawl.summaryNote.contains("Zanātī"))
 
     // 2) 4 Mères Taliki (1111) -> 8 maisons à 4 pts + 8 maisons à 8 pts = 92 pts (< 96 -> Raml Nāqiṣ)
-    val taliki = AlToukhiFigures.findByRanks(PointParity.ODD, PointParity.ODD, PointParity.ODD, PointParity.ODD)
+    val taliki = AlTourabFigures.findByRanks(PointParity.ODD, PointParity.ODD, PointParity.ODD, PointParity.ODD)
     val naqisReading =
-      AlToukhiGeomancyEngine.castFromMothers(
+      AlTourabGeomancyEngine.castFromMothers(
         mothers = listOf(taliki, taliki, taliki, taliki),
         domain = QuestionDomain.GENERAL,
       )
