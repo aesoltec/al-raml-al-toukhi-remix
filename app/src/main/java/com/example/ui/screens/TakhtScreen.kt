@@ -58,6 +58,7 @@ import com.example.R
 import com.example.geomancy.AlFulkGeneralInsights
 import com.example.geomancy.AlQawlAlJamiGeneralInsights
 import com.example.geomancy.AlTourabHouses
+import com.example.geomancy.AlTourabTaskins
 import com.example.geomancy.CardIntensityLevel
 import com.example.geomancy.ChartHouse
 import com.example.geomancy.Element
@@ -1609,7 +1610,7 @@ private fun TaskinSelector(
       FilterChip(
         selected = taskinType == taskin,
         onClick = { onTaskinChange(taskin) },
-        label = { Text(taskin.name) },
+        label = { Text(AlTourabTaskins.labelFor(taskin)) },
       )
     }
   }

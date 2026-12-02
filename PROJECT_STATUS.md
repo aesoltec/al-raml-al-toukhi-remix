@@ -57,7 +57,7 @@ al-raml-al-toukhi-23-nov-2026-11-41-30/
 │   └── src/main/java/com/example/geomancy/
 │       ├── AlTourabFigures.kt              # 16 figures, codes, noms, visuels
 │       ├── AlTourabHouses.kt               # 16 maisons, taskinRulerId, taskinFigureId, dignités, 15 taskīn
-│       ├── AlTourabTaskins.kt              # 15 grilles de taskīn (ZANATI, TUSI, SHUSHTARI, HABASHI, FIFTH, FULK_MASHHUN, HADBAA, ALKHAD, SAKZAJ, ABDAAH, ALBAIYA, ALURUF, ABJAD, BAZDAA, KHALAFBARBAR)
+│       ├── AlTourabTaskins.kt              # 21 taskīn (9 grilles confirmées [A], 2 partielles [B], 10 temporaires [C]) + TaskinReference
 │       ├── AlTourabGeomancyEngine.kt       # Moteur de prédiction principal (80k+ lignes)
 │       ├── GeomancyModels.kt               # HouseInfo, ChartHouse, TakhtReading, etc.
 │       ├── GeomancyCourseModels.kt         # CourseFigureFocus, CourseTakhtExample, etc.
@@ -147,9 +147,15 @@ al-raml-al-toukhi-23-nov-2026-11-41-30/
 - Taskīn FULK_MASHHUN rempli depuis Al-Fulk al-Mashḥūn, page 36 : [1, 2, 3, 4, 14, 13, 7, 8, 9, 10, 11, 12, 5, 6, 16, 15]
 - Taskīns HADBAA, ALKHAD, SAKZAJ, ABDAAH, ALBAIYA, ALURUF, ABJAD, BAZDAA, KHALAFBARBAR ajoutés à l'enum (grilles temporaires = zanati)
 - Taskīn TUSI, SHUSHTARI, HABASHI, FIFTH : structure créée, permutations à confirmer depuis sources manuscrites
-- Sélecteur de taskin intégré dans `TakhtScreen` (FilterChips, 15 taskins) ; état `taskinType` dans `GeomancyUiState` et méthode `updateTaskinType` dans ViewModel
-- 62 tests unitaires passent
-- Compilation Gradle réussie
+- Sélecteur de taskin intégré dans `TakhtScreen` (FilterChips) ; état `taskinType` dans `GeomancyUiState` et méthode `updateTaskinType` dans ViewModel
+- 9 grilles confirmées [A] relevées dans `__الفلك المشحون في علم الرمل المصون_.pdf` (dossier `doc pdf`), page par page :
+  - ABJAD (pp. 42–43 / PDF 44–45), ABDAAH (p. 54 / PDF 56), ALURUF = الحروف (p. 35 / PDF 37), BAZDAA = يزدح / العدد والمدد (pp. 46–47 / PDF 48–49), TABIIA (p. 56 / PDF 58), MIZAJ (p. 46 / PDF 48), SUKNA (p. 51 / PDF 53), DAIRA / الأصل (p. 49 / PDF 51), ADHDAD (p. 51 / PDF 53)
+  - AYQAGH [B] : le manuscrit répète النقي الخد en maisons 10 et 13 (lecture à revérifier)
+  - KHALAFBARBAR [B] : alias de ABDAAH (« تسكين ابدح للشيخ خلف البربري »)
+- `TaskinReference` (nom arabe, source, fiabilité A/B/C, grille, note) ajouté dans `AlTourabTaskins.kt` ; libellés du sélecteur enrichis
+- Restent [C] (grille neutre, non confirmée) : TUSI, SHUSHTARI, HABASHI, FIFTH, FULK_MASHHUN, HADBAA, ALKHAD, SAKZAJ, ALBAIYA
+- Tests : 45 tests unitaires passent (dont 6 nouveaux `AlTourabTaskinsTest`)
+- Compilation Gradle réussie (`:geomancy:test`, `:app:compileDebugKotlin`)
 
 ### 🔲 En cours / À faire immédiatement (Next Move)
 1. Appliquer `humanizeCourseText()` aux fichiers de cours restants (`BahriAndQawlCourseData.kt`, `ManuscriptsCourseData.kt`, etc.)
@@ -228,6 +234,7 @@ git log --oneline -10
 | 02/12/2026 | 1.2 | Ajout du taskīn FULK_MASHHUN depuis Al-Fulk al-Mashḥūn, page 36 ([1,2,3,4,14,13,7,8,9,10,11,12,5,6,16,15]), passage à 6 taskīn | LLM (session actuelle) |
 | 02/12/2026 | 1.3 | Ajout des taskins HADBAA, ALKHAD, SAKZAJ, ABDAAH, ALBAIYA, ALURUF, ABJAD, BAZDAA, KHALAFBARBAR — passage à 15 taskīn (grilles temporaires = zanati) | LLM (session actuelle) |
 | 02/12/2026 | 1.4 | Intégration du sélecteur de taskin dans TakhtScreen (FilterChips, 15 taskins) ; état taskinType dans GeomancyUiState et méthode updateTaskinType dans ViewModel | LLM (session actuelle) |
+| 02/12/2026 | 1.5 | Confirmation de 9 grilles de taskīn depuis Al-Fulk al-Mashḥūn (PDF + captures d'écran) ; ajout de TABIIA, MIZAJ, SUKNA, DAIRA, ADHDAD, AYQAGH ; métadonnées TaskinReference [A]/[B]/[C] ; 6 tests de validation des grilles | LLM (session actuelle) |
 
 > *À remplir à chaque session : ajouter une ligne avec la date, la version, les changements et l'auteur (LLM ou humain).*
 

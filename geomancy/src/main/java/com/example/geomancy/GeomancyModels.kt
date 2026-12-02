@@ -189,8 +189,9 @@ enum class HouseGroup(val label: String, val arabicLabel: String) {
 }
 
 /**
- * Les 5 taskīn (grilles de repos) canoniques de l'ʿIlm al-Raml.
+ * Les taskīn (grilles de repos) de l'ʿIlm al-Raml.
  * Chaque taskīn assigne une figure de repos à chacune des 16 maisons.
+ * Les grilles confirmées sont documentées dans AlTourabTaskins.references.
  */
 enum class TaskinType {
   /** Taskīn zanāti — tradition ouest-africaine (Sahara/Soudan), référence de ce projet. */
@@ -214,6 +215,18 @@ enum class TaskinType {
   ABJAD,
   BAZDAA,
   KHALAFBARBAR,
+  /** Taskīn al-Ṭabīʿa — classement par éléments (Al-Fulk al-Mashḥūn, p. 56). */
+  TABIIA,
+  /** Taskīn al-Mizāj — appariement des figures contraires (p. 46). */
+  MIZAJ,
+  /** Taskīn al-Suknā d'al-Zanātī (p. 51). */
+  SUKNA,
+  /** Taskīn al-Dāʾira / al-Aṣl (p. 49). */
+  DAIRA,
+  /** Taskīn al-Aḍdād — figures opposées (p. 51). */
+  ADHDAD,
+  /** Taskīn Ayqagh, dit « taskīn al-Marātib » (p. 53). */
+  AYQAGH,
 }
 
 data class HouseInfo(
