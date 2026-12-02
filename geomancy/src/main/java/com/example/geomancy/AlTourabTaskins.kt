@@ -18,6 +18,12 @@ data class TaskinReference(
   val note: String = "",
 )
 
+/** Une maison du thème au repos : numéro de maison et figure qui y repose. */
+data class RestHouseFigure(
+  val houseNumber: Int,
+  val figure: GeomanticFigure,
+)
+
 /**
  * Les taskīn (grilles de repos) de l'ʿIlm al-Raml.
  *
@@ -191,4 +197,8 @@ object AlTourabTaskins {
   /** Retourne le numéro de la maison de repos d'une figure selon un taskīn (0 si introuvable). */
   fun restHouseFor(figureId: Int, taskin: TaskinType): Int =
     grids.getValue(taskin).indexOf(figureId) + 1
+
+  /** Thème au repos complet d'un taskīn : les 16 figures dans leur maison de repos (M1→M16). */
+  fun restTheme(taskin: TaskinType): List<RestHouseFigure> =
+    (1..16).map { house -> RestHouseFigure(house, AlTourabFigures.findById(figureFor(house, taskin))) }
 }

@@ -57,6 +57,23 @@ class AlTourabTaskinsTest {
   }
 
   @Test
+  fun `rest theme exposes the sixteen figures in their rest houses`() {
+    confirmed.forEach { taskin ->
+      val theme = AlTourabTaskins.restTheme(taskin)
+      assertEquals("Thème au repos $taskin : 16 maisons", 16, theme.size)
+      theme.forEachIndexed { index, rest ->
+        assertEquals(index + 1, rest.houseNumber)
+        assertEquals(AlTourabTaskins.figureFor(index + 1, taskin), rest.figure.id)
+      }
+      assertEquals(
+        "Le thème au repos contient toutes les figures",
+        (1..16).toList(),
+        theme.map { it.figure.id }.sorted(),
+      )
+    }
+  }
+
+  @Test
   fun `rest house and figure at rest stay consistent across every taskin`() {
     TaskinType.entries.filterNot { it == TaskinType.AYQAGH }.forEach { taskin ->
       for (house in 1..16) {

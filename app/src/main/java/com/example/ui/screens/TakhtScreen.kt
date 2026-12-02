@@ -121,13 +121,22 @@ fun TakhtScreen(
   val extColors = AlRamlColors.extended
 
   Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-    TaskinSelector(taskinType = taskinType, onTaskinChange = onTaskinChange)
-
     LazyColumn(
       modifier = Modifier.fillMaxSize().widthIn(max = 760.dp).testTag("takht_screen_list"),
       contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
       verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
+      // Choix du taskīn et thème au repos correspondant
+      item {
+        TaskinSelector(taskinType = taskinType, onTaskinChange = onTaskinChange)
+      }
+      item {
+        RestThemeSection(
+          taskinType = taskinType,
+          onOpenFigureDetail = onOpenFigureDetail,
+        )
+      }
+
       // En-tête et Sentence du Juge
       item {
         LiquidGlassCard(
@@ -1588,6 +1597,73 @@ private fun AlQawlInsightsCard(
           color = MaterialTheme.colorScheme.onSurfaceVariant,
           modifier = Modifier.fillMaxWidth().padding(10.dp),
         )
+      }
+    }
+  }
+}
+
+/** Thème au repos : les 16 figures dans leur maison selon le taskīn sélectionné. */
+@Composable
+private fun RestThemeSection(
+  taskinType: TaskinType,
+  onOpenFigureDetail: (GeomanticFigure) -> Unit,
+) {
+  val reference = AlTourabTaskins.references.getValue(taskinType)
+  val restTheme = AlTourabTaskins.restTheme(taskinType)
+  LiquidGlassCard(
+    modifier = Modifier.fillMaxWidth().testTag("rest_theme_section"),
+  ) {
+    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+      Text(
+        text = "Thème au repos · ${reference.arabicName} [${reference.reliability}]",
+        style = MaterialTheme.typography.titleMedium,
+        color = MaterialTheme.colorScheme.primary,
+      )
+      Text(
+        text = if (reference.source.isEmpty()) {
+          "Grille non confirmée — valeur neutre en attendant la source manuscrite."
+        } else {
+          "Source : ${reference.source}"
+        },
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+      )
+      for (row in 0 until 4) {
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+          for (column in 0 until 4) {
+            val rest = restTheme[row * 4 + column]
+            Column(
+              modifier = Modifier
+                .weight(1f)
+                .clickable { onOpenFigureDetail(rest.figure) }
+                .testTag("rest_house_${rest.houseNumber}"),
+              horizontalAlignment = Alignment.CenterHorizontally,
+              verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+              Text(
+                text = "M${rest.houseNumber}",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.primary,
+              )
+              GeomanticFigureGlyph(
+                figure = rest.figure,
+                size = 42.dp,
+                useElementColors = true,
+              )
+              Text(
+                text = "${rest.figure.westAfricanName} (${rest.figure.arabicName})",
+                style = MaterialTheme.typography.labelSmall,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                color = MaterialTheme.colorScheme.onSurface,
+              )
+            }
+          }
+        }
       }
     }
   }
