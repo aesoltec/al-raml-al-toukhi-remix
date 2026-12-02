@@ -188,12 +188,30 @@ enum class HouseGroup(val label: String, val arabicLabel: String) {
   OUTCOME("Issue Finale (16)", "عاقبة العاقبة"),
 }
 
+/**
+ * Les 5 taskīn (grilles de repos) canoniques de l'ʿIlm al-Raml.
+ * Chaque taskīn assigne une figure de repos à chacune des 16 maisons.
+ */
+enum class TaskinType {
+  /** Taskīn zanāti — tradition ouest-africaine (Sahara/Soudan), référence de ce projet. */
+  ZANATI,
+  /** Taskīn al-Ṭūsī — tradition persane/arabe orientale. */
+  TUSI,
+  /** Taskīn al-Shūshtarī — région de Shūshtar (Perse/Irak). */
+  SHUSHTARI,
+  /** Taskīn al-Ḥabashī — tradition de la Corne de l'Afrique (Éthiopie). */
+  HABASHI,
+  /** Cinquième taskīn régional — à documenter depuis les sources manuscrites. */
+  FIFTH,
+}
+
 data class HouseInfo(
   val number: Int,
   val arabicName: String,
   val englishName: String,
   val group: HouseGroup,
   val taskinRulerId: Int,
+  val taskinFigureId: Int,  // Figure qui repose dans cette maison selon le Taskīn zanāti (défaut)
   val element: Element,
   val direction: String,
   val domainMeaning: String,

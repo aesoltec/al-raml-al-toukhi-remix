@@ -1,8 +1,11 @@
-package com.example.geomancy
+﻿package com.example.geomancy
 
 /**
  * Les 16 Maisons (Buyut al-Raml) du Takht al-Raml selon les manuels de Cheikh al-Toukhi,
  * avec leurs gouverneurs naturels du Taskin et leurs règles de dérivation.
+ *
+ * Chaque maison a sa figure de repos (taskinFigureId) selon le Taskīn zanāti.
+ * Les 5 taskīn sont supportés via AlTourabTaskins.
  */
 object AlTourabHouses {
 
@@ -14,6 +17,7 @@ object AlTourabHouses {
         englishName = "Le Consultant & l'Âme",
         group = HouseGroup.MOTHERS,
         taskinRulerId = 1,
+        taskinFigureId = 1, // Djanfa Almamy (1121) — maison de repos selon le Taskīn zanāti
         element = Element.FIRE,
         direction = "Est",
         domainMeaning = "Le corps, l'esprit, le tempérament et la position présente du consultant.",
@@ -25,6 +29,7 @@ object AlTourabHouses {
         englishName = "Biens & Subsistance",
         group = HouseGroup.MOTHERS,
         taskinRulerId = 2,
+        taskinFigureId = 2, // Adama (1222)
         element = Element.AIR,
         direction = "Est-Nord-Est",
         domainMeaning = "Revenus, biens mobiliers, ressources immédiates et appuis matériels.",
@@ -36,6 +41,7 @@ object AlTourabHouses {
         englishName = "Proches, Nouvelles & Petits Trajets",
         group = HouseGroup.MOTHERS,
         taskinRulerId = 3,
+        taskinFigureId = 3, // Malidjou (2111)
         element = Element.WATER,
         direction = "Nord-Nord-Est",
         domainMeaning = "Frères, voisins, messages, démarches courtes et déplacements proches.",
@@ -47,6 +53,7 @@ object AlTourabHouses {
         englishName = "Foyer, Racines & Fin des choses",
         group = HouseGroup.MOTHERS,
         taskinRulerId = 4,
+        taskinFigureId = 4, // Bayaro (2212)
         element = Element.EARTH,
         direction = "Nord",
         domainMeaning = "Ascendance, père, terre, demeure, patrimoine et bilan final d'une affaire.",
@@ -58,6 +65,7 @@ object AlTourabHouses {
         englishName = "Enfants, Créativité & Joies",
         group = HouseGroup.DAUGHTERS,
         taskinRulerId = 5,
+        taskinFigureId = 5, // Taliki (1111)
         element = Element.FIRE,
         direction = "Nord-Nord-Ouest",
         domainMeaning = "Descendance, bonnes nouvelles, élans créatifs, amour et présents.",
@@ -69,6 +77,7 @@ object AlTourabHouses {
         englishName = "Santé, Travail & Épreuves",
         group = HouseGroup.DAUGHTERS,
         taskinRulerId = 6,
+        taskinFigureId = 6, // Inzan (1212)
         element = Element.AIR,
         direction = "Ouest-Nord-Ouest",
         domainMeaning = "Déséquilibre humoral, fatigue, labeur quotidien, subordonnés et fautes.",
@@ -80,6 +89,7 @@ object AlTourabHouses {
         englishName = "Mariage, Partenaires & Adversaires",
         group = HouseGroup.DAUGHTERS,
         taskinRulerId = 7,
+        taskinFigureId = 7, // Lomara (2122)
         element = Element.WATER,
         direction = "Ouest",
         domainMeaning = "Conjoint, associé, contrats, opposant direct et objet recherché.",
@@ -91,6 +101,7 @@ object AlTourabHouses {
         englishName = "Craintes, Mutations & Pertes",
         group = HouseGroup.DAUGHTERS,
         taskinRulerId = 8,
+        taskinFigureId = 8, // Mangouchi (2221)
         element = Element.EARTH,
         direction = "Ouest-Sud-Ouest",
         domainMeaning = "Inquiétudes, pertes, héritages, dettes cachées et transformations profondes.",
@@ -102,6 +113,7 @@ object AlTourabHouses {
         englishName = "Grands Voyages & Sagesse",
         group = HouseGroup.NIECES,
         taskinRulerId = 9,
+        taskinFigureId = 9, // Kalalaw (1122)
         element = Element.FIRE,
         direction = "Sud-Sud-Ouest",
         domainMeaning = "Voyages lointains, savoir sacré, songes, érudits et vérité supérieure.",
@@ -113,6 +125,7 @@ object AlTourabHouses {
         englishName = "Autorité, Rang & Triomphe",
         group = HouseGroup.NIECES,
         taskinRulerId = 10,
+        taskinFigureId = 10, // Solomana (1221)
         element = Element.AIR,
         direction = "Sud",
         domainMeaning = "Carrière, honneur, dirigeants, réputation publique et réussite.",
@@ -124,6 +137,7 @@ object AlTourabHouses {
         englishName = "Espoirs, Alliés & Soutiens",
         group = HouseGroup.NIECES,
         taskinRulerId = 11,
+        taskinFigureId = 11, // Ali (2112)
         element = Element.WATER,
         direction = "Sud-Sud-Est",
         domainMeaning = "Amis fidèles, protecteurs, vœux espérés et appui du milieu.",
@@ -135,6 +149,7 @@ object AlTourabHouses {
         englishName = "Ennemis Cachés & Contraintes",
         group = HouseGroup.NIECES,
         taskinRulerId = 12,
+        taskinFigureId = 12, // Nouhoun (2211)
         element = Element.EARTH,
         direction = "Est-Sud-Est",
         domainMeaning = "Opposition dissimulée, jalousie, blocage et épreuves intérieures.",
@@ -146,6 +161,7 @@ object AlTourabHouses {
         englishName = "Témoin Droit (Côté Consultant)",
         group = HouseGroup.WITNESSES,
         taskinRulerId = 13,
+        taskinFigureId = 13, // Lawsana (1112)
         element = Element.FIRE,
         direction = "Centre-Est",
         domainMeaning = "Témoigne de l'élan du consultant et des racines de la situation.",
@@ -157,6 +173,7 @@ object AlTourabHouses {
         englishName = "Témoin Gauche (Côté Adversaire / Objet)",
         group = HouseGroup.WITNESSES,
         taskinRulerId = 14,
+        taskinFigureId = 14, // Tontigui (1211)
         element = Element.AIR,
         direction = "Centre-Ouest",
         domainMeaning = "Témoigne des forces extérieures et du cours à venir des événements.",
@@ -168,6 +185,7 @@ object AlTourabHouses {
         englishName = "Le Juge (Al-Mīzān)",
         group = HouseGroup.JUDGE,
         taskinRulerId = 15,
+        taskinFigureId = 15, // Ousmana (2121)
         element = Element.WATER,
         direction = "Zénith / Centre",
         domainMeaning = "Synthèse des deux Témoins ; prononce la sentence centrale du thème.",
@@ -179,6 +197,7 @@ object AlTourabHouses {
         englishName = "L'Issue de l'Issue (Maison 16)",
         group = HouseGroup.OUTCOME,
         taskinRulerId = 16,
+        taskinFigureId = 16, // Moussa (2222)
         element = Element.EARTH,
         direction = "Retour / Horizon",
         domainMeaning = "Résonance ultime reliant le Juge au Consultant en Maison 1.",
@@ -254,7 +273,7 @@ object AlTourabHouses {
   }
 
   /**
-   * Aspect astrologique sur le cercle des 12 premières maisons (Al-Qawl al-Jāmiʿ, p. 28) :
+   * Aspect astrologique sur les 12 premières maisons (Al-Qawl al-Jāmiʿ, p. 28) :
    * Tasdīs (2, 10), Tarbīʿ (3, 9), Tathlīth (4, 8), Muqābala (6).
    */
   fun aspectBetweenHouses(houseA: Int, houseB: Int): AspectRelationType? {
@@ -270,9 +289,7 @@ object AlTourabHouses {
     }
   }
 
-  /**
-   * Amitiés et inimitiés planétaires (Maḥabba wa ʿAdāwat al-Kawākib — Al-Qawl pp. 19–20, MS 2380 p. 59).
-   */
+  /** Amitiés et inimitiés planétaires (Al-Qawl pp. 19–20, MS 2380 p. 59). */
   fun planetaryCompatibility(p1: Planet, p2: Planet): String {
     if (p1 == p2) return "Identité planétaire (${p1.englishName} — Mushākala)"
     val pair = setOf(p1, p2)
@@ -333,4 +350,28 @@ object AlTourabHouses {
       15 -> "10 ans"
       else -> "horizon prolongé"
     }
+
+  // ============================================================================
+  // 5 Taskīn — figures de repos par maison
+  // ============================================================================
+
+  /** Retourne l'ID de la figure qui repose dans la maison donnée selon le taskīn spécifié. */
+  fun taskinFigureIdFor(houseNumber: Int, taskin: TaskinType): Int =
+    AlTourabTaskins.figureFor(houseNumber, taskin)
+
+  /** Retourne la liste complète des 16 figures de repos (maisons 1→16) pour un taskīn donné. */
+  fun allTaskinFiguresFor(taskin: TaskinType): List<Int> =
+    AlTourabTaskins.allFiguresFor(taskin)
+
+  /** Vérifie si une figure est dans sa maison de repos selon un taskīn. */
+  fun isFigureAtRestIn(houseNumber: Int, figureId: Int, taskin: TaskinType): Boolean =
+    AlTourabTaskins.isFigureAtRest(figureId, houseNumber, taskin)
+
+  /** Retourne le numéro de la maison de repos d'une figure selon un taskīn (0 si introuvable). */
+  fun restHouseFor(figureId: Int, taskin: TaskinType): Int =
+    AlTourabTaskins.restHouseFor(figureId, taskin)
+
+  /** Liste des 5 taskīn disponibles. */
+  val allTaskinTypes: List<TaskinType> =
+    listOf(TaskinType.ZANATI, TaskinType.TUSI, TaskinType.SHUSHTARI, TaskinType.HABASHI, TaskinType.FIFTH)
 }

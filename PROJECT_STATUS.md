@@ -56,7 +56,8 @@ al-raml-al-toukhi-23-nov-2026-11-41-30/
 ├── geomancy/            # Module bibliothèque (métier géomancie)
 │   └── src/main/java/com/example/geomancy/
 │       ├── AlTourabFigures.kt              # 16 figures, codes, noms, visuels
-│       ├── AlTourabHouses.kt               # 16 maisons, taskinRulerId, taskinFigureId, dignités
+│       ├── AlTourabHouses.kt               # 16 maisons, taskinRulerId, taskinFigureId, dignités, 5 taskīn
+│       ├── AlTourabTaskins.kt              # 5 grilles de taskīn (ZANATI, TUSI, SHUSHTARI, HABASHI, FIFTH)
 │       ├── AlTourabGeomancyEngine.kt       # Moteur de prédiction principal (80k+ lignes)
 │       ├── GeomancyModels.kt               # HouseInfo, ChartHouse, TakhtReading, etc.
 │       ├── GeomancyCourseModels.kt         # CourseFigureFocus, CourseTakhtExample, etc.
@@ -138,7 +139,12 @@ al-raml-al-toukhi-23-nov-2026-11-41-30/
 - `FiguresCatalogScreen.kt`, `CoursesScreen.kt`, `EncyclopediaScreen.kt`, `InteractiveLessonsScreen.kt`, `ExercisesScreen.kt`
 - `AppDrawerContent.kt` mis à jour (Leçons Interactives, Exercices Pratiques)
 - Tous les fichiers de cours ont des `visualAids`
-- Ajout du champ `taskinFigureId` à `HouseInfo` (Grille Taskīn complète M1→M16)
+- Ajout du champ `taskinFigureId` à `HouseInfo` (Grille Taskīn zanāti M1→M16)
+- Création de `AlTourabTaskins.kt` — support des 5 taskīn (ZANATI, TUSI, SHUSHTARI, HABASHI, FIFTH)
+- Ajout des fonctions `taskinFigureIdFor()`, `allTaskinFiguresFor()`, `isFigureAtRestIn()`, `restHouseFor()`, `allTaskinTypes` dans `AlTourabHouses.kt`
+- `TaskinType` enum ajouté à `GeomancyModels.kt`
+- Taskīn zanāti rempli avec certitude (figure n dans maison n)
+- Taskīn TUSI, SHUSHTARI, HABASHI, FIFTH : structure créée, permutations à confirmer depuis sources manuscrites
 - 62 tests unitaires passent
 - Compilation Gradle réussie
 
@@ -148,7 +154,8 @@ al-raml-al-toukhi-23-nov-2026-11-41-30/
 3. Ajouter des tests UI (Compose) pour `FiguresCatalogScreen`, `CoursesScreen`, `EncyclopediaScreen`
 4. Régénérer l'APK et le pousser dans `apk/`
 5. Marquer les fonctions [D] restantes du moteur avec `@Reliability` annotation
-6. Pousser sur GitHub après chaque modification significative
+6. Compléter les 4 taskīn non-zanāti (TUSI, SHUSHTARI, HABASHI, FIFTH) depuis les sources manuscrites
+7. Pousser sur GitHub après chaque modification significative
 
 ### 🔲 Bloqués / À faire plus tard (nécessitent beaucoup de temps)
 - "Compléter les cours pour chaque source" — centaines de lignes à étendre dans les fichiers Kotlin
@@ -214,6 +221,7 @@ git log --oneline -10
 | Date | Version | Modification | Auteur |
 |------|---------|--------------|--------|
 | 02/12/2026 | 1.0 | Création initiale du cahier des charges | LLM (session actuelle) |
+| 02/12/2026 | 1.1 | Ajout des 5 taskīn (ZANATI, TUSI, SHUSHTARI, HABASHI, FIFTH), fichier AlTourabTaskins.kt, enum TaskinType, fonctions d'accès dans AlTourabHouses.kt | LLM (session actuelle) |
 
 > *À remplir à chaque session : ajouter une ligne avec la date, la version, les changements et l'auteur (LLM ou humain).*
 
