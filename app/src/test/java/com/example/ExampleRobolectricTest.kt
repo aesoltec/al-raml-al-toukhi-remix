@@ -146,8 +146,8 @@ class ExampleRobolectricTest {
 
   @Test
   fun `figure detail sheet shows Sharaf Hubut dignities and navigates Mawazin relations`() {
-    val startFigure = com.example.geomancy.AlToukhiFigures.findById(14) // Djanfa Almami (1121)
-    val expectedNazar = com.example.geomancy.AlToukhiFigures.relationsFor(startFigure).nazar
+    val startFigure = com.example.geomancy.AlTourabFigures.findById(14) // Djanfa Almami (1121)
+    val expectedNazar = com.example.geomancy.AlTourabFigures.relationsFor(startFigure).nazar
     var clickedFigure: com.example.geomancy.GeomanticFigure? = null
 
     composeRule.setContent {
@@ -176,7 +176,7 @@ class ExampleRobolectricTest {
   @Test
   fun `takht shield layout renders exact right to left disposition M8_M1 M12_M9 M14_M13 M15_M16`() {
     val reading =
-      com.example.geomancy.AlToukhiGeomancyEngine.castFromDotCounts(
+      com.example.geomancy.AlTourabGeomancyEngine.castFromDotCounts(
         sixteenCounts = listOf(1, 2, 2, 2, 2, 1, 2, 1, 2, 2, 1, 1, 1, 1, 1, 1),
       )
 
@@ -232,7 +232,7 @@ class ExampleRobolectricTest {
   @Test
   fun `contest takht displays exact score BTTS yellow cards and red card forecast`() {
     val reading =
-      com.example.geomancy.AlToukhiGeomancyEngine.castFromDotCounts(
+      com.example.geomancy.AlTourabGeomancyEngine.castFromDotCounts(
         sixteenCounts = listOf(1, 2, 2, 2, 2, 1, 2, 1, 2, 2, 1, 1, 1, 1, 1, 1),
         domain = com.example.geomancy.QuestionDomain.CONTEST,
         questionText = "Équipe A vs Équipe B",
