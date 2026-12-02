@@ -67,6 +67,7 @@ import com.example.geomancy.MatchOutcomeParser
 import com.example.geomancy.PlanetaryDignity
 import com.example.geomancy.PredictiveCalibrationEngine
 import com.example.geomancy.QuestionDomain
+import com.example.geomancy.TaskinType
 import com.example.geomancy.TakhtReading
 import com.example.geomancy.ThemeSignatureRecurrence
 import com.example.ui.components.ElementTag
@@ -104,6 +105,8 @@ fun TakhtScreen(
   onInspectHouse: (Int) -> Unit,
   onGoToCast: () -> Unit,
   onOpenFigureDetail: (GeomanticFigure) -> Unit,
+  taskinType: TaskinType = TaskinType.ZANATI,
+  onTaskinChange: (TaskinType) -> Unit = { },
   modifier: Modifier = Modifier,
 ) {
   if (reading == null) {
@@ -117,6 +120,8 @@ fun TakhtScreen(
   val extColors = AlRamlColors.extended
 
   Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+    TaskinSelector(taskinType = taskinType, onTaskinChange = onTaskinChange)
+
     LazyColumn(
       modifier = Modifier.fillMaxSize().widthIn(max = 760.dp).testTag("takht_screen_list"),
       contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
@@ -1583,6 +1588,29 @@ private fun AlQawlInsightsCard(
           modifier = Modifier.fillMaxWidth().padding(10.dp),
         )
       }
+    }
+  }
+}
+
+@Composable
+private fun TaskinSelector(
+  taskinType: TaskinType,
+  onTaskinChange: (TaskinType) -> Unit,
+) {
+  val taskinOptions = AlTourabHouses.allTaskinTypes
+  Row(
+    modifier = Modifier
+      .fillMaxWidth()
+      .padding(16.dp)
+      .horizontalScroll(rememberScrollState()),
+    horizontalArrangement = Arrangement.spacedBy(8.dp),
+  ) {
+    taskinOptions.forEach { taskin ->
+      FilterChip(
+        selected = taskinType == taskin,
+        onClick = { onTaskinChange(taskin) },
+        label = { Text(taskin.name) },
+      )
     }
   }
 }

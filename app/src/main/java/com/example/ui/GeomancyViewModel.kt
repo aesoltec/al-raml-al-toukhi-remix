@@ -31,6 +31,7 @@ import com.example.geomancy.PointParity
 import com.example.geomancy.PredictiveCalibrationEngine
 import com.example.geomancy.QuestionDomain
 import com.example.geomancy.RamlTimeAssessment
+import com.example.geomancy.TaskinType
 import com.example.geomancy.RamlTimingAdvisor
 import com.example.geomancy.TakhtReading
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -137,6 +138,7 @@ data class GeomancyUiState(
   val activeActualRedCards: String = "",
   val activeLeagueCategory: String = "",
   val inspectedHouseNumber: Int = 15,
+  val taskinType: TaskinType = TaskinType.ZANATI,
   val figureSearchQuery: String = "",
   val figureElementFilter: Element? = null,
   val figurePolarityFilter: FortunePolarity? = null,
@@ -1116,6 +1118,10 @@ class GeomancyViewModel(
         recalibrateFromStoredThemesIfAuto()
       }
     }
+  }
+
+  fun updateTaskinType(taskinType: TaskinType) {
+    _uiState.update { it.copy(taskinType = taskinType) }
   }
 
   fun inspectHouse(houseNumber: Int) {

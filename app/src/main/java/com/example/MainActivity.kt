@@ -458,6 +458,8 @@ fun AlRamlApp() {
               onInspectHouse = viewModel::inspectHouse,
               onGoToCast = { navigateToTab(ROUTE_CAST) },
               onOpenFigureDetail = { sheetFigure = it },
+              taskinType = uiState.taskinType,
+              onTaskinChange = viewModel::updateTaskinType,
             )
           }
 
