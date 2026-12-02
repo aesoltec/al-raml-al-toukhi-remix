@@ -371,7 +371,7 @@ object AlTourabHouses {
   fun restHouseFor(figureId: Int, taskin: TaskinType): Int =
     AlTourabTaskins.restHouseFor(figureId, taskin)
 
-  /** Liste des 5 taskīn disponibles. */
+  /** Liste des 6 taskīn disponibles. */
   val allTaskinTypes: List<TaskinType> =
-    listOf(TaskinType.ZANATI, TaskinType.TUSI, TaskinType.SHUSHTARI, TaskinType.HABASHI, TaskinType.FIFTH)
+    listOf(TaskinType.ZANATI, TaskinType.TUSI, TaskinType.SHUSHTARI, TaskinType.HABASHI, TaskinType.FIFTH, TaskinType.FULK_MASHHUN)
 }

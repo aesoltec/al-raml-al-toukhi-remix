@@ -203,6 +203,8 @@ enum class TaskinType {
   HABASHI,
   /** Cinquième taskīn régional — à documenter depuis les sources manuscrites. */
   FIFTH,
+  /** Taskīn d'Al-Fulk al-Mashḥūn (page 36) — manuscrit de référence. */
+  FULK_MASHHUN,
 }
 
 data class HouseInfo(

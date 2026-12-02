@@ -10,8 +10,9 @@ import java.util.*
  * La valeur est l'ID de la figure qui repose dans cette maison selon ce taskīn.
  *
  * Le taskīn zanāti est documenté avec certitude dans les manuels de Cheikh al-Toukhi.
- * Les 4 autres taskīn sont déclarés avec une structure valide ; leurs permutations exactes
- * doivent être confirmées depuis les sources manuscrites correspondantes.
+ * Le taskīn FULK_MASHHUN provient du manuscrit Al-Fulk al-Mashḥūn, page 36.
+ * Les autres taskīn (TUSI, SHUSHTARI, HABASHI, FIFTH) utilisent temporairement
+ * la grille zanāti en attendant confirmation depuis leurs sources respectives.
  */
 object AlTourabTaskins {
 
@@ -27,10 +28,13 @@ object AlTourabTaskins {
    */
   val grids: Map<TaskinType, List<Int>> = mapOf(
     TaskinType.ZANATI to zanati,
-    TaskinType.TUSI to zanati,         // ⚠ À remplacer par les vraies données du taskīn al-Ṭūsī
-    TaskinType.SHUSHTARI to zanati,    // ⚠ À remplacer par les vraies données du taskīn al-Shūshtarī
-    TaskinType.HABASHI to zanati,      // ⚠ À remplacer par les vraies données du taskīn al-Ḥabashī
-    TaskinType.FIFTH to zanati,        // ⚠ À remplacer par les vraies données du cinquième taskīn
+    TaskinType.TUSI to zanati,
+    TaskinType.SHUSHTARI to zanati,
+    TaskinType.HABASHI to zanati,
+    TaskinType.FIFTH to zanati,
+    TaskinType.FULK_MASHHUN to listOf(
+      1, 2, 3, 4, 14, 13, 7, 8, 9, 10, 11, 12, 5, 6, 16, 15
+    ), // Taskīn d'Al-Fulk al-Mashḥūn, page 36
   )
 
   /**
