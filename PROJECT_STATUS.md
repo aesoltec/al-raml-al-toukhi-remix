@@ -235,6 +235,7 @@ git log --oneline -10
 | 02/12/2026 | 1.3 | Ajout des taskins HADBAA, ALKHAD, SAKZAJ, ABDAAH, ALBAIYA, ALURUF, ABJAD, BAZDAA, KHALAFBARBAR — passage à 15 taskīn (grilles temporaires = zanati) | LLM (session actuelle) |
 | 02/12/2026 | 1.4 | Intégration du sélecteur de taskin dans TakhtScreen (FilterChips, 15 taskins) ; état taskinType dans GeomancyUiState et méthode updateTaskinType dans ViewModel | LLM (session actuelle) |
 | 02/12/2026 | 1.5 | Confirmation de 9 grilles de taskīn depuis Al-Fulk al-Mashḥūn (PDF + captures d'écran) ; ajout de TABIIA, MIZAJ, SUKNA, DAIRA, ADHDAD, AYQAGH ; métadonnées TaskinReference [A]/[B]/[C] ; 6 tests de validation des grilles | LLM (session actuelle) |
+| 02/12/2026 | 1.6 | Recompilation `:app:assembleDebug` (BUILD SUCCESSFUL) et mise à jour de `apk/Al-Raml-Al-Toukhi-Remix-debug.apk` | LLM (session actuelle) |
 
 > *À remplir à chaque session : ajouter une ligne avec la date, la version, les changements et l'auteur (LLM ou humain).*
 
