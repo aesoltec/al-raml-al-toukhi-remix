@@ -10,6 +10,7 @@ import com.example.geomancy.CourseBook
 import com.example.geomancy.GeomancyCoursesCatalog
 import com.example.geomancy.GeomanticFigure
 import com.example.geomancy.PointParity
+import com.example.geomancy.TakhtLayout
 import java.io.ByteArrayOutputStream
 import java.io.OutputStream
 import java.text.Normalizer
@@ -477,12 +478,13 @@ object CoursePdfExporter {
       drawWrappedText("Thème Takht d'application : ${example.title}", h3Paint, extraBottomGap = 2f)
       drawWrappedText("Source : ${example.sourceRef} · Question : ${example.question}", italicPaint, extraBottomGap = 4f)
 
-      val cellWidth = CONTENT_WIDTH / 4f
+      // Disposition traditionnelle 8 / 4 / 2 / 2, partagée avec l'interface.
+      val rows = TakhtLayout.rows
       val cellHeight = 34f
-      for (row in 0..3) {
+      rows.forEach { houseNumbers ->
+        val cellWidth = CONTENT_WIDTH / houseNumbers.size
         ensureSpace(cellHeight + 4f)
-        for (col in 0..3) {
-          val houseNumber = row * 4 + col + 1
+        houseNumbers.forEachIndexed { col, houseNumber ->
           val house = reading.house(houseNumber)
           val x = MARGIN_LEFT + col * cellWidth
           val rect = RectF(x + 2f, cursorY, x + cellWidth - 2f, cursorY + cellHeight)

@@ -57,6 +57,7 @@ import androidx.compose.foundation.layout.defaultMinSize
 import com.example.R
 import com.example.geomancy.AlFulkGeneralInsights
 import com.example.geomancy.AlQawlAlJamiGeneralInsights
+import com.example.geomancy.AlTourabFigures
 import com.example.geomancy.AlTourabHouses
 import com.example.geomancy.AlTourabTaskins
 import com.example.geomancy.CardIntensityLevel
@@ -74,6 +75,8 @@ import com.example.geomancy.ThemeSignatureRecurrence
 import com.example.ui.components.ElementTag
 import com.example.ui.components.GeomanticFigureGlyph
 import com.example.ui.components.PolarityBadge
+import com.example.ui.components.TakhtChartCell
+import com.example.ui.components.TakhtChartLayout
 import com.example.ui.theme.AlRamlColors
 import com.example.ui.theme.LiquidGlassCard
 import java.text.DateFormat
@@ -628,6 +631,7 @@ fun TakhtScreen(
         TakhtTableauCard(
           reading = reading,
           inspectedHouseNumber = inspectedHouseNumber,
+          taskinType = taskinType,
           onInspectHouse = onInspectHouse,
         )
       }
@@ -873,177 +877,45 @@ fun TakhtScreen(
 private fun TakhtTableauCard(
   reading: TakhtReading,
   inspectedHouseNumber: Int,
+  taskinType: TaskinType,
   onInspectHouse: (Int) -> Unit,
 ) {
+  val cells = remember(reading, taskinType, inspectedHouseNumber) {
+    (1..16).map { number ->
+      val house = reading.house(number)
+      TakhtChartCell(
+        houseNumber = number,
+        figure = house.figure,
+        arabicHouseName = house.info.arabicName,
+        restHouseNumber = AlTourabTaskins.restHouseFor(house.figure.id, taskinType),
+        isSelected = number == inspectedHouseNumber,
+      )
+    }
+  }
   LiquidGlassCard(
     modifier = Modifier.fillMaxWidth().testTag("takht_shield_layout"),
     shape = RoundedCornerShape(20.dp),
   ) {
-    Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(
+      modifier = Modifier.padding(horizontal = 8.dp, vertical = 12.dp),
+      verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
       Text(
         text = "Takht al-Raml (de droite à gauche · M1 → M16)",
         style = MaterialTheme.typography.titleSmall,
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier.padding(horizontal = 4.dp),
       )
-
-      // Rang 1 : M8  M7  M6  M5  M4  M3  M2  M1 (de droite à gauche)
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        (8 downTo 1).forEach { num ->
-          val ch = reading.house(num)
-          Box(modifier = Modifier.weight(1f).padding(horizontal = 1.5.dp)) {
-            HouseCell(
-              house = ch,
-              isSelected = num == inspectedHouseNumber,
-              onClick = { onInspectHouse(num) },
-              compact = true,
-              modifier = Modifier.fillMaxWidth(),
-            )
-          }
-        }
-      }
-
-      // Rang 2 : M12  M11  M10  M9 (centrées sous leurs paires parentes)
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        (12 downTo 9).forEach { num ->
-          val ch = reading.house(num)
-          Box(
-            modifier = Modifier.weight(2f),
-            contentAlignment = Alignment.Center,
-          ) {
-            HouseCell(
-              house = ch,
-              isSelected = num == inspectedHouseNumber,
-              onClick = { onInspectHouse(num) },
-              compact = false,
-              modifier = Modifier.fillMaxWidth(0.76f),
-            )
-          }
-        }
-      }
-
-      // Rang 3 : M14 (gauche, sous M12-M11)  et  M13 (droite, sous M10-M9)
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        Box(
-          modifier = Modifier.weight(4f),
-          contentAlignment = Alignment.Center,
-        ) {
-          HouseCell(
-            house = reading.house(14),
-            isSelected = inspectedHouseNumber == 14,
-            onClick = { onInspectHouse(14) },
-            compact = false,
-            modifier = Modifier.fillMaxWidth(0.38f),
-          )
-        }
-        Box(
-          modifier = Modifier.weight(4f),
-          contentAlignment = Alignment.Center,
-        ) {
-          HouseCell(
-            house = reading.house(13),
-            isSelected = inspectedHouseNumber == 13,
-            onClick = { onInspectHouse(13) },
-            compact = false,
-            modifier = Modifier.fillMaxWidth(0.38f),
-          )
-        }
-      }
-
-      // Rang 4 : M15 (au centre sous M14–M13)  et  M16 (à sa droite)
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        Spacer(modifier = Modifier.weight(3f))
-        Box(
-          modifier = Modifier.weight(2f),
-          contentAlignment = Alignment.Center,
-        ) {
-          HouseCell(
-            house = reading.house(15),
-            isSelected = inspectedHouseNumber == 15,
-            onClick = { onInspectHouse(15) },
-            compact = false,
-            modifier = Modifier.fillMaxWidth(0.76f),
-          )
-        }
-        Spacer(modifier = Modifier.weight(1f))
-        Box(
-          modifier = Modifier.weight(2f),
-          contentAlignment = Alignment.Center,
-        ) {
-          HouseCell(
-            house = reading.house(16),
-            isSelected = inspectedHouseNumber == 16,
-            onClick = { onInspectHouse(16) },
-            compact = false,
-            modifier = Modifier.fillMaxWidth(0.76f),
-          )
-        }
-      }
-    }
-  }
-}
-
-@Composable
-private fun HouseCell(
-  house: ChartHouse,
-  isSelected: Boolean,
-  onClick: () -> Unit,
-  modifier: Modifier = Modifier,
-  compact: Boolean = false,
-) {
-  val extColors = AlRamlColors.extended
-  val polarityColor = extColors.forPolarity(house.figure.polarity)
-  Surface(
-    modifier =
-      modifier
-        .defaultMinSize(minHeight = 48.dp)
-        .clickable(onClick = onClick)
-        .testTag("takht_house_${house.info.number}"),
-    shape = RoundedCornerShape(if (compact) 10.dp else 12.dp),
-    color =
-      if (isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
-      else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
-    border =
-      BorderStroke(
-        width = if (isSelected) 1.5.dp else 1.dp,
-        color = if (isSelected) MaterialTheme.colorScheme.primary else extColors.cardBorder,
-      ),
-  ) {
-    Column(
-      modifier = Modifier.padding(vertical = if (compact) 6.dp else 8.dp, horizontal = if (compact) 2.dp else 4.dp),
-      horizontalAlignment = Alignment.CenterHorizontally,
-      verticalArrangement = Arrangement.spacedBy(if (compact) 3.dp else 4.dp),
-    ) {
       Text(
-        text = "M${house.info.number}",
-        style = MaterialTheme.typography.labelSmall.copy(fontSize = if (compact) 9.5.sp else 11.sp),
-        color = polarityColor,
-        fontWeight = FontWeight.Bold,
+        text = "Taskīn ${AlTourabTaskins.labelFor(taskinType)} · R = maison de repos",
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(horizontal = 4.dp),
       )
-      GeomanticFigureGlyph(
-        figure = house.figure,
-        size = if (compact) 22.dp else 28.dp,
-        dotColor = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-      )
-      Text(
-        text = house.figure.westAfricanName,
-        style = MaterialTheme.typography.labelSmall.copy(fontSize = if (compact) 8.5.sp else 10.sp),
-        color = MaterialTheme.colorScheme.onSurface,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        textAlign = TextAlign.Center,
+      TakhtChartLayout(
+        cells = cells,
+        onHouseClick = onInspectHouse,
+        testTagPrefix = "takht",
       )
     }
   }
@@ -1609,7 +1481,15 @@ private fun RestThemeSection(
   onOpenFigureDetail: (GeomanticFigure) -> Unit,
 ) {
   val reference = AlTourabTaskins.references.getValue(taskinType)
-  val restTheme = AlTourabTaskins.restTheme(taskinType)
+  val cells = remember(taskinType) {
+    AlTourabTaskins.restTheme(taskinType).map { rest ->
+      TakhtChartCell(
+        houseNumber = rest.houseNumber,
+        figure = rest.figure,
+        arabicHouseName = AlTourabHouses.findByNumber(rest.houseNumber).arabicName,
+      )
+    }
+  }
   LiquidGlassCard(
     modifier = Modifier.fillMaxWidth().testTag("rest_theme_section"),
   ) {
@@ -1628,43 +1508,13 @@ private fun RestThemeSection(
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
       )
-      for (row in 0 until 4) {
-        Row(
-          modifier = Modifier.fillMaxWidth(),
-          horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-          for (column in 0 until 4) {
-            val rest = restTheme[row * 4 + column]
-            Column(
-              modifier = Modifier
-                .weight(1f)
-                .clickable { onOpenFigureDetail(rest.figure) }
-                .testTag("rest_house_${rest.houseNumber}"),
-              horizontalAlignment = Alignment.CenterHorizontally,
-              verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-              Text(
-                text = "M${rest.houseNumber}",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.primary,
-              )
-              GeomanticFigureGlyph(
-                figure = rest.figure,
-                size = 42.dp,
-                useElementColors = true,
-              )
-              Text(
-                text = "${rest.figure.westAfricanName} (${rest.figure.arabicName})",
-                style = MaterialTheme.typography.labelSmall,
-                textAlign = TextAlign.Center,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                color = MaterialTheme.colorScheme.onSurface,
-              )
-            }
-          }
-        }
-      }
+      TakhtChartLayout(
+        cells = cells,
+        onHouseClick = { number ->
+          onOpenFigureDetail(AlTourabFigures.findById(AlTourabTaskins.figureFor(number, taskinType)))
+        },
+        testTagPrefix = "rest",
+      )
     }
   }
 }

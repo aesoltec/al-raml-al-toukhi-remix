@@ -237,6 +237,7 @@ git log --oneline -10
 | 02/12/2026 | 1.5 | Confirmation de 9 grilles de taskīn depuis Al-Fulk al-Mashḥūn (PDF + captures d'écran) ; ajout de TABIIA, MIZAJ, SUKNA, DAIRA, ADHDAD, AYQAGH ; métadonnées TaskinReference [A]/[B]/[C] ; 6 tests de validation des grilles | LLM (session actuelle) |
 | 02/12/2026 | 1.6 | Recompilation `:app:assembleDebug` (BUILD SUCCESSFUL) et mise à jour de `apk/Al-Raml-Al-Toukhi-Remix-debug.apk` | LLM (session actuelle) |
 | 02/12/2026 | 1.7 | Thème au repos complet des 16 figures affiché dans TakhtScreen (grille 4×4, points •/••, noms unifiés, source et fiabilité) ; `RestHouseFigure` et `AlTourabTaskins.restTheme()` ; 46 tests unitaires | LLM (session actuelle) |
+| 02/12/2026 | 1.8 | Disposition canonique 8/4/2/2 imposée partout : `TakhtLayout` (geomancy) partagé par le nouveau composable `TakhtChartLayout` (TakhtScreen, thème au repos, aperçus de cours du Guide) et l'export PDF des cours ; cases avec M, nom arabe, R (maison de repos), glyphe •/•• et nom unifié ; 48 tests unitaires | LLM (session actuelle) |
 
 > *À remplir à chaque session : ajouter une ligne avec la date, la version, les changements et l'auteur (LLM ou humain).*
 
