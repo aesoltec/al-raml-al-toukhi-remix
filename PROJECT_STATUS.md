@@ -147,6 +147,7 @@ al-raml-al-toukhi-23-nov-2026-11-41-30/
 - Taskīn FULK_MASHHUN rempli depuis Al-Fulk al-Mashḥūn, page 36 : [1, 2, 3, 4, 14, 13, 7, 8, 9, 10, 11, 12, 5, 6, 16, 15]
 - Taskīns HADBAA, ALKHAD, SAKZAJ, ABDAAH, ALBAIYA, ALURUF, ABJAD, BAZDAA, KHALAFBARBAR ajoutés à l'enum (grilles temporaires = zanati)
 - Taskīn TUSI, SHUSHTARI, HABASHI, FIFTH : structure créée, permutations à confirmer depuis sources manuscrites
+- Sélecteur de taskin intégré dans `TakhtScreen` (FilterChips, 15 taskins) ; état `taskinType` dans `GeomancyUiState` et méthode `updateTaskinType` dans ViewModel
 - 62 tests unitaires passent
 - Compilation Gradle réussie
 
@@ -226,6 +227,7 @@ git log --oneline -10
 | 02/12/2026 | 1.1 | Ajout des 5 taskīn (ZANATI, TUSI, SHUSHTARI, HABASHI, FIFTH), fichier AlTourabTaskins.kt, enum TaskinType, fonctions d'accès dans AlTourabHouses.kt | LLM (session actuelle) |
 | 02/12/2026 | 1.2 | Ajout du taskīn FULK_MASHHUN depuis Al-Fulk al-Mashḥūn, page 36 ([1,2,3,4,14,13,7,8,9,10,11,12,5,6,16,15]), passage à 6 taskīn | LLM (session actuelle) |
 | 02/12/2026 | 1.3 | Ajout des taskins HADBAA, ALKHAD, SAKZAJ, ABDAAH, ALBAIYA, ALURUF, ABJAD, BAZDAA, KHALAFBARBAR — passage à 15 taskīn (grilles temporaires = zanati) | LLM (session actuelle) |
+| 02/12/2026 | 1.4 | Intégration du sélecteur de taskin dans TakhtScreen (FilterChips, 15 taskins) ; état taskinType dans GeomancyUiState et méthode updateTaskinType dans ViewModel | LLM (session actuelle) |
 
 > *À remplir à chaque session : ajouter une ligne avec la date, la version, les changements et l'auteur (LLM ou humain).*
 
