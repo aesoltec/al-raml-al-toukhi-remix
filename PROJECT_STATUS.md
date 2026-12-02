@@ -1,0 +1,222 @@
+# 📋 Cahier des charges général — Projet Al-Raml Al-Toukhi Remix
+
+> **But de ce fichier :** permettre à n'importe quel LLM (ou développeur humain) de reprendre ce projet à zéro, sans perdre le contexte, les conventions, l'état d'avancement et les tâches restantes.  
+> **Ce fichier doit être mis à jour à chaque session de travail** (ajout de tâches complétées, modification du statut, ajouts de nouveaux fichiers, etc.).
+
+---
+
+## 1. Vue d'ensemble du projet
+
+| Champ | Valeur |
+|-------|--------|
+| **Nom de l'application** | Al-Raml Al-Toukhi Remix |
+| **Package / ApplicationId** | `com.example.remix` |
+| **Nom du projet root** | `al-raml-al-toukhi-remix` |
+| **Domaine** | Géomancie (ʿIlm al-Raml) — application Android éducative et prédictive |
+| **Public cible** | Débutants complets ("enfants de maternelle") |
+| **GitHub (public)** | https://github.com/aesoltec/al-raml-al-toukhi-remix |
+| **Dernier commit connu** | `9cc8faa` (feat: humanize course texts, add UI tests, fix test file names) |
+| **APK généré** | `apk/Al-Raml-Al-Toukhi-Remix-debug.apk` (18.7 MB) |
+| **DOCX généré** | `cours_complet_geomancie.docx` (~147 000 mots, ~294 pages) |
+| **Répertoire de travail** | `C:\Users\pro\Documents\dev opencode\Geomancie\al-raml-al-toukhi-23-nov-2026-11-41-30` |
+
+### Philosophie pédagogique
+- Tous les textes doivent être compréhensibles par un débutant total.
+- Terminologie unifiée : **Nom Ouest-Africain (Nom Arabe)**.
+- Les figures sont représentées par des **points (• et ••)**, jamais par du code binaire seul.
+- Aucun pas, aucune leçon, aucun écran ne doit rester incomplet.
+
+---
+
+## 2. Stack technique
+
+| Couche | Technologie | Version / Détail |
+|--------|-------------|------------------|
+| Langage | Kotlin | Natif |
+| Framework UI | Jetpack Compose | Material 3 |
+| Injection de dépendances | — | Non utilisé (objets / singletons) |
+| Base de données | Room | Version 2 avec `MIGRATION_1_2` explicite |
+| Navigation | Compose Navigation | Routes déclarées dans `MainActivity.kt` |
+| Build | Gradle | 9.3.1 |
+| JDK | Android Studio JBR | `C:\Program Files\Android\Android Studio\jbr` |
+| Android SDK | `C:\Users\pro\AppData\Local\Android\Sdk` |
+| Tests | JUnit + Compose UI tests | 62 tests unitaires (module `geomancy`) |
+| API externe | RouterOS API 8728 | Intégration système (non liée au cœur géomancie) |
+
+---
+
+## 3. Structure des dossiers (racine du projet)
+
+```
+al-raml-al-toukhi-23-nov-2026-11-41-30/
+├── apk/
+│   └── Al-Raml-Al-Toukhi-Remix-debug.apk
+├── cours_complet_geomancie.docx
+├── PROJECT_STATUS.md  <-- ce fichier
+├── geomancy/            # Module bibliothèque (métier géomancie)
+│   └── src/main/java/com/example/geomancy/
+│       ├── AlTourabFigures.kt              # 16 figures, codes, noms, visuels
+│       ├── AlTourabHouses.kt               # 16 maisons, taskinRulerId, taskinFigureId, dignités
+│       ├── AlTourabGeomancyEngine.kt       # Moteur de prédiction principal (80k+ lignes)
+│       ├── GeomancyModels.kt               # HouseInfo, ChartHouse, TakhtReading, etc.
+│       ├── GeomancyCourseModels.kt         # CourseFigureFocus, CourseTakhtExample, etc.
+│       ├── GeomanticFigureEncyclopedia.kt  # Encyclopédie 16 figures
+│       ├── HumanTranslationLayer.kt        # humanizeCourseText() pour débutants
+│       ├── NonSourcedPredictions.kt        # Fonctions [D] non sourcées
+│       ├── ReliabilityMarkers.kt           # Niveaux [A]/[B]/[C]/[D]
+│       ├── ReliabilityAnnotation.kt        # @Reliability annotation
+│       ├── InteractiveLessonsData.kt       # 10 leçons interactives
+│       ├── InteractiveLessonsExtra.kt      # Leçons Manba', Bahri, Qawl, Manuscrits
+│       ├── ExercisesData.kt                # 26 exercices avec corrections
+│       ├── PedagogicalContent.kt           # 10 concepts débutants
+│       ├── ThemeExamplesData.kt            # 4 exemples de thèmes complets
+│       ├── ComprehensiveEnrichmentLessons.kt # 10 leçons supplémentaires
+│       ├── TourabCourseData.kt
+│       ├── TourabManbaCourseDataPart1.kt
+│       ├── TourabManbaCourseDataPart2.kt
+│       ├── BahriAndQawlCourseData.kt
+│       ├── ManuscriptsCourseData.kt
+│       ├── FoundationsCourseData.kt
+│       ├── FondementsCourseData.kt
+│       └── ... (autres fichiers de cours)
+│   └── src/test/java/com/example/geomancy/
+│       ├── AlTourabGeomancyEngineTest.kt
+│       └── GeomancyCoursesCatalogTest.kt
+├── app/                 # Module application (UI)
+│   └── src/main/java/com/example/
+│       ├── MainActivity.kt                 # Routes ROUTE_LESSONS, ROUTE_EXERCISES, etc.
+│       ├── ui/screens/
+│       │   ├── CoursesScreen.kt
+│       │   ├── EncyclopediaScreen.kt
+│       │   ├── InteractiveLessonsScreen.kt
+│       │   ├── ExercisesScreen.kt
+│       │   └── CastScreen.kt (écran principal)
+│       ├── ui/components/
+│       │   └── AppDrawerContent.kt
+│       └── data/
+│           ├── FigureEncyclopediaDatabase.kt  # Room DB v2 + MIGRATION_1_2
+│           ├── FigureEncyclopediaMigration.kt
+│           ├── GeomanticFigureDao.kt          # clearAll()
+│           └── FigureEncyclopediaRepository.kt # reseedWithEncyclopedia()
+└── ...
+```
+
+---
+
+## 4. Règles de codage et conventions (obligatoires)
+
+1. **Terminologie** : Toujours `Nom Ouest-Africain (Nom Arabe)` — jamais l'inverse, jamais de doublons (ex: "Bayada (Bayaro (Al-Bayāḍ))" → "Bayaro (Al-BayāḂ)").
+2. **Figures** : Représentation visuelle avec `•` et `••` (champs `visualRepresentation`). Ne pas utiliser uniquement le code binaire.
+3. **Fiabilité** : Marquer les fonctions de prédiction non sourcées avec `@Reliability(level = ReliabilityLevel.D)` et les isoler dans `NonSourcedPredictions.kt`.
+4. **Base de données** : Utiliser `MIGRATION_1_2` explicite, **jamais** `fallbackToDestructiveMigration`.
+5. **Aucun placeholder** : Interdiction de laisser `// TODO`, `// FIXME` ou `print()` de test.
+6. **Nommage interne** : Préfixe `AlTourab` (pas `AlToukhi` dans le code). Préserver "Cheikh al-Ṭūkhī" uniquement comme référence historique/source.
+7. **Tests** : Tout nouveau code doit être couvert par des tests unitaires ou UI. Ne pas casser les 62 tests existants.
+8. **Fichiers de cours** : Utiliser `humanizeCourseText()` sur `classicalRules` et `summary`. Ajouter `visualAids` partout où possible.
+9. **Git** : Commits descriptifs en français ou anglais, préfixés par `feat:`, `fix:`, `refactor:`, etc.
+
+---
+
+## 5. État d'avancement (Fait / En cours / Bloqué)
+
+### ✅ Complété
+- Renommage app/projet/package vers "Remix" (`rootProject.name`, `app_name`, `applicationId = com.example.remix`)
+- Création de `GeomanticFigureEncyclopedia.kt` (16 figures, noms unifiés, visuels, significations)
+- Création de `HumanTranslationLayer.kt` avec `humanizeCourseText()`
+- Création de `ReliabilityMarkers.kt` et `ReliabilityAnnotation.kt` (@Reliability)
+- Création de `InteractiveLessonsData.kt` (10 leçons) + `InteractiveLessonsExtra.kt` (Manba', Bahri, Qawl, Manuscrits)
+- Création de `ExercisesData.kt` (26 exercices avec corrections)
+- Création de `PedagogicalContent.kt` (10 concepts débutants)
+- Création de `ThemeExamplesData.kt` (4 exemples de thèmes)
+- Création de `ComprehensiveEnrichmentLessons.kt` (10 leçons supplémentaires)
+- Intégration encyclopédie dans Room DB (version 2, `MIGRATION_1_2`, `clearAll()`, `reseedWithEncyclopedia()`)
+- Unification terminologique dans tous les fichiers de cours
+- Correction des doublons de termes unifiés
+- Génération DOCX cours complet (~294 pages)
+- Compilation APK réussie (`Al-Raml-Al-Toukhi-Remix-debug.apk`, 18.7 MB)
+- Création repo GitHub public et push du code
+- `FiguresCatalogScreen.kt`, `CoursesScreen.kt`, `EncyclopediaScreen.kt`, `InteractiveLessonsScreen.kt`, `ExercisesScreen.kt`
+- `AppDrawerContent.kt` mis à jour (Leçons Interactives, Exercices Pratiques)
+- Tous les fichiers de cours ont des `visualAids`
+- Ajout du champ `taskinFigureId` à `HouseInfo` (Grille Taskīn complète M1→M16)
+- 62 tests unitaires passent
+- Compilation Gradle réussie
+
+### 🔲 En cours / À faire immédiatement (Next Move)
+1. Appliquer `humanizeCourseText()` aux fichiers de cours restants (`BahriAndQawlCourseData.kt`, `ManuscriptsCourseData.kt`, etc.)
+2. Ajouter `visualAids` aux modules de cours qui en manquent encore
+3. Ajouter des tests UI (Compose) pour `FiguresCatalogScreen`, `CoursesScreen`, `EncyclopediaScreen`
+4. Régénérer l'APK et le pousser dans `apk/`
+5. Marquer les fonctions [D] restantes du moteur avec `@Reliability` annotation
+6. Pousser sur GitHub après chaque modification significative
+
+### 🔲 Bloqués / À faire plus tard (nécessitent beaucoup de temps)
+- "Compléter les cours pour chaque source" — centaines de lignes à étendre dans les fichiers Kotlin
+- "Créer des leçons interactives pour chaque source" — génériques faites, spécifiques par source incomplètes
+- "Ajouter les représentations visuelles dans les cours textuels" — partie faite, reste à généraliser
+- "Améliorer la pédagogie" — réécriture complète des textes techniques via `humanizeCourseText`
+
+---
+
+## 6. Workflow pour le prochain LLM (instructions d'usage)
+
+À chaque nouvelle session, le LLM doit :
+
+1. **Lire `PROJECT_STATUS.md`** en entier pour comprendre l'état du projet.
+2. **Vérifier Git** : `git status`, `git log --oneline -5` pour voir les derniers changements.
+3. **Lire les fichiers modifiés récemment** si besoin pour reprendre le contexte.
+4. **Choisir une tâche dans la section "À faire immédiatement"**.
+5. **Implémenter** en respectant les règles de la section 4.
+6. **Tester** : lancer `./gradlew :geomancy:test` et `./gradlew :app:assembleDebug`.
+7. **Mettre à jour `PROJECT_STATUS.md`** : déplacer la tâche de "À faire" vers "Fait", ajouter les nouveaux fichiers créés, ajuster le statut.
+8. **Commiter et pusher** sur GitHub avec un message descriptif.
+9. **Si le contexte est trop long / tokens atteints** : résumer la session dans ce fichier puis transmettre `PROJECT_STATUS.md` au prochain LLM.
+
+### Commandes utiles
+
+```powershell
+# Se placer dans le projet
+cd "C:\Users\pro\Documents\dev opencode\Geomancie\al-raml-al-toukhi-23-nov-2026-11-41-30"
+
+# Variables d'environnement (Windows PowerShell)
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+$env:ANDROID_HOME = "C:\Users\pro\AppData\Local\Android\Sdk"
+$env:PATH = "$env:JAVA_HOME\bin;$env:ANDROID_HOME\platform-tools;$env:PATH"
+
+# Compiler le module geomancy
+.\.gradle\wrapper\dists\gradle-9.3.1-bin\*\gradle-9.3.1\bin\gradle.bat :geomancy:compileDebugKotlin
+
+# Lancer les tests unitaires
+.\.gradle\wrapper\dists\gradle-9.3.1-bin\*\gradle-9.3.1\bin\gradle.bat :geomancy:test
+
+# Générer l'APK debug
+.\.gradle\wrapper\dists\gradle-9.3.1-bin\*\gradle-9.3.1\bin\gradle.bat :app:assembleDebug
+
+# Voir le statut git
+git status
+git log --oneline -10
+```
+
+---
+
+## 7. Liens et ressources
+
+- **GitHub repo** : https://github.com/aesoltec/al-raml-al-toukhi-remix (public)
+- **APK** : `apk/Al-Raml-Al-Toukhi-Remix-debug.apk`
+- **DOCX cours** : `cours_complet_geomancie.docx`
+- **PDFs OCR sources** : `C:\Users\pro\Documents\devqoder\geomancie\ocr-indra\full\` (76 fichiers, 17 525 pages)
+- **Dernier commit** : `9cc8faa`
+
+---
+
+## 8. Historique des mises à jour de ce fichier
+
+| Date | Version | Modification | Auteur |
+|------|---------|--------------|--------|
+| 02/12/2026 | 1.0 | Création initiale du cahier des charges | LLM (session actuelle) |
+
+> *À remplir à chaque session : ajouter une ligne avec la date, la version, les changements et l'auteur (LLM ou humain).*
+
+---
+
+**Fin du cahier des charges.** Ce fichier est le point d'entrée unique pour toute reprise du projet. Ne le supprimez pas, ne le déplacez pas, mettez-le à jour à chaque modification significative.
