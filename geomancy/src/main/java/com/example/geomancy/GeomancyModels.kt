@@ -205,6 +205,15 @@ enum class TaskinType {
   FIFTH,
   /** Taskīn d'Al-Fulk al-Mashḥūn (page 36) — manuscrit de référence. */
   FULK_MASHHUN,
+  HADBAA,
+  ALKHAD,
+  SAKZAJ,
+  ABDAAH,
+  ALBAIYA,
+  ALURUF,
+  ABJAD,
+  BAZDAA,
+  KHALAFBARBAR,
 }
 
 data class HouseInfo(

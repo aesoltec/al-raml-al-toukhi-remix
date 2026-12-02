@@ -3,7 +3,7 @@ package com.example.geomancy
 import java.util.*
 
 /**
- * Les 5 taskīn (grilles de repos) de l'ʿIlm al-Raml.
+ * Les 15 taskīn (grilles de repos) de l'ʿIlm al-Raml.
  *
  * Chaque taskīn assigne une figure de repos (figureZanati) à chacune des 16 maisons du Takht.
  * L'index de la liste correspond au numéro de maison (index 0 = maison 1, ..., index 15 = maison 16).
@@ -11,8 +11,8 @@ import java.util.*
  *
  * Le taskīn zanāti est documenté avec certitude dans les manuels de Cheikh al-Toukhi.
  * Le taskīn FULK_MASHHUN provient du manuscrit Al-Fulk al-Mashḥūn, page 36.
- * Les autres taskīn (TUSI, SHUSHTARI, HABASHI, FIFTH) utilisent temporairement
- * la grille zanāti en attendant confirmation depuis leurs sources respectives.
+ * Les autres taskīn (TUSI, SHUSHTARI, HABASHI, FIFTH, HADBAA, ALKHAD, SAKZAJ, ABDAAH, ALBAIYA, ALURUF, ABJAD, BAZDAA, KHALAFBARBAR)
+ * utilisent temporairement la grille zanāti en attendant confirmation depuis leurs sources respectives.
  */
 object AlTourabTaskins {
 
@@ -23,8 +23,7 @@ object AlTourabTaskins {
 
   /**
    * Toutes les grilles de taskīn.
-   * Les clés TaskinType.TUSI, SHUSHTARI, HABASHI, FIFTH utilisent temporairement
-   * la grille zanāti en attendant confirmation depuis leurs sources respectives.
+   * Les taskīns sans grille confirmée utilisent temporairement la grille zanāti.
    */
   val grids: Map<TaskinType, List<Int>> = mapOf(
     TaskinType.ZANATI to zanati,
@@ -35,6 +34,15 @@ object AlTourabTaskins {
     TaskinType.FULK_MASHHUN to listOf(
       1, 2, 3, 4, 14, 13, 7, 8, 9, 10, 11, 12, 5, 6, 16, 15
     ), // Taskīn d'Al-Fulk al-Mashḥūn, page 36
+    TaskinType.HADBAA to zanati,
+    TaskinType.ALKHAD to zanati,
+    TaskinType.SAKZAJ to zanati,
+    TaskinType.ABDAAH to zanati,
+    TaskinType.ALBAIYA to zanati,
+    TaskinType.ALURUF to zanati,
+    TaskinType.ABJAD to zanati,
+    TaskinType.BAZDAA to zanati,
+    TaskinType.KHALAFBARBAR to zanati,
   )
 
   /**

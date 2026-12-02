@@ -56,8 +56,8 @@ al-raml-al-toukhi-23-nov-2026-11-41-30/
 ├── geomancy/            # Module bibliothèque (métier géomancie)
 │   └── src/main/java/com/example/geomancy/
 │       ├── AlTourabFigures.kt              # 16 figures, codes, noms, visuels
-│       ├── AlTourabHouses.kt               # 16 maisons, taskinRulerId, taskinFigureId, dignités, 5 taskīn
-│       ├── AlTourabTaskins.kt              # 6 grilles de taskīn (ZANATI, TUSI, SHUSHTARI, HABASHI, FIFTH, FULK_MASHHUN)
+│       ├── AlTourabHouses.kt               # 16 maisons, taskinRulerId, taskinFigureId, dignités, 15 taskīn
+│       ├── AlTourabTaskins.kt              # 15 grilles de taskīn (ZANATI, TUSI, SHUSHTARI, HABASHI, FIFTH, FULK_MASHHUN, HADBAA, ALKHAD, SAKZAJ, ABDAAH, ALBAIYA, ALURUF, ABJAD, BAZDAA, KHALAFBARBAR)
 │       ├── AlTourabGeomancyEngine.kt       # Moteur de prédiction principal (80k+ lignes)
 │       ├── GeomancyModels.kt               # HouseInfo, ChartHouse, TakhtReading, etc.
 │       ├── GeomancyCourseModels.kt         # CourseFigureFocus, CourseTakhtExample, etc.
@@ -140,11 +140,12 @@ al-raml-al-toukhi-23-nov-2026-11-41-30/
 - `AppDrawerContent.kt` mis à jour (Leçons Interactives, Exercices Pratiques)
 - Tous les fichiers de cours ont des `visualAids`
 - Ajout du champ `taskinFigureId` à `HouseInfo` (Grille Taskīn zanāti M1→M16)
-- Création de `AlTourabTaskins.kt` — support des 6 taskīn (ZANATI, TUSI, SHUSHTARI, HABASHI, FIFTH, FULK_MASHHUN)
+- Création de `AlTourabTaskins.kt` — support des 15 taskīn (ZANATI, TUSI, SHUSHTARI, HABASHI, FIFTH, FULK_MASHHUN, HADBAA, ALKHAD, SAKZAJ, ABDAAH, ALBAIYA, ALURUF, ABJAD, BAZDAA, KHALAFBARBAR)
 - Ajout des fonctions `taskinFigureIdFor()`, `allTaskinFiguresFor()`, `isFigureAtRestIn()`, `restHouseFor()`, `allTaskinTypes` dans `AlTourabHouses.kt`
-- `TaskinType` enum ajouté à `GeomancyModels.kt` (inclut FULK_MASHHUN)
+- `TaskinType` enum ajouté à `GeomancyModels.kt` (inclut FULK_MASHHUN, HADBAA, ALKHAD, SAKZAJ, ABDAAH, ALBAIYA, ALURUF, ABJAD, BAZDAA, KHALAFBARBAR)
 - Taskīn zanāti rempli avec certitude (figure n dans maison n)
 - Taskīn FULK_MASHHUN rempli depuis Al-Fulk al-Mashḥūn, page 36 : [1, 2, 3, 4, 14, 13, 7, 8, 9, 10, 11, 12, 5, 6, 16, 15]
+- Taskīns HADBAA, ALKHAD, SAKZAJ, ABDAAH, ALBAIYA, ALURUF, ABJAD, BAZDAA, KHALAFBARBAR ajoutés à l'enum (grilles temporaires = zanati)
 - Taskīn TUSI, SHUSHTARI, HABASHI, FIFTH : structure créée, permutations à confirmer depuis sources manuscrites
 - 62 tests unitaires passent
 - Compilation Gradle réussie
@@ -224,6 +225,7 @@ git log --oneline -10
 | 02/12/2026 | 1.0 | Création initiale du cahier des charges | LLM (session actuelle) |
 | 02/12/2026 | 1.1 | Ajout des 5 taskīn (ZANATI, TUSI, SHUSHTARI, HABASHI, FIFTH), fichier AlTourabTaskins.kt, enum TaskinType, fonctions d'accès dans AlTourabHouses.kt | LLM (session actuelle) |
 | 02/12/2026 | 1.2 | Ajout du taskīn FULK_MASHHUN depuis Al-Fulk al-Mashḥūn, page 36 ([1,2,3,4,14,13,7,8,9,10,11,12,5,6,16,15]), passage à 6 taskīn | LLM (session actuelle) |
+| 02/12/2026 | 1.3 | Ajout des taskins HADBAA, ALKHAD, SAKZAJ, ABDAAH, ALBAIYA, ALURUF, ABJAD, BAZDAA, KHALAFBARBAR — passage à 15 taskīn (grilles temporaires = zanati) | LLM (session actuelle) |
 
 > *À remplir à chaque session : ajouter une ligne avec la date, la version, les changements et l'auteur (LLM ou humain).*
 
