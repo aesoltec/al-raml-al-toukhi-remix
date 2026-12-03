@@ -376,6 +376,6 @@ object AlTourabHouses {
     AlTourabTaskins.confirmedTypes + listOf(
       TaskinType.ZANATI, TaskinType.TUSI, TaskinType.SHUSHTARI, TaskinType.HABASHI, TaskinType.FIFTH,
       TaskinType.FULK_MASHHUN, TaskinType.HADBAA, TaskinType.ALKHAD, TaskinType.SAKZAJ,
-      TaskinType.ALBAIYA, TaskinType.KHALAFBARBAR, TaskinType.AYQAGH,
+      TaskinType.ALBAIYA, TaskinType.KHALAFBARBAR,
     ).filterNot { it in AlTourabTaskins.confirmedTypes }
 }

@@ -6,7 +6,9 @@ package com.example.geomancy
  * @property arabicName nom arabe du taskīn tel qu'il figure dans le manuscrit
  * @property source page du manuscrit de référence
  * @property reliability [A] grille lue directement sur le manuscrit,
- *   [B] alias ou lecture partielle, [C] grille non confirmée (valeur temporaire)
+ *   [B] alias ou lecture partielle, [C] grille non utilisable (non confirmée ou invalide).
+ *   Cette échelle est propre aux taskīn et ne doit pas être confondue avec
+ *   [ReliabilityLevel] qui qualifie les règles du moteur.
  * @property grid ID des figures de repos, de la maison 1 à la maison 16
  * @property note précision sur la lecture ou l'absence de source
  */
@@ -163,9 +165,9 @@ object AlTourabTaskins {
     TaskinType.AYQAGH to TaskinReference(
       arabicName = "أيقغ (تسكين المراتب)",
       source = "$manuscript, p. 53 (PDF p. 55)",
-      reliability = 'B',
+      reliability = 'C',
       grid = listOf(1, 2, 14, 9, 3, 12, 16, 7, 6, 13, 10, 11, 13, 15, 5, 4),
-      note = "Le tableau du manuscrit répète النقي الخد en maisons 10 et 13 ; lecture à revérifier.",
+      note = "Grille invalide du manuscrit : النقي الخد répété en M10 et M13, الحمرة absente (vérifié à 400 dpi). Non sélectionnable ; à reconstituer depuis une autre source.",
     ),
   )
 

@@ -97,9 +97,11 @@ class AlTourabTaskinsTest {
   }
 
   @Test
-  fun `ayqagh manuscript duplicate is documented as partially confirmed`() {
+  fun `ayqagh invalid manuscript grid is documented and not selectable`() {
     val reference = AlTourabTaskins.references.getValue(TaskinType.AYQAGH)
-    assertEquals('B', reference.reliability)
+    assertEquals('C', reference.reliability)
     assertTrue(reference.note.contains("النقي الخد"))
+    assertTrue(reference.note.contains("Grille invalide"))
+    assertTrue(TaskinType.AYQAGH !in AlTourabHouses.allTaskinTypes)
   }
 }

@@ -37,5 +37,10 @@ class TaskinReferenceScreenTest {
       composeRule.onNodeWithTag("taskin_ref_${name}_house_1").assertExists()
       composeRule.onNodeWithTag("taskin_ref_${name}_house_16").assertExists()
     }
+
+    // Même non sélectionnable, AYQAGH reste documenté avec sa grille invalide.
+    composeRule.onNodeWithTag("taskin_reference_list")
+      .performScrollToNode(hasTestTag("taskin_reference_card_AYQAGH"))
+    composeRule.onNodeWithTag("taskin_reference_card_AYQAGH").assertIsDisplayed()
   }
 }

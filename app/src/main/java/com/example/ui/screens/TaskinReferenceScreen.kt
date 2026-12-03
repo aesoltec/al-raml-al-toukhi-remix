@@ -35,7 +35,9 @@ fun TaskinReferenceScreen(
   modifier: Modifier = Modifier,
 ) {
   val extColors = AlRamlColors.extended
-  val all = remember { AlTourabHouses.allTaskinTypes }
+  // L'écran de référence documente TOUS les taskīn, y compris ceux qui ne sont
+  // pas sélectionnables (grille invalide comme AYQAGH).
+  val all = TaskinType.entries
 
   LazyColumn(
     modifier = modifier.fillMaxSize().widthIn(max = 760.dp).testTag("taskin_reference_list"),
