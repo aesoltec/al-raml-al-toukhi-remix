@@ -26,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -39,7 +40,7 @@ fun InteractiveLessonsScreen(
   val lessons = InteractiveLessonsData.getAllLessons()
 
   LazyColumn(
-    modifier = modifier.fillMaxSize().widthIn(max = 760.dp),
+    modifier = modifier.fillMaxSize().widthIn(max = 760.dp).testTag("interactive_lessons_list"),
     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
     verticalArrangement = Arrangement.spacedBy(12.dp),
   ) {
@@ -60,7 +61,7 @@ fun InteractiveLessonsScreen(
     }
     items(lessons) { lesson ->
       Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().testTag("interactive_lesson_${lesson.id}"),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
         onClick = {
           expandedLessonId = if (expandedLessonId == lesson.id) null else lesson.id
@@ -133,7 +134,7 @@ fun InteractiveLessonsScreen(
               )
               lesson.examples.forEach { ex ->
                 Text(
-                  text = "• ",
+                  text = "• $ex",
                   style = MaterialTheme.typography.bodySmall,
                   color = MaterialTheme.colorScheme.onSurface,
                 )
@@ -149,7 +150,7 @@ fun InteractiveLessonsScreen(
               )
               lesson.exercises.forEach { ex ->
                 Text(
-                  text = "→ ",
+                  text = "→ $ex",
                   style = MaterialTheme.typography.bodySmall,
                   color = MaterialTheme.colorScheme.onSurface,
                 )
