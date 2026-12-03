@@ -889,7 +889,7 @@ private fun TakhtTableauCard(
         figure = house.figure,
         arabicHouseName = house.info.arabicName,
         restHouseNumber = AlTourabTaskins.restHouseFor(house.figure.id, taskinType),
-        restElement = AlTourabTaskins.restElementFor(number, taskinType),
+        restElement = AlTourabTaskins.restElementalClassFor(number, taskinType),
         isSelected = number == inspectedHouseNumber,
       )
     }
@@ -931,6 +931,12 @@ private fun TakhtTableauCard(
         cells = cells,
         onHouseClick = onInspectHouse,
         testTagPrefix = "takht",
+      )
+      Text(
+        text = "Fond = élément de la maison au repos · Points = élément de la figure (11 Feu · 12 Air · 21 Eau · 22 Terre)",
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(horizontal = 4.dp),
       )
     }
   }
@@ -1502,7 +1508,7 @@ private fun RestThemeSection(
         houseNumber = rest.houseNumber,
         figure = rest.figure,
         arabicHouseName = AlTourabHouses.findByNumber(rest.houseNumber).arabicName,
-        restElement = rest.figure.dominantElement,
+        restElement = rest.figure.elementalClass,
       )
     }
   }

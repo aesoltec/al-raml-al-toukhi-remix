@@ -115,7 +115,7 @@ private fun TakhtHouseCell(
   val extColors = AlRamlColors.extended
   val polarityColor = extColors.forPolarity(cell.figure.polarity)
   // Couleur de la figure qui occupe actuellement la maison (Feu=orange, Eau=bleu, ...).
-  val figureColor = extColors.forElement(cell.figure.dominantElement)
+  val figureColor = extColors.forElement(cell.figure.elementalClass)
   // Couleur de la maison au repos selon le taskīn, à 28 % d'opacité.
   val houseColor = cell.restElement?.let { extColors.forElement(it).copy(alpha = 0.28f) }
     ?: MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)

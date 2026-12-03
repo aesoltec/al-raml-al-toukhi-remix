@@ -177,6 +177,22 @@ data class GeomanticFigure(
 
   val totalDots: Int
     get() = fire.dots + air.dots + water.dots + earth.dots
+
+  /**
+   * Classe élémentaire selon les deux premiers rangs (Feu, Air) :
+   * 11 → Feu, 12 → Air, 21 → Eau, 22 → Terre.
+   * C'est le classement utilisé par le taskīn al-Ṭabīʿa / Sakzaj, et celui
+   * qui cycle sur M1..M16 dans le taskīn Bazdaḥ (Yazdaḥ).
+   */
+  val elementalClass: Element
+    get() =
+      when (code.take(2)) {
+        "11" -> Element.FIRE
+        "12" -> Element.AIR
+        "21" -> Element.WATER
+        "22" -> Element.EARTH
+        else -> dominantElement
+      }
 }
 
 enum class HouseGroup(val label: String, val arabicLabel: String) {

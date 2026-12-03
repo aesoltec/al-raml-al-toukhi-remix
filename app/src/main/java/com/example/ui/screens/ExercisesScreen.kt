@@ -185,7 +185,7 @@ private fun ThemeExampleCard(example: ThemeExample) {
       houseNumber = index + 1,
       figure = figure,
       arabicHouseName = com.example.geomancy.AlTourabHouses.findByNumber(index + 1).arabicName,
-      restElement = AlTourabTaskins.restElementFor(index + 1, TaskinType.ZANATI),
+      restElement = AlTourabTaskins.restElementalClassFor(index + 1, TaskinType.ZANATI),
     )
   }
 

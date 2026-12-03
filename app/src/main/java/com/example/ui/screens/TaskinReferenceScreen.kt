@@ -68,7 +68,7 @@ fun TaskinReferenceScreen(
               houseNumber = rest.houseNumber,
               figure = rest.figure,
               arabicHouseName = AlTourabHouses.findByNumber(rest.houseNumber).arabicName,
-              restElement = rest.figure.dominantElement,
+              restElement = rest.figure.elementalClass,
             )
           }
         }

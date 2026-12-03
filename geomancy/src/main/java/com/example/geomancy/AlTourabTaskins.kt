@@ -208,4 +208,11 @@ object AlTourabTaskins {
    */
   fun restElementFor(houseNumber: Int, taskin: TaskinType): Element =
     AlTourabFigures.findById(figureFor(houseNumber, taskin)).dominantElement
+
+  /**
+   * Classe élémentaire (11/12/21/22) de la maison au repos selon le taskīn.
+   * À utiliser pour colorer le fond des maisons dans la disposition 8/4/2/2.
+   */
+  fun restElementalClassFor(houseNumber: Int, taskin: TaskinType): Element =
+    AlTourabFigures.findById(figureFor(houseNumber, taskin)).elementalClass
 }

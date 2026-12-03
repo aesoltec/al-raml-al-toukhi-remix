@@ -89,7 +89,7 @@ fun CourseTakhtPreview(
               houseNumber = number,
               figure = house.figure,
               arabicHouseName = house.info.arabicName,
-              restElement = AlTourabTaskins.restElementFor(number, TaskinType.ZANATI),
+              restElement = AlTourabTaskins.restElementalClassFor(number, TaskinType.ZANATI),
             )
           }
         },
