@@ -201,4 +201,11 @@ object AlTourabTaskins {
   /** Thème au repos complet d'un taskīn : les 16 figures dans leur maison de repos (M1→M16). */
   fun restTheme(taskin: TaskinType): List<RestHouseFigure> =
     (1..16).map { house -> RestHouseFigure(house, AlTourabFigures.findById(figureFor(house, taskin))) }
+
+  /**
+   * Élément de la maison au repos (figure qui y repose selon le taskīn).
+   * Sert à colorer le fond de la maison, indépendamment de la figure qui l'occupe actuellement.
+   */
+  fun restElementFor(houseNumber: Int, taskin: TaskinType): Element =
+    AlTourabFigures.findById(figureFor(houseNumber, taskin)).dominantElement
 }

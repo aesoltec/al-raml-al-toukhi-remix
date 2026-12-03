@@ -77,4 +77,12 @@ object ThemeExamplesData {
 
   fun getExample(id: String): ThemeExample? = examples.find { it.id == id }
   fun getAllExamples(): List<ThemeExample> = examples
+
+  /** Les 16 figures d'un exemple, ordonnées de M1 (mère 1) à M16 (issue). */
+  fun figuresFor(example: ThemeExample): List<GeomanticFigure> {
+    val codes = example.mothers + example.daughters + example.nieces +
+      example.witnesses + listOf(example.judge, example.sentence)
+    require(codes.size == 16) { "Un thème d'application doit contenir 16 figures, reçu ${codes.size}" }
+    return codes.map { code -> AlTourabFigures.all.first { it.code == code } }
+  }
 }

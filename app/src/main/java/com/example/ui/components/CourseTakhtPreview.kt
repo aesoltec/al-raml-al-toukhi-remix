@@ -25,8 +25,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.example.geomancy.AlTourabTaskins
 import com.example.geomancy.CourseTakhtExample
 import com.example.geomancy.GeomanticFigure
+import com.example.geomancy.TaskinType
 import com.example.ui.theme.AlRamlColors
 
 /**
@@ -87,6 +89,7 @@ fun CourseTakhtPreview(
               houseNumber = number,
               figure = house.figure,
               arabicHouseName = house.info.arabicName,
+              restElement = AlTourabTaskins.restElementFor(number, TaskinType.ZANATI),
             )
           }
         },

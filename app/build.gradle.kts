@@ -67,6 +67,9 @@ android {
     unitTests {
       isIncludeAndroidResources = true
       all {
+        // Chaque classe de tests Robolectric tourne dans un JVM neuf : les coroutines
+        // Room encore actives à la fin d'une classe ne peuvent pas fuir dans la suivante.
+        it.forkEvery = 1
         it.systemProperty(
           "robolectric.dependency.repo.url",
           "https://maven-central.storage-download.googleapis.com/maven2",

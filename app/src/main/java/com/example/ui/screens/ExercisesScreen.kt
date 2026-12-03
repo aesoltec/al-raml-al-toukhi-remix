@@ -26,10 +26,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.geomancy.AlTourabTaskins
 import com.example.geomancy.ExercisesData
+import com.example.geomancy.TaskinType
+import com.example.geomancy.ThemeExample
+import com.example.geomancy.ThemeExamplesData
+import com.example.ui.components.TakhtChartCell
+import com.example.ui.components.TakhtChartLayout
+import com.example.ui.theme.LiquidGlassCard
 
 @Composable
 fun ExercisesScreen(
@@ -39,7 +47,7 @@ fun ExercisesScreen(
   val exercises = ExercisesData.getAllExercises()
 
   LazyColumn(
-    modifier = modifier.fillMaxSize().widthIn(max = 760.dp),
+    modifier = modifier.fillMaxSize().widthIn(max = 760.dp).testTag("exercises_screen_list"),
     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
     verticalArrangement = Arrangement.spacedBy(12.dp),
   ) {
@@ -56,6 +64,25 @@ fun ExercisesScreen(
         text = " exercices avec corrections détaillées",
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
+      )
+    }
+    item {
+      Text(
+        text = "Thèmes d'application · disposition M8→M1 / M12→M9 / M14–M13 / M15–M16",
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.primary,
+      )
+    }
+    items(ThemeExamplesData.getAllExamples()) { example ->
+      ThemeExampleCard(example = example)
+    }
+    item {
+      Text(
+        text = "Exercices avec corrections",
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.primary,
       )
     }
     items(exercises) { exercise ->
@@ -145,6 +172,54 @@ fun ExercisesScreen(
           }
         }
       }
+    }
+  }
+}
+
+/** Un thème complet d'application, affiché dans la disposition canonique 8/4/2/2. */
+@Composable
+private fun ThemeExampleCard(example: ThemeExample) {
+  val figures = remember(example) { ThemeExamplesData.figuresFor(example) }
+  val cells = figures.mapIndexed { index, figure ->
+    TakhtChartCell(
+      houseNumber = index + 1,
+      figure = figure,
+      arabicHouseName = com.example.geomancy.AlTourabHouses.findByNumber(index + 1).arabicName,
+      restElement = AlTourabTaskins.restElementFor(index + 1, TaskinType.ZANATI),
+    )
+  }
+
+  LiquidGlassCard(
+    modifier = Modifier.fillMaxWidth().testTag("theme_example_${example.id}"),
+  ) {
+    Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+      Text(
+        text = "${example.title} (${example.arabicTitle})",
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.primary,
+      )
+      Text(
+        text = example.question,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+      )
+      TakhtChartLayout(
+        cells = cells,
+        onHouseClick = {},
+        compact = true,
+        testTagPrefix = "theme_example_${example.id}",
+      )
+      Text(
+        text = example.interpretation,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurface,
+      )
+      Text(
+        text = "Remède : ${example.remedy}",
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.tertiary,
+      )
     }
   }
 }

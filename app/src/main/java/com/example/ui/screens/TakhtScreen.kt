@@ -889,6 +889,7 @@ private fun TakhtTableauCard(
         figure = house.figure,
         arabicHouseName = house.info.arabicName,
         restHouseNumber = AlTourabTaskins.restHouseFor(house.figure.id, taskinType),
+        restElement = AlTourabTaskins.restElementFor(number, taskinType),
         isSelected = number == inspectedHouseNumber,
       )
     }
@@ -1501,6 +1502,7 @@ private fun RestThemeSection(
         houseNumber = rest.houseNumber,
         figure = rest.figure,
         arabicHouseName = AlTourabHouses.findByNumber(rest.houseNumber).arabicName,
+        restElement = rest.figure.dominantElement,
       )
     }
   }

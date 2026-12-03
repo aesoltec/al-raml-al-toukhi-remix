@@ -24,18 +24,21 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.geomancy.Element
 import com.example.geomancy.GeomanticFigure
 import com.example.geomancy.TakhtLayout
 import com.example.ui.theme.AlRamlColors
 
 /**
- * Une case du Takht : maison, figure et optionally son rang de repos (R).
+ * Une case du Takht : maison, figure qui l'occupe, rang de repos (R) et élément
+ * de la maison au repos (utilisé pour le fond à 28 % d'opacité).
  */
 data class TakhtChartCell(
   val houseNumber: Int,
   val figure: GeomanticFigure,
   val arabicHouseName: String = "",
   val restHouseNumber: Int? = null,
+  val restElement: Element? = null,
   val isSelected: Boolean = false,
 )
 
@@ -111,16 +114,19 @@ private fun TakhtHouseCell(
 ) {
   val extColors = AlRamlColors.extended
   val polarityColor = extColors.forPolarity(cell.figure.polarity)
-  val accentColor = extColors.forElement(cell.figure.dominantElement)
+  // Couleur de la figure qui occupe actuellement la maison (Feu=orange, Eau=bleu, ...).
+  val figureColor = extColors.forElement(cell.figure.dominantElement)
+  // Couleur de la maison au repos selon le taskīn, à 28 % d'opacité.
+  val houseColor = cell.restElement?.let { extColors.forElement(it).copy(alpha = 0.28f) }
+    ?: MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
 
   Surface(
     modifier = modifier.clickable(onClick = onClick),
     shape = RoundedCornerShape(if (compact) 8.dp else 12.dp),
-    color = if (cell.isSelected) MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
-    else MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
+    color = houseColor,
     border = BorderStroke(
       width = if (cell.isSelected) 1.5.dp else 0.9.dp,
-      color = if (cell.isSelected) MaterialTheme.colorScheme.primary else accentColor.copy(alpha = 0.45f),
+      color = if (cell.isSelected) MaterialTheme.colorScheme.primary else figureColor.copy(alpha = 0.55f),
     ),
   ) {
     Column(
@@ -162,12 +168,13 @@ private fun TakhtHouseCell(
       GeomanticFigureGlyph(
         figure = cell.figure,
         size = if (compact) 22.dp else 28.dp,
-        useElementColors = true,
+        dotColor = figureColor,
+        useElementColors = false,
       )
       Text(
         text = cell.figure.westAfricanName,
         style = MaterialTheme.typography.labelSmall.copy(fontSize = if (compact) 8.sp else 9.sp),
-        color = MaterialTheme.colorScheme.onSurface,
+        color = figureColor,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         textAlign = TextAlign.Center,

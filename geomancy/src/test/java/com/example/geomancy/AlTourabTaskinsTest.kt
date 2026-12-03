@@ -74,6 +74,18 @@ class AlTourabTaskinsTest {
   }
 
   @Test
+  fun `rest element of each house matches the resting figure element`() {
+    confirmed.forEach { taskin ->
+      for (house in 1..16) {
+        assertEquals(
+          AlTourabFigures.findById(AlTourabTaskins.figureFor(house, taskin)).dominantElement,
+          AlTourabTaskins.restElementFor(house, taskin),
+        )
+      }
+    }
+  }
+
+  @Test
   fun `rest house and figure at rest stay consistent across every taskin`() {
     TaskinType.entries.filterNot { it == TaskinType.AYQAGH }.forEach { taskin ->
       for (house in 1..16) {
