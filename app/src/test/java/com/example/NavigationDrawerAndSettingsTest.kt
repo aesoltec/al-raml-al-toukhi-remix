@@ -50,6 +50,7 @@ class NavigationDrawerAndSettingsTest {
     composeRule.onNodeWithTag("drawer_courses_item").performScrollTo().assertIsDisplayed()
     composeRule.onNodeWithTag("drawer_timeline_item").performScrollTo().assertIsDisplayed()
     composeRule.onNodeWithTag("drawer_guide_item").performScrollTo().assertIsDisplayed()
+    composeRule.onNodeWithTag("drawer_taskins_item").performScrollTo().assertIsDisplayed()
     composeRule.onNodeWithTag("drawer_settings_item").performScrollTo().assertIsDisplayed()
 
     // Naviguer vers Paramètres via le tiroir

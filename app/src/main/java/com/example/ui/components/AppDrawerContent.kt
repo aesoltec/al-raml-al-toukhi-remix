@@ -58,6 +58,7 @@ fun AppDrawerSheet(
   onNavigateToLessons: () -> Unit,
   onNavigateToExercises: () -> Unit,
   onNavigateToGuideTab: (Int) -> Unit,
+  onNavigateToTaskins: () -> Unit,
   onNavigateToSettings: () -> Unit,
   onCloseDrawer: () -> Unit,
   modifier: Modifier = Modifier,
@@ -207,6 +208,15 @@ fun AppDrawerSheet(
         icon = { Icon(Icons.Rounded.HistoryEdu, contentDescription = null) },
         modifier =
           Modifier.padding(NavigationDrawerItemDefaults.ItemPadding).testTag("drawer_guide_item"),
+      )
+
+      NavigationDrawerItem(
+        label = { Text("Grilles des Taskīn & Sources") },
+        selected = currentRoute == "taskins",
+        onClick = onNavigateToTaskins,
+        icon = { Icon(Icons.Rounded.GridView, contentDescription = null) },
+        modifier =
+          Modifier.padding(NavigationDrawerItemDefaults.ItemPadding).testTag("drawer_taskins_item"),
       )
 
       HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))

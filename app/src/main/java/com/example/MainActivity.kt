@@ -79,6 +79,7 @@ import com.example.ui.screens.ExercisesScreen
 import com.example.ui.screens.SavedThemesScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.screens.TakhtScreen
+import com.example.ui.screens.TaskinReferenceScreen
 import com.example.ui.theme.AlRamlTheme
 import com.example.ui.theme.SandDuneBackdrop
 import kotlinx.coroutines.launch
@@ -91,6 +92,7 @@ const val ROUTE_GUIDE = "guide"
 const val ROUTE_LESSONS = "lessons"
 const val ROUTE_EXERCISES = "exercises"
 const val ROUTE_SETTINGS = "settings"
+const val ROUTE_TASKINS = "taskins"
 
 private data class NavTab(
   val route: String,
@@ -201,7 +203,8 @@ fun AlRamlApp() {
 
   val isSecondaryRouteActive =
     currentDestination?.hierarchy?.any {
-      it.route == ROUTE_FIGURES || it.route == ROUTE_GUIDE || it.route == ROUTE_SETTINGS
+      it.route == ROUTE_FIGURES || it.route == ROUTE_GUIDE || it.route == ROUTE_SETTINGS ||
+        it.route == ROUTE_LESSONS || it.route == ROUTE_EXERCISES || it.route == ROUTE_TASKINS
     } == true
 
   ModalNavigationDrawer(
@@ -238,6 +241,10 @@ fun AlRamlApp() {
           viewModel.selectGuideTab(tabIndex)
           coroutineScope.launch { drawerState.close() }
           navigateToTab(ROUTE_GUIDE)
+        },
+        onNavigateToTaskins = {
+          coroutineScope.launch { drawerState.close() }
+          navigateToTab(ROUTE_TASKINS)
         },
         onNavigateToSettings = {
           coroutineScope.launch { drawerState.close() }
@@ -537,10 +544,16 @@ fun AlRamlApp() {
 
           composable(ROUTE_LESSONS) {
             InteractiveLessonsScreen()
-          
+          }
+
           composable(ROUTE_EXERCISES) {
             ExercisesScreen()
           }
+
+          composable(ROUTE_TASKINS) {
+            TaskinReferenceScreen(
+              onOpenFigureDetail = { sheetFigure = it },
+            )
           }
 
           composable(ROUTE_SETTINGS) {

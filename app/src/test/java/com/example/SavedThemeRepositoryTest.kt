@@ -41,13 +41,13 @@ class SavedThemeRepositoryTest {
 
   @After
   fun tearDown() = runBlocking {
-    // Les ViewModel créés dans ces tests peuvent encore avoir des coroutines
-    // d'auto-enregistrement sur Dispatchers.Main : on les laisse se terminer
-    // avant de fermer la base, sinon elles fuient dans le test suivant.
+    // Les ViewModel créés dans ces tests gardent des coroutines d'auto-enregistrement
+    // sur Dispatchers.Main. Fermer la base ici les fait échouer (SQLITE_CANTOPEN)
+    // et l'exception fuit dans le test suivant. La base est en mémoire : on la laisse
+    // vivre jusqu'à la fin du JVM de test plutôt que de la fermer explicitement.
     org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
     kotlinx.coroutines.delay(150)
     org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-    db.close()
   }
 
   @Test
