@@ -144,7 +144,7 @@ al-raml-al-toukhi-23-nov-2026-11-41-30/
 - Ajout des fonctions `taskinFigureIdFor()`, `allTaskinFiguresFor()`, `isFigureAtRestIn()`, `restHouseFor()`, `allTaskinTypes` dans `AlTourabHouses.kt`
 - `TaskinType` enum ajouté à `GeomancyModels.kt` (inclut FULK_MASHHUN, HADBAA, ALKHAD, SAKZAJ, ABDAAH, ALBAIYA, ALURUF, ABJAD, BAZDAA, KHALAFBARBAR)
 - Taskīn zanāti rempli avec certitude (figure n dans maison n)
-- Taskīn FULK_MASHHUN rempli depuis Al-Fulk al-Mashḥūn, page 36 : [1, 2, 3, 4, 14, 13, 7, 8, 9, 10, 11, 12, 5, 6, 16, 15]
+- Taskīn FULK_MASHHUN : grille historique [1, 2, 3, 4, 14, 13, 7, 8, 9, 10, 11, 12, 5, 6, 16, 15] initialement attribuée à la page 36. Audit du 03/12 : aucun tableau 16 maisons explicite retrouvé à cette page → fiabilité dégradée à **[C]** (grille conservée pour compatibilité, non confirmée).
 - Taskīns HADBAA, ALKHAD, SAKZAJ, ABDAAH, ALBAIYA, ALURUF, ABJAD, BAZDAA, KHALAFBARBAR ajoutés à l'enum (grilles temporaires = zanati)
 - Taskīn TUSI, SHUSHTARI, HABASHI, FIFTH : structure créée, permutations à confirmer depuis sources manuscrites
 - Sélecteur de taskin intégré dans `TakhtScreen` (FilterChips) ; état `taskinType` dans `GeomancyUiState` et méthode `updateTaskinType` dans ViewModel
@@ -231,7 +231,7 @@ git log --oneline -10
 |------|---------|--------------|--------|
 | 02/12/2026 | 1.0 | Création initiale du cahier des charges | LLM (session actuelle) |
 | 02/12/2026 | 1.1 | Ajout des 5 taskīn (ZANATI, TUSI, SHUSHTARI, HABASHI, FIFTH), fichier AlTourabTaskins.kt, enum TaskinType, fonctions d'accès dans AlTourabHouses.kt | LLM (session actuelle) |
-| 02/12/2026 | 1.2 | Ajout du taskīn FULK_MASHHUN depuis Al-Fulk al-Mashḥūn, page 36 ([1,2,3,4,14,13,7,8,9,10,11,12,5,6,16,15]), passage à 6 taskīn | LLM (session actuelle) |
+| 02/12/2026 | 1.2 | Ajout du taskīn FULK_MASHHUN avec la grille ([1,2,3,4,14,13,7,8,9,10,11,12,5,6,16,15]) initialement dite « page 36 », passage à 6 taskīn — attribution infirmée par l'audit du 03/12, grille désormais [C] | LLM (session actuelle) |
 | 02/12/2026 | 1.3 | Ajout des taskins HADBAA, ALKHAD, SAKZAJ, ABDAAH, ALBAIYA, ALURUF, ABJAD, BAZDAA, KHALAFBARBAR — passage à 15 taskīn (grilles temporaires = zanati) | LLM (session actuelle) |
 | 02/12/2026 | 1.4 | Intégration du sélecteur de taskin dans TakhtScreen (FilterChips, 15 taskins) ; état taskinType dans GeomancyUiState et méthode updateTaskinType dans ViewModel | LLM (session actuelle) |
 | 02/12/2026 | 1.5 | Confirmation de 9 grilles de taskīn depuis Al-Fulk al-Mashḥūn (PDF + captures d'écran) ; ajout de TABIIA, MIZAJ, SUKNA, DAIRA, ADHDAD, AYQAGH ; métadonnées TaskinReference [A]/[B]/[C] ; 6 tests de validation des grilles | LLM (session actuelle) |
@@ -239,7 +239,8 @@ git log --oneline -10
 | 02/12/2026 | 1.7 | Thème au repos complet des 16 figures affiché dans TakhtScreen (grille 4×4, points •/••, noms unifiés, source et fiabilité) ; `RestHouseFigure` et `AlTourabTaskins.restTheme()` ; 46 tests unitaires | LLM (session actuelle) |
 | 02/12/2026 | 1.8 | Disposition canonique 8/4/2/2 imposée partout : `TakhtLayout` (geomancy) partagé par le nouveau composable `TakhtChartLayout` (TakhtScreen, thème au repos, aperçus de cours du Guide) et l'export PDF des cours ; cases avec M, nom arabe, R (maison de repos), glyphe •/•• et nom unifié ; 48 tests unitaires | LLM (session actuelle) |
 | 03/12/2026 | 1.9 | Audit & correction de la suite de tests app : renommage `AlToukhi*`→`AlTourab*`, `CastScreenTest` réécrit (API actuelle + Robolectric), tests Takht/Cours déplacés vers `performScrollToNode` (robustes à l'ajout d'items), fuite de coroutines Room isolée dans `SavedThemeRepositoryTest.tearDown()` ; 78 tests verts (48 geomancy + 30 app) | LLM (session actuelle) |
-| 03/12/2026 | 2.0 | Fouille des autres PDF du dossier `doc pdf` : aucune grille exploitable pour les 9 taskīn [C] (manuscrits concernés sans couche texte fiable). Ajout de l'écran « Grilles des Taskīn & Sources » (route `taskins`, item dans le tiroir) affichant pour chaque taskīn sa grille 8/4/2/2, sa source, sa fiabilité et sa note ; correction du imbrication des routes `lessons`/`exercises` dans MainActivity ; 79 tests verts | LLM (session actuelle) |
+| 03/12/2026 | 2.0 | Fouille des autres PDF du dossier `doc pdf` : aucune grille exploitable pour les 9 taskīn [C] (manuscrits concernés sans couche texte fiable). Ajout de l'écran « Grilles des Taskīn & Sources » (route `taskins`, item dans le tiroir) affichant pour chaque taskīn sa grille 8/4/2/2, sa source, sa fiabilité et sa note ; correction de l'imbrication des routes `lessons`/`exercises` dans MainActivity ; 79 tests verts | LLM (session actuelle) |
+| 03/12/2026 | 2.1 | Correction des 5 points de l'audit : avertissement visuel [B]/[C] dans le sélecteur et le Takht (icône + texte, tests dédiés), documentation FULK_MASHHUN alignée sur [C], second test CastScreenTest restauré, annulation explicite des viewModelScope dans les 2 tests Room au lieu de laisser la base ouverte, rangs 4/2 centrés dans l'export PDF ; 82 tests verts | LLM (session actuelle) |
 
 > *À remplir à chaque session : ajouter une ligne avec la date, la version, les changements et l'auteur (LLM ou humain).*
 

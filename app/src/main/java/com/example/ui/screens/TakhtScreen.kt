@@ -880,6 +880,7 @@ private fun TakhtTableauCard(
   taskinType: TaskinType,
   onInspectHouse: (Int) -> Unit,
 ) {
+  val reference = AlTourabTaskins.references.getValue(taskinType)
   val cells = remember(reading, taskinType, inspectedHouseNumber) {
     (1..16).map { number ->
       val house = reading.house(number)
@@ -912,6 +913,19 @@ private fun TakhtTableauCard(
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(horizontal = 4.dp),
       )
+      if (reference.reliability != 'A') {
+        Text(
+          text = if (reference.reliability == 'C') {
+            "⚠ Grille non confirmée : les R affichés sont neutres (source introuvable)."
+          } else {
+            "⚠ Lecture partielle : ${reference.note}"
+          },
+          style = MaterialTheme.typography.labelSmall,
+          color = if (reference.reliability == 'C') MaterialTheme.colorScheme.error
+          else MaterialTheme.colorScheme.tertiary,
+          modifier = Modifier.padding(horizontal = 4.dp).testTag("takht_taskin_reliability_warning"),
+        )
+      }
       TakhtChartLayout(
         cells = cells,
         onHouseClick = onInspectHouse,
@@ -1533,10 +1547,24 @@ private fun TaskinSelector(
     horizontalArrangement = Arrangement.spacedBy(8.dp),
   ) {
     taskinOptions.forEach { taskin ->
+      val reliability = AlTourabTaskins.references.getValue(taskin).reliability
       FilterChip(
         selected = taskinType == taskin,
         onClick = { onTaskinChange(taskin) },
-        label = { Text(AlTourabTaskins.labelFor(taskin)) },
+        label = {
+          Row(verticalAlignment = Alignment.CenterVertically) {
+            if (reliability != 'A') {
+              Icon(
+                imageVector = Icons.Rounded.WarningAmber,
+                contentDescription = "Taskīn non confirmé",
+                modifier = Modifier.size(14.dp).padding(end = 3.dp),
+                tint = if (reliability == 'C') MaterialTheme.colorScheme.error
+                else MaterialTheme.colorScheme.tertiary,
+              )
+            }
+            Text(AlTourabTaskins.labelFor(taskin))
+          }
+        },
       )
     }
   }

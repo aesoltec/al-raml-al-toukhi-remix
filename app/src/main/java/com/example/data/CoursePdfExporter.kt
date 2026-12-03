@@ -482,11 +482,12 @@ object CoursePdfExporter {
       val rows = TakhtLayout.rows
       val cellHeight = 34f
       rows.forEach { houseNumbers ->
-        val cellWidth = CONTENT_WIDTH / houseNumbers.size
+        val cellWidth = if (houseNumbers.size >= 4) CONTENT_WIDTH / houseNumbers.size else CONTENT_WIDTH / 4f
+        val startX = MARGIN_LEFT + (CONTENT_WIDTH - cellWidth * houseNumbers.size) / 2f
         ensureSpace(cellHeight + 4f)
         houseNumbers.forEachIndexed { col, houseNumber ->
           val house = reading.house(houseNumber)
-          val x = MARGIN_LEFT + col * cellWidth
+          val x = startX + col * cellWidth
           val rect = RectF(x + 2f, cursorY, x + cellWidth - 2f, cursorY + cellHeight)
           canvas?.drawRoundRect(rect, 4f, 4f, fillBoxPaint)
           canvas?.drawRoundRect(rect, 4f, 4f, strokeBoxPaint)

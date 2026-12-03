@@ -2,6 +2,7 @@ package com.example
 
 import android.content.Context
 import android.os.Looper
+import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.AlRamlDatabase
@@ -11,6 +12,7 @@ import com.example.data.SavedThemeRepository
 import com.example.geomancy.Element
 import com.example.geomancy.QuestionDomain
 import com.example.ui.GeomancyViewModel
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -32,6 +34,7 @@ class FigureEncyclopediaRepositoryTest {
   private lateinit var encyclopediaDb: FigureEncyclopediaDatabase
   private lateinit var themeRepository: SavedThemeRepository
   private lateinit var encyclopediaRepository: FigureEncyclopediaRepository
+  private val createdViewModels = mutableListOf<GeomancyViewModel>()
 
   @Before
   fun setUp() {
@@ -49,7 +52,10 @@ class FigureEncyclopediaRepositoryTest {
   }
 
   @After
-  fun tearDown() {
+  fun tearDown() = runBlocking {
+    createdViewModels.forEach { it.viewModelScope.cancel() }
+    createdViewModels.clear()
+    Shadows.shadowOf(Looper.getMainLooper()).idle()
     encyclopediaDb.close()
     archivesDb.close()
   }
@@ -109,7 +115,7 @@ class FigureEncyclopediaRepositoryTest {
         figureEncyclopediaRepository = encyclopediaRepository,
         calendarProvider = { favorableCalendar },
         lunarDayProvider = { 10 },
-      )
+      ).also { createdViewModels.add(it) }
     vm.updateDomain(QuestionDomain.TRAVEL)
     vm.updateQuestionText("Voyage d'affaires à Dakar")
     assertTrue(vm.castSpontaneous() != null)

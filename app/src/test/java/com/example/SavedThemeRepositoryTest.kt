@@ -1,6 +1,7 @@
 package com.example
 
 import android.content.Context
+import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.AlRamlDatabase
@@ -13,6 +14,7 @@ import com.example.geomancy.Planet
 import com.example.geomancy.PointParity
 import com.example.geomancy.PredictiveCalibrationEngine
 import com.example.geomancy.QuestionDomain
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -29,6 +31,7 @@ class SavedThemeRepositoryTest {
 
   private lateinit var db: AlRamlDatabase
   private lateinit var repository: SavedThemeRepository
+  private val createdViewModels = mutableListOf<com.example.ui.GeomancyViewModel>()
 
   @Before
   fun setUp() {
@@ -41,14 +44,24 @@ class SavedThemeRepositoryTest {
 
   @After
   fun tearDown() = runBlocking {
-    // Les ViewModel créés dans ces tests gardent des coroutines d'auto-enregistrement
-    // sur Dispatchers.Main. Fermer la base ici les fait échouer (SQLITE_CANTOPEN)
-    // et l'exception fuit dans le test suivant. La base est en mémoire : on la laisse
-    // vivre jusqu'à la fin du JVM de test plutôt que de la fermer explicitement.
+    // Annule explicitement les scopes des ViewModel créés par les tests :
+    // sans cela, leurs coroutines d'auto-enregistrement tentent d'ouvrir la
+    // base après fermeture (SQLITE_CANTOPEN) et l'exception fuit dans le test suivant.
+    createdViewModels.forEach { it.viewModelScope.cancel() }
+    createdViewModels.clear()
     org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-    kotlinx.coroutines.delay(150)
-    org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+    db.close()
   }
+
+  private fun newViewModel(
+    calendarProvider: () -> java.util.Calendar = { fixedCalendar() },
+    lunarDayProvider: () -> Int = { 10 },
+  ): com.example.ui.GeomancyViewModel =
+    com.example.ui.GeomancyViewModel(
+      repository = repository,
+      calendarProvider = calendarProvider,
+      lunarDayProvider = lunarDayProvider,
+    ).also { createdViewModels.add(it) }
 
   @Test
   fun saveUpdateAndReconstructTheme() = runBlocking {
@@ -243,8 +256,7 @@ class SavedThemeRepositoryTest {
   @Test
   fun viewModelAutoSavesCastWithoutDuplicatingOnSubsequentEdit() = runBlocking {
     val vm =
-      com.example.ui.GeomancyViewModel(
-        repository = repository,
+      newViewModel(
         calendarProvider = { fixedCalendar(java.util.Calendar.THURSDAY, 9, 30) },
         lunarDayProvider = { 10 },
       )
@@ -300,8 +312,7 @@ class SavedThemeRepositoryTest {
     var currentLunarDay = 10
 
     val vm =
-      com.example.ui.GeomancyViewModel(
-        repository = repository,
+      newViewModel(
         calendarProvider = { currentCal },
         lunarDayProvider = { currentLunarDay },
       )
@@ -351,8 +362,7 @@ class SavedThemeRepositoryTest {
   @Test
   fun updatePlanetHourPreservesAnchorAndNonContestEditPreservesDomainCategory() = runBlocking {
     val vm =
-      com.example.ui.GeomancyViewModel(
-        repository = repository,
+      newViewModel(
         calendarProvider = { fixedCalendar(java.util.Calendar.THURSDAY, 9, 30) },
         lunarDayProvider = { 10 },
       )

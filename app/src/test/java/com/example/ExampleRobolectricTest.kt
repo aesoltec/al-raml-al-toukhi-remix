@@ -497,4 +497,41 @@ class ExampleRobolectricTest {
     composeRule.onNodeWithTag("disable_raml_discouraged_switch").performScrollTo().performClick()
     assertEquals(true, discouragedToggleResult)
   }
+
+  private fun renderTakhtWithTaskin(taskin: com.example.geomancy.TaskinType) {
+    val reading =
+      com.example.geomancy.AlTourabGeomancyEngine.castFromDotCounts(
+        sixteenCounts = listOf(1, 2, 2, 2, 2, 1, 2, 1, 2, 2, 1, 1, 1, 1, 1, 1),
+      )
+    composeRule.setContent {
+      AlRamlTheme {
+        com.example.ui.screens.TakhtScreen(
+          reading = reading,
+          inspectedHouseNumber = 15,
+          isSaved = false,
+          savedTitle = "",
+          savedContextNotes = "",
+          taskinType = taskin,
+          onSaveTheme = { _, _, _, _, _ -> },
+          onInspectHouse = {},
+          onGoToCast = {},
+          onOpenFigureDetail = {},
+        )
+      }
+    }
+    composeRule.onNodeWithTag("takht_screen_list")
+      .performScrollToNode(hasTestTag("takht_shield_layout"))
+  }
+
+  @Test
+  fun `takht warns when selected taskin grid is not confirmed`() {
+    renderTakhtWithTaskin(com.example.geomancy.TaskinType.TUSI)
+    composeRule.onNodeWithTag("takht_taskin_reliability_warning").assertIsDisplayed()
+  }
+
+  @Test
+  fun `takht hides reliability warning for confirmed taskin`() {
+    renderTakhtWithTaskin(com.example.geomancy.TaskinType.ABJAD)
+    composeRule.onNodeWithTag("takht_taskin_reliability_warning").assertDoesNotExist()
+  }
 }
