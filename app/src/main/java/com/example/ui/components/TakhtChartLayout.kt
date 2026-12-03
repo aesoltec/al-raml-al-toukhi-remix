@@ -62,7 +62,7 @@ fun TakhtChartLayout(
 ) {
   require(cells.size == 16) { "Un thème géomantique contient exactement 16 maisons, reçu ${cells.size}" }
   val byNumber = remember(cells) { cells.associateBy { it.houseNumber } }
-  val gap = if (compact) 3.dp else 6.dp
+  val gap = if (compact) 3.dp else 4.dp
 
   fun RowScope.cell(number: Int, weight: Float, fill: Float = 1f): (@Composable () -> Unit) = {
     val cell = byNumber.getValue(number)
@@ -124,9 +124,9 @@ private fun TakhtHouseCell(
     ),
   ) {
     Column(
-      modifier = Modifier.padding(horizontal = 2.dp, vertical = if (compact) 4.dp else 7.dp),
+      modifier = Modifier.padding(horizontal = 2.dp, vertical = if (compact) 4.dp else 6.dp),
       horizontalAlignment = Alignment.CenterHorizontally,
-      verticalArrangement = Arrangement.spacedBy(if (compact) 1.dp else 3.dp),
+      verticalArrangement = Arrangement.spacedBy(if (compact) 1.dp else 2.dp),
     ) {
       Row(
         modifier = Modifier.fillMaxWidth(),
@@ -161,7 +161,7 @@ private fun TakhtHouseCell(
       }
       GeomanticFigureGlyph(
         figure = cell.figure,
-        size = if (compact) 22.dp else 34.dp,
+        size = if (compact) 22.dp else 28.dp,
         useElementColors = true,
       )
       Text(

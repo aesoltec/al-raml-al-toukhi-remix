@@ -897,8 +897,8 @@ private fun TakhtTableauCard(
     shape = RoundedCornerShape(20.dp),
   ) {
     Column(
-      modifier = Modifier.padding(horizontal = 8.dp, vertical = 12.dp),
-      verticalArrangement = Arrangement.spacedBy(8.dp),
+      modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
+      verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
       Text(
         text = "Takht al-Raml (de droite à gauche · M1 → M16)",

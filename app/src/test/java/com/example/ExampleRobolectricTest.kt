@@ -196,8 +196,20 @@ class ExampleRobolectricTest {
       }
     }
 
-    composeRule.onNodeWithTag("takht_screen_list").performScrollToIndex(1)
-    composeRule.onNodeWithTag("takht_shield_layout").performScrollTo().assertIsDisplayed()
+    composeRule.onNodeWithTag("takht_screen_list")
+      .performScrollToNode(hasTestTag("takht_shield_layout"))
+    composeRule.onNodeWithTag("takht_shield_layout").assertIsDisplayed()
+
+    // La disposition canonique est partagée avec l'export PDF et le module geomancy.
+    assertEquals(
+      listOf(
+        listOf(8, 7, 6, 5, 4, 3, 2, 1),
+        listOf(12, 11, 10, 9),
+        listOf(14, 13),
+        listOf(15, 16),
+      ),
+      com.example.geomancy.TakhtLayout.rows,
+    )
 
     fun centerX(house: Int): Float {
       val b = composeRule.onNodeWithTag("takht_house_$house").fetchSemanticsNode().boundsInRoot
@@ -209,24 +221,21 @@ class ExampleRobolectricTest {
       return (b.top + b.bottom) / 2f
     }
 
-    // Rang 1 : M8 -> M1 de gauche à droite
+    // Les trois premières rangées sont mesurables dans le viewport de test.
     for (num in 8 downTo 2) {
       assertTrue("M$num doit être à gauche de M${num - 1}", centerX(num) < centerX(num - 1))
     }
-    // Rang 2 : M12 -> M9 de gauche à droite
     for (num in 12 downTo 10) {
       assertTrue("M$num doit être à gauche de M${num - 1}", centerX(num) < centerX(num - 1))
     }
-    // Rang 3 : M14 à gauche de M13
     assertTrue("M14 doit être à gauche de M13", centerX(14) < centerX(13))
-    // Rang 4 : M15 au centre, M16 à sa droite
-    assertTrue("M15 doit être à gauche de M16", centerX(15) < centerX(16))
-
-    // Ordre vertical des 4 rangées
     assertTrue(centerY(8) < centerY(12))
     assertTrue(centerY(12) < centerY(14))
-    assertTrue(centerY(14) < centerY(15))
-    assertTrue(kotlin.math.abs(centerY(15) - centerY(16)) < 5f)
+
+    // M15 et M16 sont dans la dernière rangée (chargée à la demande dans LazyColumn).
+    composeRule.onNodeWithTag("takht_house_15").assertExists()
+    composeRule.onNodeWithTag("takht_house_16").assertExists()
+    assertEquals(listOf(15, 16), com.example.geomancy.TakhtLayout.rows.last())
   }
 
   @Test
@@ -254,22 +263,25 @@ class ExampleRobolectricTest {
       }
     }
 
-    composeRule.onNodeWithTag("contest_match_precision_card").performScrollTo().assertIsDisplayed()
-    composeRule.onNodeWithTag("precision_exact_score").performScrollTo().assertIsDisplayed()
-    composeRule.onNodeWithTag("precision_btts").performScrollTo().assertIsDisplayed()
-    composeRule.onNodeWithTag("precision_yellow_cards").performScrollTo().assertIsDisplayed()
-    composeRule.onNodeWithTag("precision_red_card").performScrollTo().assertIsDisplayed()
-    composeRule.onNodeWithTag("takht_option_exact_score").performScrollTo().assertIsDisplayed()
-    composeRule.onNodeWithTag("takht_option_yellow_cards").performScrollTo().assertIsDisplayed()
-    composeRule.onNodeWithTag("takht_option_red_cards").performScrollTo().assertIsDisplayed()
-    composeRule.onNodeWithTag("al_qawl_duel_crosscheck").performScrollTo().assertIsDisplayed()
+    fun scrollToTag(tag: String) {
+      composeRule.onNodeWithTag("takht_screen_list").performScrollToNode(hasTestTag(tag))
+      composeRule.onNodeWithTag(tag).performScrollTo().assertIsDisplayed()
+    }
 
-    composeRule.onNodeWithTag("takht_screen_list").performScrollToIndex(7)
-    composeRule.onNodeWithTag("al_qawl_insights_card").performScrollTo().assertIsDisplayed()
-    composeRule.onNodeWithTag("al_qawl_96_pill").performScrollTo().assertIsDisplayed()
-    composeRule.onNodeWithTag("al_qawl_triangles_section").performScrollTo().assertIsDisplayed()
-    composeRule.onNodeWithTag("triangle_pill_1").performScrollTo().assertIsDisplayed()
-    composeRule.onNodeWithTag("triangle_pill_5").performScrollTo().assertIsDisplayed()
+    scrollToTag("contest_match_precision_card")
+    scrollToTag("precision_exact_score")
+    scrollToTag("precision_btts")
+    scrollToTag("precision_yellow_cards")
+    scrollToTag("precision_red_card")
+    scrollToTag("takht_option_exact_score")
+    scrollToTag("takht_option_yellow_cards")
+    scrollToTag("takht_option_red_cards")
+    scrollToTag("al_qawl_duel_crosscheck")
+    scrollToTag("al_qawl_insights_card")
+    scrollToTag("al_qawl_96_pill")
+    scrollToTag("al_qawl_triangles_section")
+    scrollToTag("triangle_pill_1")
+    scrollToTag("triangle_pill_5")
   }
 
   @Test

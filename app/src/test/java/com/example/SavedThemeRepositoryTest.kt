@@ -7,8 +7,8 @@ import com.example.data.AlRamlDatabase
 import com.example.data.ArchiveExportFormat
 import com.example.data.ArchiveReportExporter
 import com.example.data.SavedThemeRepository
-import com.example.geomancy.AlToukhiFigures
-import com.example.geomancy.AlToukhiGeomancyEngine
+import com.example.geomancy.AlTourabFigures
+import com.example.geomancy.AlTourabGeomancyEngine
 import com.example.geomancy.Planet
 import com.example.geomancy.PointParity
 import com.example.geomancy.PredictiveCalibrationEngine
@@ -40,19 +40,25 @@ class SavedThemeRepositoryTest {
   }
 
   @After
-  fun tearDown() {
+  fun tearDown() = runBlocking {
+    // Les ViewModel créés dans ces tests peuvent encore avoir des coroutines
+    // d'auto-enregistrement sur Dispatchers.Main : on les laisse se terminer
+    // avant de fermer la base, sinon elles fuient dans le test suivant.
+    org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+    kotlinx.coroutines.delay(150)
+    org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
     db.close()
   }
 
   @Test
   fun saveUpdateAndReconstructTheme() = runBlocking {
-    val m1 = AlToukhiFigures.findByRanks(PointParity.ODD, PointParity.ODD, PointParity.ODD, PointParity.ODD)
-    val m2 = AlToukhiFigures.findByRanks(PointParity.ODD, PointParity.ODD, PointParity.ODD, PointParity.EVEN)
-    val m3 = AlToukhiFigures.findByRanks(PointParity.EVEN, PointParity.ODD, PointParity.ODD, PointParity.ODD)
-    val m4 = AlToukhiFigures.findByRanks(PointParity.ODD, PointParity.EVEN, PointParity.ODD, PointParity.EVEN)
+    val m1 = AlTourabFigures.findByRanks(PointParity.ODD, PointParity.ODD, PointParity.ODD, PointParity.ODD)
+    val m2 = AlTourabFigures.findByRanks(PointParity.ODD, PointParity.ODD, PointParity.ODD, PointParity.EVEN)
+    val m3 = AlTourabFigures.findByRanks(PointParity.EVEN, PointParity.ODD, PointParity.ODD, PointParity.ODD)
+    val m4 = AlTourabFigures.findByRanks(PointParity.ODD, PointParity.EVEN, PointParity.ODD, PointParity.EVEN)
 
     val reading =
-      AlToukhiGeomancyEngine.castFromMothers(
+      AlTourabGeomancyEngine.castFromMothers(
         mothers = listOf(m1, m2, m3, m4),
         domain = QuestionDomain.CONTEST,
         questionText = "Mauritanie vs Burkina Faso",
@@ -160,7 +166,7 @@ class SavedThemeRepositoryTest {
 
     // Sauvegarder un thème ayant exactement la même parité M1–M4 que Portugalete vs Real Unión
     val duplicateReading =
-      AlToukhiGeomancyEngine.castFromDotCounts(
+      AlTourabGeomancyEngine.castFromDotCounts(
         sixteenCounts = listOf(4, 5, 6, 8, 6, 4, 3, 5, 7, 5, 8, 3, 4, 3, 6, 4), // 2122 / 2211 / 1121 / 2122
         domain = QuestionDomain.CONTEST,
         questionText = "Répétition du thème",

@@ -1,95 +1,52 @@
 package com.example.ui
 
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollToNode
+import com.example.ui.GeomancyUiState
 import com.example.ui.screens.CastScreen
 import com.example.ui.theme.AlRamlTheme
 import org.junit.Rule
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36])
 class CastScreenTest {
 
   @get:Rule
-  val composeTestRule = createAndroidComposeRule<ComposeTestRule>()
+  val composeRule = createComposeRule()
 
   @Test
   fun castScreen_displaysMainElements() {
-    composeTestRule.setContent {
+    composeRule.setContent {
       AlRamlTheme {
         CastScreen(
+          uiState = GeomancyUiState(),
           onSelectDomain = {},
-          onSelectIntentionAnchor = {},
-          onTeamAChange = {},
-          onTeamBChange = {},
-          onConsultantNameChange = {},
-          onMotherNameChange = {},
-          onOrganizationNameChange = {},
-          onOrganizationKindChange = {},
           onQuestionChange = {},
-          onCategoryInputChange = {},
-          onToggleOptionExactScore = {},
-          onToggleOptionYellowCards = {},
-          onToggleOptionRedCards = {},
-          onToggleAutoSave = {},
-          onToggleDisableRamlForbidden = {},
-          onToggleDisableRamlDiscouraged = {},
-          onRefreshRamlTiming = {},
           onSelectPlanetHour = {},
           onSelectCastingMode = {},
-          onStrikeSand = {},
+          onStrikeSand = { _, _ -> },
           onAdvanceLine = {},
           onSelectSandLine = {},
           onAutoCompleteSand = {},
           onResetSand = {},
-          onToggleMotherRank = {},
-          onSetMotherFigure = {},
+          onToggleMotherRank = { _, _ -> },
+          onSetMotherFigure = { _, _ -> },
           onErectTakht = {},
-          onSpontaneousCast = {}
-        }
+          onSpontaneousCast = {},
+        )
       }
     }
 
-    composeTestRule.onNodeWithText("Al-Raml Al-Toukhi").assertIsDisplayed()
-  }
-
-  @Test
-  fun castScreen_hasNavigationElements() {
-    composeTestRule.setContent {
-      AlRamlTheme {
-        CastScreen(
-          onSelectDomain = {},
-          onSelectIntentionAnchor = {},
-          onTeamAChange = {},
-          onTeamBChange = {},
-          onConsultantNameChange = {},
-          onMotherNameChange = {},
-          onOrganizationNameChange = {},
-          onOrganizationKindChange = {},
-          onQuestionChange = {},
-          onCategoryInputChange = {},
-          onToggleOptionExactScore = {},
-          onToggleOptionYellowCards = {},
-          onToggleOptionRedCards = {},
-          onToggleAutoSave = {},
-          onToggleDisableRamlForbidden = {},
-          onToggleDisableRamlDiscouraged = {},
-          onRefreshRamlTiming = {},
-          onSelectPlanetHour = {},
-          onSelectCastingMode = {},
-          onStrikeSand = {},
-          onAdvanceLine = {},
-          onSelectSandLine = {},
-          onAutoCompleteSand = {},
-          onResetSand = {},
-          onToggleMotherRank = {},
-          onSetMotherFigure = {},
-          onErectTakht = {},
-          onSpontaneousCast = {}
-        }
-      }
-    }
-
-    composeTestRule.onNodeWithText("Al-Raml Al-Toukhi").assertIsDisplayed()
+    composeRule.onNodeWithTag("cast_screen_list").assertIsDisplayed()
+    composeRule.onNodeWithTag("cast_screen_list")
+      .performScrollToNode(hasTestTag("question_input"))
+    composeRule.onNodeWithTag("question_input").assertIsDisplayed()
   }
 }
