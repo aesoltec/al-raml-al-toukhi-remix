@@ -17,6 +17,7 @@ object GeomancyCoursesCatalog {
       ms2380CourseBook,
       ms2405CourseBook,
       foundationsCourseBook,
+      comparativeDoctrinesCourseBook,
     )
 
   val totalModulesCount: Int
