@@ -29,6 +29,10 @@ data class Doctrine(
   val reliability: Char,
   val description: String,
   val sourceCount: Int,
+  /** Nombre de livres du corpus contenant explicitement cette règle (comptage automatique). */
+  val corpusBookCount: Int = 0,
+  /** Nombre de pages du corpus contenant cette règle. */
+  val corpusPageCount: Int = 0,
 )
 
 /**
@@ -49,6 +53,8 @@ object GeomancyDoctrines {
         reliability = 'A',
         description = "11xx = Feu · 12xx = Air · 21xx = Eau · 22xx = Terre.",
         sourceCount = 3,
+        corpusBookCount = 4,
+        corpusPageCount = 47,
       ),
       Doctrine(
         id = DoctrineId.ELEMENT_EXTREMES,
@@ -58,6 +64,8 @@ object GeomancyDoctrines {
         reliability = 'C',
         description = "1xx2 = Feu · 1xx1 = Air · 2xx1 = Eau · 2xx2 = Terre.",
         sourceCount = 0,
+        corpusBookCount = 0,
+        corpusPageCount = 0,
       ),
       Doctrine(
         id = DoctrineId.MOTION_EXTREMES,
@@ -67,6 +75,8 @@ object GeomancyDoctrines {
         reliability = 'A',
         description = "1xx2 = Sortante · 2xx1 = Entrante · 1xx1 = Mobile · 2xx2 = Fixe.",
         sourceCount = 2,
+        corpusBookCount = 2,
+        corpusPageCount = 28,
       ),
       Doctrine(
         id = DoctrineId.MOTION_QABD,
@@ -76,6 +86,8 @@ object GeomancyDoctrines {
         reliability = 'B',
         description = "21xx = Entrante · 12xx = Sortante · 1xx1 = Mobile · 2xx2 = Fixe.",
         sourceCount = 1,
+        corpusBookCount = 1,
+        corpusPageCount = 71,
       ),
       Doctrine(
         id = DoctrineId.MOTION_PALINDROME,
@@ -85,6 +97,8 @@ object GeomancyDoctrines {
         reliability = 'A',
         description = "Seules les 4 figures inchangées par renversement (1221, 2112, 1111, 2222) sont Fixes ; les autres suivent les rangs extrêmes. Contredit par Al-Qawl pp. 14 et 31, qui classe 1221 et 1111 comme Mobile.",
         sourceCount = 1,
+        corpusBookCount = 1,
+        corpusPageCount = 3,
       ),
       Doctrine(
         id = DoctrineId.ENCYCLOPEDIA_ELEMENT,
@@ -113,7 +127,11 @@ object GeomancyDoctrines {
       DoctrineId.ELEMENT_EXTREMES,
       DoctrineId.ENCYCLOPEDIA_ELEMENT,
     )
-  }.maxWith(compareBy<Doctrine> { it.sourceCount }.thenByDescending { it.reliability })
+  }.maxWith(
+    compareBy<Doctrine> { it.corpusBookCount }
+      .thenBy { it.corpusPageCount }
+      .thenByDescending { it.reliability },
+  )
 
   val defaultMotionDoctrine: Doctrine = all.filter {
     it.id in setOf(
@@ -122,7 +140,11 @@ object GeomancyDoctrines {
       DoctrineId.MOTION_PALINDROME,
       DoctrineId.ENCYCLOPEDIA_MOTION,
     )
-  }.maxWith(compareBy<Doctrine> { it.sourceCount }.thenByDescending { it.reliability })
+  }.maxWith(
+    compareBy<Doctrine> { it.corpusBookCount }
+      .thenBy { it.corpusPageCount }
+      .thenByDescending { it.reliability },
+  )
 
   fun find(id: DoctrineId): Doctrine = all.first { it.id == id }
 

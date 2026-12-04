@@ -60,7 +60,10 @@ class GeomancyDoctrinesTest {
   }
 
   @Test
-  fun `default doctrine is the most cited one`() {
+  fun `default doctrine is the most cited one according to corpus counting`() {
+    assertEquals(4, GeomancyDoctrines.find(DoctrineId.ELEMENT_FIRST_TWO).corpusBookCount)
+    assertEquals(2, GeomancyDoctrines.find(DoctrineId.MOTION_EXTREMES).corpusBookCount)
+    assertEquals(0, GeomancyDoctrines.find(DoctrineId.ELEMENT_EXTREMES).corpusBookCount)
     assertEquals(DoctrineId.ELEMENT_FIRST_TWO, GeomancyDoctrines.defaultElementDoctrine.id)
     assertEquals(DoctrineId.MOTION_EXTREMES, GeomancyDoctrines.defaultMotionDoctrine.id)
   }
