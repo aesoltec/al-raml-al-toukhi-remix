@@ -20,6 +20,8 @@ import com.example.geomancy.AlTourabHouses
 import com.example.geomancy.AlTourabTaskins
 import com.example.geomancy.GeomanticFigure
 import com.example.geomancy.GeomancyDoctrines
+import com.example.geomancy.MandingAliases
+import com.example.geomancy.TaskinWeighting
 import com.example.geomancy.TaskinType
 import com.example.ui.components.TakhtChartCell
 import com.example.ui.components.TakhtChartLayout
@@ -128,6 +130,21 @@ fun TaskinReferenceScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurface,
               )
+            }
+            if (taskin == TaskinType.ABDAAH || taskin == TaskinType.BAZDAA) {
+              val rows = if (taskin == TaskinType.ABDAAH) {
+                TaskinWeighting.abdaTable()
+              } else {
+                TaskinWeighting.bazdaTable()
+              }
+              rows.forEach { row ->
+                Text(
+                  text = "M${row.house} · ${MandingAliases.label(row.figure)} · ${row.code} · ${row.calculation}",
+                  style = MaterialTheme.typography.labelSmall,
+                  color = MaterialTheme.colorScheme.onSurfaceVariant,
+                  modifier = Modifier.testTag("taskin_calc_${taskin.name}_${row.house}"),
+                )
+              }
             }
             TakhtChartLayout(
               cells = cells,
