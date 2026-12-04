@@ -154,6 +154,7 @@ al-raml-al-toukhi-23-nov-2026-11-41-30/
   - KHALAFBARBAR [B] : alias de ABDAAH (« تسكين ابدح للشيخ خلف البربري »)
 - `TaskinReference` (nom arabe, source, fiabilité A/B/C, grille, note) ajouté dans `AlTourabTaskins.kt` ; libellés du sélecteur enrichis
 - Restent [C] (grille neutre, non confirmée) : TUSI, SHUSHTARI, HABASHI, FIFTH, FULK_MASHHUN, HADBAA, ALKHAD, SAKZAJ, ALBAIYA
+- **À compléter plus tard (recherche infructueuse, 04/12/2026)** : SAKZAJ et les 8 autres grilles `[C]`. `mnba asol alrml.pdf` (leçon 25) = prose sans tableau ; planches-contact des 368 et 170 pages du Manbaʿ = aucun tableau 16 cases ; mot سكذج absent des couches texte. Reprendre avec des captures d'écran fournies par l'utilisateur.
 - Tests : 45 tests unitaires passent (dont 6 nouveaux `AlTourabTaskinsTest`)
 - Compilation Gradle réussie (`:geomancy:test`, `:app:compileDebugKotlin`)
 
