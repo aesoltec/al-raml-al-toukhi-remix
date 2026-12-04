@@ -24,7 +24,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.geomancy.DoctrineId
 import com.example.geomancy.Element
+import com.example.geomancy.GeomancyDoctrines
 import com.example.geomancy.GeomanticFigure
 import com.example.geomancy.TakhtLayout
 import com.example.ui.theme.AlRamlColors
@@ -61,6 +63,7 @@ fun TakhtChartLayout(
   onHouseClick: (Int) -> Unit,
   modifier: Modifier = Modifier,
   compact: Boolean = false,
+  elementDoctrine: DoctrineId = GeomancyDoctrines.defaultElementDoctrine.id,
   testTagPrefix: String = "takht_chart",
 ) {
   require(cells.size == 16) { "Un thème géomantique contient exactement 16 maisons, reçu ${cells.size}" }
@@ -73,6 +76,7 @@ fun TakhtChartLayout(
       TakhtHouseCell(
         cell = cell,
         compact = compact,
+        elementDoctrine = elementDoctrine,
         modifier = Modifier.fillMaxWidth(fill).testTag("${testTagPrefix}_house_$number"),
         onClick = { onHouseClick(number) },
       )
@@ -111,11 +115,12 @@ private fun TakhtHouseCell(
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
   compact: Boolean,
+  elementDoctrine: DoctrineId,
 ) {
   val extColors = AlRamlColors.extended
   val polarityColor = extColors.forPolarity(cell.figure.polarity)
   // Couleur de la figure qui occupe actuellement la maison (Feu=orange, Eau=bleu, ...).
-  val figureColor = extColors.forElement(cell.figure.elementalClass)
+  val figureColor = extColors.forElement(GeomancyDoctrines.elementFor(cell.figure, elementDoctrine))
   // Couleur de la maison au repos selon le taskīn, à 28 % d'opacité.
   val houseColor = cell.restElement?.let { extColors.forElement(it).copy(alpha = 0.28f) }
     ?: MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)

@@ -64,6 +64,7 @@ import com.example.data.AlRamlDatabase
 import com.example.data.FigureEncyclopediaDatabase
 import com.example.data.FigureEncyclopediaRepository
 import com.example.data.SavedThemeRepository
+import com.example.geomancy.DoctrineId
 import com.example.geomancy.GeomanticFigure
 import com.example.geomancy.PredictiveCalibrationEngine
 import com.example.ui.GeomancyViewModel
@@ -152,6 +153,12 @@ fun AlRamlApp() {
     viewModel.updateDisableRamlAtForbiddenTimes(forbidDefault)
     viewModel.updateDisableRamlAtDiscouragedTimes(discourageDefault)
     viewModel.setCompletedCourseModules(completedModules.toSet())
+    prefs.getString("element_doctrine", null)?.let { name ->
+      runCatching { viewModel.updateElementDoctrine(DoctrineId.valueOf(name)) }
+    }
+    prefs.getString("motion_doctrine", null)?.let { name ->
+      runCatching { viewModel.updateMotionDoctrine(DoctrineId.valueOf(name)) }
+    }
     viewModel.refreshRamlTiming()
     if (!prefs.getBoolean("seeded_nov18_draws_v1", false)) {
       viewModel.seedNov18ConsultationArchives()
@@ -467,6 +474,27 @@ fun AlRamlApp() {
               onOpenFigureDetail = { sheetFigure = it },
               taskinType = uiState.taskinType,
               onTaskinChange = viewModel::updateTaskinType,
+              elementDoctrine = uiState.elementDoctrine,
+              motionDoctrine = uiState.motionDoctrine,
+              onCycleElementDoctrine = {
+                val next = DoctrineId.entries.filter { id ->
+                  id in setOf(
+                    DoctrineId.ELEMENT_FIRST_TWO, DoctrineId.ELEMENT_EXTREMES, DoctrineId.ENCYCLOPEDIA_ELEMENT,
+                  )
+                }.let { options -> options[(options.indexOf(uiState.elementDoctrine) + 1) % options.size] }
+                prefs.edit().putString("element_doctrine", next.name).apply()
+                viewModel.updateElementDoctrine(next)
+              },
+              onCycleMotionDoctrine = {
+                val next = DoctrineId.entries.filter { id ->
+                  id in setOf(
+                    DoctrineId.MOTION_EXTREMES, DoctrineId.MOTION_QABD,
+                    DoctrineId.MOTION_PALINDROME, DoctrineId.ENCYCLOPEDIA_MOTION,
+                  )
+                }.let { options -> options[(options.indexOf(uiState.motionDoctrine) + 1) % options.size] }
+                prefs.edit().putString("motion_doctrine", next.name).apply()
+                viewModel.updateMotionDoctrine(next)
+              },
             )
           }
 
@@ -579,6 +607,16 @@ fun AlRamlApp() {
                 navigateToTab(ROUTE_GUIDE)
               },
               onOpenArchives = { navigateToTab(ROUTE_SAVED) },
+              elementDoctrine = uiState.elementDoctrine,
+              motionDoctrine = uiState.motionDoctrine,
+              onSelectElementDoctrine = { doctrine ->
+                prefs.edit().putString("element_doctrine", doctrine.name).apply()
+                viewModel.updateElementDoctrine(doctrine)
+              },
+              onSelectMotionDoctrine = { doctrine ->
+                prefs.edit().putString("motion_doctrine", doctrine.name).apply()
+                viewModel.updateMotionDoctrine(doctrine)
+              },
             )
           }
         }

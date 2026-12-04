@@ -99,6 +99,8 @@ class NavigationDrawerAndSettingsTest {
       }
     }
 
+    composeRule.onNodeWithTag("settings_screen_list")
+      .performScrollToNode(hasTestTag("settings_timing_card"))
     composeRule.onNodeWithTag("settings_forbidden_switch").assertIsOn().performClick()
     assertEquals(false, forbiddenToggled)
 
@@ -112,5 +114,10 @@ class NavigationDrawerAndSettingsTest {
       .performScrollToNode(hasTestTag("settings_calibration_card"))
     composeRule.onNodeWithTag("settings_calibration_switch").assertIsOff().performClick()
     assertEquals(true, calibrationToggled)
+
+    composeRule.onNodeWithTag("settings_screen_list")
+      .performScrollToNode(hasTestTag("settings_doctrines_card"))
+    composeRule.onNodeWithTag("settings_element_doctrine_ELEMENT_FIRST_TWO").assertIsDisplayed()
+    composeRule.onNodeWithTag("settings_motion_doctrine_MOTION_PALINDROME").assertIsDisplayed()
   }
 }

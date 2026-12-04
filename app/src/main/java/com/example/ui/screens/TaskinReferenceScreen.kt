@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import com.example.geomancy.AlTourabHouses
 import com.example.geomancy.AlTourabTaskins
 import com.example.geomancy.GeomanticFigure
+import com.example.geomancy.GeomancyDoctrines
 import com.example.geomancy.TaskinType
 import com.example.ui.components.TakhtChartCell
 import com.example.ui.components.TakhtChartLayout
@@ -57,6 +58,31 @@ fun TaskinReferenceScreen(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
+        }
+      }
+    }
+
+    item {
+      LiquidGlassCard(
+        modifier = Modifier.fillMaxWidth().testTag("doctrines_reference_card"),
+      ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+          Text(
+            text = "Doctrines de classement des figures",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary,
+          )
+          GeomancyDoctrines.all.forEach { doctrine ->
+            val defaut = doctrine.id == GeomancyDoctrines.defaultElementDoctrine.id ||
+              doctrine.id == GeomancyDoctrines.defaultMotionDoctrine.id
+            Text(
+              text = "${doctrine.name} [${doctrine.reliability}]${if (defaut) " · défaut" else ""}\n" +
+                "${doctrine.description}\nSource : ${doctrine.source}",
+              style = MaterialTheme.typography.labelSmall,
+              color = MaterialTheme.colorScheme.onSurface,
+            )
+          }
         }
       }
     }

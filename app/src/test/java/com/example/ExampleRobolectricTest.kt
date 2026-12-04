@@ -196,6 +196,9 @@ class ExampleRobolectricTest {
       }
     }
 
+    composeRule.onNodeWithTag("doctrine_element_quick").assertIsDisplayed()
+    composeRule.onNodeWithTag("doctrine_motion_quick").assertIsDisplayed()
+
     composeRule.onNodeWithTag("takht_screen_list")
       .performScrollToNode(hasTestTag("takht_shield_layout"))
     composeRule.onNodeWithTag("takht_shield_layout").assertIsDisplayed()

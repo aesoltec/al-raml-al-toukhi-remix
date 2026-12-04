@@ -61,6 +61,8 @@ import com.example.geomancy.AlTourabFigures
 import com.example.geomancy.AlTourabHouses
 import com.example.geomancy.AlTourabTaskins
 import com.example.geomancy.CardIntensityLevel
+import com.example.geomancy.DoctrineId
+import com.example.geomancy.GeomancyDoctrines
 import com.example.geomancy.ChartHouse
 import com.example.geomancy.Element
 import com.example.geomancy.GeomanticFigure
@@ -111,6 +113,10 @@ fun TakhtScreen(
   onOpenFigureDetail: (GeomanticFigure) -> Unit,
   taskinType: TaskinType = TaskinType.ZANATI,
   onTaskinChange: (TaskinType) -> Unit = { },
+  elementDoctrine: DoctrineId = GeomancyDoctrines.defaultElementDoctrine.id,
+  motionDoctrine: DoctrineId = GeomancyDoctrines.defaultMotionDoctrine.id,
+  onCycleElementDoctrine: () -> Unit = {},
+  onCycleMotionDoctrine: () -> Unit = {},
   modifier: Modifier = Modifier,
 ) {
   if (reading == null) {
@@ -131,11 +137,20 @@ fun TakhtScreen(
     ) {
       // Choix du taskīn et thème au repos correspondant
       item {
-        TaskinSelector(taskinType = taskinType, onTaskinChange = onTaskinChange)
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+          TaskinSelector(taskinType = taskinType, onTaskinChange = onTaskinChange)
+          DoctrineQuickRow(
+            elementDoctrine = elementDoctrine,
+            motionDoctrine = motionDoctrine,
+            onCycleElementDoctrine = onCycleElementDoctrine,
+            onCycleMotionDoctrine = onCycleMotionDoctrine,
+          )
+        }
       }
       item {
         RestThemeSection(
           taskinType = taskinType,
+          elementDoctrine = elementDoctrine,
           onOpenFigureDetail = onOpenFigureDetail,
         )
       }
@@ -632,6 +647,7 @@ fun TakhtScreen(
           reading = reading,
           inspectedHouseNumber = inspectedHouseNumber,
           taskinType = taskinType,
+          elementDoctrine = elementDoctrine,
           onInspectHouse = onInspectHouse,
         )
       }
@@ -878,6 +894,7 @@ private fun TakhtTableauCard(
   reading: TakhtReading,
   inspectedHouseNumber: Int,
   taskinType: TaskinType,
+  elementDoctrine: DoctrineId,
   onInspectHouse: (Int) -> Unit,
 ) {
   val reference = AlTourabTaskins.references.getValue(taskinType)
@@ -889,7 +906,10 @@ private fun TakhtTableauCard(
         figure = house.figure,
         arabicHouseName = house.info.arabicName,
         restHouseNumber = AlTourabTaskins.restHouseFor(house.figure.id, taskinType),
-        restElement = AlTourabTaskins.restElementalClassFor(number, taskinType),
+        restElement = GeomancyDoctrines.elementFor(
+          AlTourabFigures.findById(AlTourabTaskins.figureFor(number, taskinType)),
+          elementDoctrine,
+        ),
         isSelected = number == inspectedHouseNumber,
       )
     }
@@ -930,6 +950,7 @@ private fun TakhtTableauCard(
       TakhtChartLayout(
         cells = cells,
         onHouseClick = onInspectHouse,
+        elementDoctrine = elementDoctrine,
         testTagPrefix = "takht",
       )
       Text(
@@ -1499,6 +1520,7 @@ private fun AlQawlInsightsCard(
 @Composable
 private fun RestThemeSection(
   taskinType: TaskinType,
+  elementDoctrine: DoctrineId,
   onOpenFigureDetail: (GeomanticFigure) -> Unit,
 ) {
   val reference = AlTourabTaskins.references.getValue(taskinType)
@@ -1508,7 +1530,7 @@ private fun RestThemeSection(
         houseNumber = rest.houseNumber,
         figure = rest.figure,
         arabicHouseName = AlTourabHouses.findByNumber(rest.houseNumber).arabicName,
-        restElement = rest.figure.elementalClass,
+        restElement = GeomancyDoctrines.elementFor(rest.figure, elementDoctrine),
       )
     }
   }
@@ -1535,9 +1557,46 @@ private fun RestThemeSection(
         onHouseClick = { number ->
           onOpenFigureDetail(AlTourabFigures.findById(AlTourabTaskins.figureFor(number, taskinType)))
         },
+        elementDoctrine = elementDoctrine,
         testTagPrefix = "rest",
       )
     }
+  }
+}
+
+/** Accès rapide aux doctrines ; le réglage complet se fait dans les Paramètres. */
+@Composable
+private fun DoctrineQuickRow(
+  elementDoctrine: DoctrineId,
+  motionDoctrine: DoctrineId,
+  onCycleElementDoctrine: () -> Unit,
+  onCycleMotionDoctrine: () -> Unit,
+) {
+  Row(
+    modifier = Modifier
+      .fillMaxWidth()
+      .padding(horizontal = 16.dp)
+      .horizontalScroll(rememberScrollState()),
+    horizontalArrangement = Arrangement.spacedBy(8.dp),
+  ) {
+    FilterChip(
+      selected = true,
+      onClick = onCycleElementDoctrine,
+      label = {
+        val d = GeomancyDoctrines.find(elementDoctrine)
+        Text("Élément : ${d.name} [${d.reliability}]")
+      },
+      modifier = Modifier.testTag("doctrine_element_quick"),
+    )
+    FilterChip(
+      selected = true,
+      onClick = onCycleMotionDoctrine,
+      label = {
+        val d = GeomancyDoctrines.find(motionDoctrine)
+        Text("Mouvement : ${d.name} [${d.reliability}]")
+      },
+      modifier = Modifier.testTag("doctrine_motion_quick"),
+    )
   }
 }
 

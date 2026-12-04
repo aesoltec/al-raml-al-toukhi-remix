@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,6 +28,7 @@ import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Scoreboard
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.WarningAmber
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -42,7 +45,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.geomancy.DoctrineId
 import com.example.geomancy.GeomancyCoursesCatalog
+import com.example.geomancy.GeomancyDoctrines
 import com.example.geomancy.RamlTimeStatus
 import com.example.ui.GeomancyUiState
 import com.example.ui.components.SectionHeaderCard
@@ -63,6 +68,10 @@ fun SettingsScreen(
   onToggleCalibrationEnabled: (Boolean) -> Unit,
   onOpenCourses: () -> Unit,
   onOpenArchives: () -> Unit,
+  elementDoctrine: DoctrineId = GeomancyDoctrines.defaultElementDoctrine.id,
+  motionDoctrine: DoctrineId = GeomancyDoctrines.defaultMotionDoctrine.id,
+  onSelectElementDoctrine: (DoctrineId) -> Unit = {},
+  onSelectMotionDoctrine: (DoctrineId) -> Unit = {},
   modifier: Modifier = Modifier,
 ) {
   val extColors = AlRamlColors.extended
@@ -94,6 +103,64 @@ fun SettingsScreen(
           arabicSubtitle = "الإعدادات والضوابط",
           body = stringResource(R.string.settings_desc),
         )
+      }
+
+      // 0. Doctrines de classement (toutes conservées, même contradictoires)
+      item {
+        LiquidGlassCard(
+          modifier = Modifier.fillMaxWidth().testTag("settings_doctrines_card"),
+          shape = RoundedCornerShape(18.dp),
+        ) {
+          Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+              text = "Doctrines de classement des figures",
+              style = MaterialTheme.typography.titleSmall,
+              color = MaterialTheme.colorScheme.primary,
+            )
+            Text(
+              text = "Toutes les méthodes des livres sont conservées. Celle la plus citée est active par défaut.",
+              style = MaterialTheme.typography.labelSmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(text = "Élément des figures", style = MaterialTheme.typography.labelMedium)
+            Row(
+              modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+              horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+              GeomancyDoctrines.all.filter { doctrine ->
+                doctrine.id in setOf(
+                  DoctrineId.ELEMENT_FIRST_TWO, DoctrineId.ELEMENT_EXTREMES, DoctrineId.ENCYCLOPEDIA_ELEMENT,
+                )
+              }.forEach { doctrine ->
+                FilterChip(
+                  selected = elementDoctrine == doctrine.id,
+                  onClick = { onSelectElementDoctrine(doctrine.id) },
+                  label = { Text("${doctrine.name} [${doctrine.reliability}]") },
+                  modifier = Modifier.testTag("settings_element_doctrine_${doctrine.id}"),
+                )
+              }
+            }
+            Text(text = "Mouvement des figures", style = MaterialTheme.typography.labelMedium)
+            Row(
+              modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+              horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+              GeomancyDoctrines.all.filter { doctrine ->
+                doctrine.id in setOf(
+                  DoctrineId.MOTION_EXTREMES, DoctrineId.MOTION_QABD,
+                  DoctrineId.MOTION_PALINDROME, DoctrineId.ENCYCLOPEDIA_MOTION,
+                )
+              }.forEach { doctrine ->
+                FilterChip(
+                  selected = motionDoctrine == doctrine.id,
+                  onClick = { onSelectMotionDoctrine(doctrine.id) },
+                  label = { Text("${doctrine.name} [${doctrine.reliability}]") },
+                  modifier = Modifier.testTag("settings_motion_doctrine_${doctrine.id}"),
+                )
+              }
+            }
+          }
+        }
       }
 
       // 1. Protection horaire du Raml

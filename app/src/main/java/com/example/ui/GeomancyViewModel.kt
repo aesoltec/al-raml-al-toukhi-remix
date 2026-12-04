@@ -23,6 +23,8 @@ import com.example.geomancy.Element
 import com.example.geomancy.FigureWeightTable
 import com.example.geomancy.FortunePolarity
 import com.example.geomancy.GeomancyCoursesCatalog
+import com.example.geomancy.DoctrineId
+import com.example.geomancy.GeomancyDoctrines
 import com.example.geomancy.GeomanticFigure
 import com.example.geomancy.MatchOutcome
 import com.example.geomancy.MatchOutcomeParser
@@ -139,6 +141,8 @@ data class GeomancyUiState(
   val activeLeagueCategory: String = "",
   val inspectedHouseNumber: Int = 15,
   val taskinType: TaskinType = TaskinType.ZANATI,
+  val elementDoctrine: DoctrineId = GeomancyDoctrines.defaultElementDoctrine.id,
+  val motionDoctrine: DoctrineId = GeomancyDoctrines.defaultMotionDoctrine.id,
   val figureSearchQuery: String = "",
   val figureElementFilter: Element? = null,
   val figurePolarityFilter: FortunePolarity? = null,
@@ -1122,6 +1126,14 @@ class GeomancyViewModel(
 
   fun updateTaskinType(taskinType: TaskinType) {
     _uiState.update { it.copy(taskinType = taskinType) }
+  }
+
+  fun updateElementDoctrine(doctrine: DoctrineId) {
+    _uiState.update { it.copy(elementDoctrine = doctrine) }
+  }
+
+  fun updateMotionDoctrine(doctrine: DoctrineId) {
+    _uiState.update { it.copy(motionDoctrine = doctrine) }
   }
 
   fun inspectHouse(houseNumber: Int) {
