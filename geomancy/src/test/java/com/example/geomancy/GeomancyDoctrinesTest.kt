@@ -28,6 +28,14 @@ class GeomancyDoctrinesTest {
   }
 
   @Test
+  fun `al fulk last four figures of the huruf taskin are the fixed ones`() {
+    val lastFour = AlTourabTaskins.allFiguresFor(TaskinType.ALURUF).takeLast(4)
+      .map { AlTourabFigures.findById(it).code }.toSet()
+    assertEquals(setOf("2222", "1221", "2112", "1111"), lastFour)
+    assertEquals('A', GeomancyDoctrines.find(DoctrineId.MOTION_PALINDROME).reliability)
+  }
+
+  @Test
   fun `al qawl extremes doctrine matches the four figure table`() {
     fun group(motion: FigureMotion) = AlTourabFigures.all.filter {
       GeomancyDoctrines.motionFor(it, DoctrineId.MOTION_EXTREMES) == motion

@@ -80,11 +80,11 @@ object GeomancyDoctrines {
       Doctrine(
         id = DoctrineId.MOTION_PALINDROME,
         name = "Figures fixes palindrome",
-        arabicName = "الأشكال الثابتة المنعكسة",
-        source = "Règle attribuée à d'autres savants (1221, 2112, 1111, 2222) ; non retrouvée dans les livres exploités",
-        reliability = 'C',
-        description = "Seules les 4 figures palindromes (1221, 2112, 1111, 2222) sont Fixes ; les autres sont classées Sortante/Entrante/Mobile par les rangs extrêmes.",
-        sourceCount = 0,
+        arabicName = "الأشكال الثوابت الأربعة",
+        source = "Al-Fulk al-Mashḥūn, p. 37 imprimée (PDF 39), باب تسكين الحروف : « الأشكال الأربعة الأواخر هي الأشكال الثوابت » — soit م/الجماعة 2222, ن/العقلة 1221, س/الاجتماع 2112, ع/الطريق 1111",
+        reliability = 'A',
+        description = "Seules les 4 figures inchangées par renversement (1221, 2112, 1111, 2222) sont Fixes ; les autres suivent les rangs extrêmes. Contredit par Al-Qawl pp. 14 et 31, qui classe 1221 et 1111 comme Mobile.",
+        sourceCount = 1,
       ),
       Doctrine(
         id = DoctrineId.ENCYCLOPEDIA_ELEMENT,
