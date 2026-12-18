@@ -1,5 +1,8 @@
 package com.example.ui.components
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -125,15 +128,19 @@ private fun TakhtHouseCell(
   val houseColor = cell.restElement?.let { extColors.forElement(it).copy(alpha = 0.28f) }
     ?: MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
 
-  Surface(
-    modifier = modifier.clickable(onClick = onClick),
-    shape = RoundedCornerShape(if (compact) 8.dp else 12.dp),
-    color = houseColor,
-    border = BorderStroke(
-      width = if (cell.isSelected) 1.5.dp else 0.9.dp,
-      color = if (cell.isSelected) MaterialTheme.colorScheme.primary else figureColor.copy(alpha = 0.55f),
-    ),
+  AnimatedVisibility(
+    visible = true,
+    enter = fadeIn(animationSpec = tween(250 + (cell.houseNumber * 25))),
   ) {
+    Surface(
+      modifier = modifier.clickable(onClick = onClick),
+      shape = RoundedCornerShape(if (compact) 8.dp else 12.dp),
+      color = houseColor,
+      border = BorderStroke(
+        width = if (cell.isSelected) 1.5.dp else 0.9.dp,
+        color = if (cell.isSelected) MaterialTheme.colorScheme.primary else figureColor.copy(alpha = 0.55f),
+      ),
+    ) {
     Column(
       modifier = Modifier.padding(horizontal = 2.dp, vertical = if (compact) 4.dp else 6.dp),
       horizontalAlignment = Alignment.CenterHorizontally,
@@ -186,4 +193,5 @@ private fun TakhtHouseCell(
       )
     }
   }
+}
 }

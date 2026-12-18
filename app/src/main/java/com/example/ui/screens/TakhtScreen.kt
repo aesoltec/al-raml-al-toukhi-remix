@@ -1545,12 +1545,13 @@ private fun RestThemeSection(
       )
       Text(
         text = if (reference.source.isEmpty()) {
-          "Grille non confirmée — valeur neutre en attendant la source manuscrite."
+          "Livre et page : source non trouvée (grille neutre)"
         } else {
-          "Source : ${reference.source}"
+          "Livre et page : ${reference.source}"
         },
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.testTag("rest_theme_source"),
       )
       TakhtChartLayout(
         cells = cells,

@@ -90,3 +90,20 @@ data class CourseBook(
   val overview: String,
   val modules: List<CourseModule>,
 )
+
+/**
+ * Domaine doctrinal d'un cours : ce que le livre enseigne concrètement
+ * (consultation, taskîna, shacla, interprétation, ḍamīr, figures, maisons...).
+ */
+enum class CourseDomain(val label: String, val arabicLabel: String) {
+  CONSULTATION("Consultation", "الاستشارة"),
+  TASKINA("Taskîna / grilles", "التسكين"),
+  SHAKLA("Shacla / figures", "الشاكلة"),
+  INTERPRETATION("Interprétation", "التعبير"),
+  DAMIR("Détermination du ḍamīr", "الضمير"),
+  FIGURES("Cours sur les figures", "الأشكال"),
+  HOUSES("Cours sur les maisons", "البيوت"),
+  RITUAL("Rituel et initiation", "الطقوس"),
+  ARITHMETIC("Arithmétique et vérification", "الحساب"),
+  HISTORY("Histoire et anthropologie", "التاريخ"),
+}

@@ -20,6 +20,7 @@ import androidx.compose.material.icons.rounded.Bookmarks
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.HistoryEdu
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.NightsStay
 import androidx.compose.material.icons.rounded.Settings
@@ -59,6 +60,12 @@ fun AppDrawerSheet(
   onNavigateToExercises: () -> Unit,
   onNavigateToGuideTab: (Int) -> Unit,
   onNavigateToTaskins: () -> Unit,
+  onNavigateToSakira: () -> Unit,
+  onNavigateToShaklas: () -> Unit,
+  onNavigateToElements: () -> Unit,
+  onNavigateToGlossary: () -> Unit,
+  onNavigateToQuiz: () -> Unit,
+  onNavigateToLearning: () -> Unit,
   onNavigateToSettings: () -> Unit,
   onCloseDrawer: () -> Unit,
   modifier: Modifier = Modifier,
@@ -217,6 +224,60 @@ fun AppDrawerSheet(
         icon = { Icon(Icons.Rounded.GridView, contentDescription = null) },
         modifier =
           Modifier.padding(NavigationDrawerItemDefaults.ItemPadding).testTag("drawer_taskins_item"),
+      )
+
+      NavigationDrawerItem(
+        label = { Text("Sakira — Signe qui parle") },
+        selected = currentRoute == "sakira",
+        onClick = onNavigateToSakira,
+        icon = { Icon(Icons.Rounded.AutoAwesome, contentDescription = null) },
+        modifier =
+          Modifier.padding(NavigationDrawerItemDefaults.ItemPadding).testTag("drawer_sakira_item"),
+      )
+
+      NavigationDrawerItem(
+        label = { Text("Shaklas — Filles & Finale") },
+        selected = currentRoute == "shaklas",
+        onClick = onNavigateToShaklas,
+        icon = { Icon(Icons.Rounded.AutoAwesome, contentDescription = null) },
+        modifier =
+          Modifier.padding(NavigationDrawerItemDefaults.ItemPadding).testTag("drawer_shaklas_item"),
+      )
+
+      NavigationDrawerItem(
+        label = { Text("Éléments des Maisons") },
+        selected = currentRoute == "elements",
+        onClick = onNavigateToElements,
+        icon = { Icon(Icons.Rounded.Info, contentDescription = null) },
+        modifier =
+          Modifier.padding(NavigationDrawerItemDefaults.ItemPadding).testTag("drawer_elements_item"),
+      )
+
+      NavigationDrawerItem(
+        label = { Text("Glossaire") },
+        selected = currentRoute == "glossary",
+        onClick = onNavigateToGlossary,
+        icon = { Icon(Icons.Rounded.Bookmarks, contentDescription = null) },
+        modifier =
+          Modifier.padding(NavigationDrawerItemDefaults.ItemPadding).testTag("drawer_glossary_item"),
+      )
+
+      NavigationDrawerItem(
+        label = { Text("Quiz Figures") },
+        selected = currentRoute == "quiz",
+        onClick = onNavigateToQuiz,
+        icon = { Icon(Icons.Rounded.Edit, contentDescription = null) },
+        modifier =
+          Modifier.padding(NavigationDrawerItemDefaults.ItemPadding).testTag("drawer_quiz_item"),
+      )
+
+      NavigationDrawerItem(
+        label = { Text("Apprentissage guidé") },
+        selected = currentRoute == "learning",
+        onClick = onNavigateToLearning,
+        icon = { Icon(Icons.Rounded.AutoAwesome, contentDescription = null) },
+        modifier =
+          Modifier.padding(NavigationDrawerItemDefaults.ItemPadding).testTag("drawer_learning_item"),
       )
 
       HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))

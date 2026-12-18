@@ -13,6 +13,7 @@ data class ThemeExample(
   val sentence: String,
   val interpretation: String,
   val remedy: String,
+  val sourceRef: String = "",
 )
 
 object ThemeExamplesData {

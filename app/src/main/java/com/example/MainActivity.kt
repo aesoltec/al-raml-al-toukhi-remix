@@ -80,7 +80,14 @@ import com.example.ui.screens.ExercisesScreen
 import com.example.ui.screens.SavedThemesScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.screens.TakhtScreen
+import com.example.ui.screens.ElementsPanelScreen
+import com.example.ui.screens.GlossaryScreen
+import com.example.ui.screens.LearningPathScreen
+import com.example.ui.screens.QuizScreen
+import com.example.ui.screens.SakiraCalculatorScreen
+import com.example.ui.screens.ShaklasCalculatorScreen
 import com.example.ui.screens.TaskinReferenceScreen
+import com.example.ui.screens.ThemeDetailScreen
 import com.example.ui.theme.AlRamlTheme
 import com.example.ui.theme.SandDuneBackdrop
 import kotlinx.coroutines.launch
@@ -94,6 +101,13 @@ const val ROUTE_LESSONS = "lessons"
 const val ROUTE_EXERCISES = "exercises"
 const val ROUTE_SETTINGS = "settings"
 const val ROUTE_TASKINS = "taskins"
+const val ROUTE_SAKIRA = "sakira"
+const val ROUTE_SHAKLAS = "shaklas"
+const val ROUTE_ELEMENTS = "elements"
+const val ROUTE_GLOSSARY = "glossary"
+const val ROUTE_QUIZ = "quiz"
+const val ROUTE_LEARNING = "learning"
+const val ROUTE_THEME_DETAIL = "theme_detail"
 
 private data class NavTab(
   val route: String,
@@ -211,7 +225,9 @@ fun AlRamlApp() {
   val isSecondaryRouteActive =
     currentDestination?.hierarchy?.any {
       it.route == ROUTE_FIGURES || it.route == ROUTE_GUIDE || it.route == ROUTE_SETTINGS ||
-        it.route == ROUTE_LESSONS || it.route == ROUTE_EXERCISES || it.route == ROUTE_TASKINS
+        it.route == ROUTE_LESSONS || it.route == ROUTE_EXERCISES || it.route == ROUTE_TASKINS ||
+      it.route == ROUTE_SAKIRA || it.route == ROUTE_SHAKLAS || it.route == ROUTE_ELEMENTS ||
+      it.route == ROUTE_GLOSSARY || it.route == ROUTE_QUIZ || it.route == ROUTE_LEARNING
     } == true
 
   ModalNavigationDrawer(
@@ -252,6 +268,30 @@ fun AlRamlApp() {
         onNavigateToTaskins = {
           coroutineScope.launch { drawerState.close() }
           navigateToTab(ROUTE_TASKINS)
+        },
+        onNavigateToSakira = {
+          coroutineScope.launch { drawerState.close() }
+          navigateToTab(ROUTE_SAKIRA)
+        },
+        onNavigateToShaklas = {
+          coroutineScope.launch { drawerState.close() }
+          navigateToTab(ROUTE_SHAKLAS)
+        },
+        onNavigateToElements = {
+          coroutineScope.launch { drawerState.close() }
+          navigateToTab(ROUTE_ELEMENTS)
+        },
+        onNavigateToGlossary = {
+          coroutineScope.launch { drawerState.close() }
+          navigateToTab(ROUTE_GLOSSARY)
+        },
+        onNavigateToQuiz = {
+          coroutineScope.launch { drawerState.close() }
+          navigateToTab(ROUTE_QUIZ)
+        },
+        onNavigateToLearning = {
+          coroutineScope.launch { drawerState.close() }
+          navigateToTab(ROUTE_LEARNING)
         },
         onNavigateToSettings = {
           coroutineScope.launch { drawerState.close() }
@@ -507,7 +547,7 @@ fun AlRamlApp() {
               isCalibrationEnabled = isCalibrationEnabled,
               onOpenTheme = { entity ->
                 viewModel.loadSavedTheme(entity)
-                navigateToTab(ROUTE_TAKHT)
+                navigateToTab(ROUTE_THEME_DETAIL)
               },
               onUpdateContextWithCards = { id, title, notes, outcome, score, league, yellowCards, redCards ->
                 viewModel.updateSavedThemeContext(
@@ -535,6 +575,17 @@ fun AlRamlApp() {
                 viewModel.suggestedArchiveExportFileName(entity, catName, format)
               },
               onGoToCast = { navigateToTab(ROUTE_CAST) },
+            )
+          }
+
+          composable(ROUTE_THEME_DETAIL) {
+            ThemeDetailScreen(
+              theme = viewModel.currentSavedTheme,
+              reading = uiState.currentReading,
+              elementDoctrine = uiState.elementDoctrine,
+              onOpenFigureDetail = { sheetFigure = it },
+              onGoToCast = { navigateToTab(ROUTE_CAST) },
+              onEditTheme = { },
             )
           }
 
@@ -581,6 +632,91 @@ fun AlRamlApp() {
           composable(ROUTE_TASKINS) {
             TaskinReferenceScreen(
               onOpenFigureDetail = { sheetFigure = it },
+            )
+          }
+
+          composable(ROUTE_SAKIRA) {
+            SakiraCalculatorScreen(
+              reading = uiState.currentReading,
+              elementDoctrine = uiState.elementDoctrine,
+              onOpenFigureDetail = { sheetFigure = it },
+              onGoToCast = { navigateToTab(ROUTE_CAST) },
+            )
+          }
+
+          composable(ROUTE_SHAKLAS) {
+            ShaklasCalculatorScreen(
+              reading = uiState.currentReading,
+              onOpenFigureDetail = { sheetFigure = it },
+              onGoToCast = { navigateToTab(ROUTE_CAST) },
+            )
+          }
+
+          composable(ROUTE_ELEMENTS) {
+            ElementsPanelScreen(
+              reading = uiState.currentReading,
+              elementDoctrine = uiState.elementDoctrine,
+              onOpenFigureDetail = { sheetFigure = it },
+              onGoToCast = { navigateToTab(ROUTE_CAST) },
+            )
+          }
+
+          composable(ROUTE_GLOSSARY) {
+            GlossaryScreen(
+              onOpenFigureDetail = { sheetFigure = it },
+              onGoToCast = { navigateToTab(ROUTE_CAST) },
+            )
+          }
+
+          composable(ROUTE_QUIZ) {
+            QuizScreen(
+              onOpenFigureDetail = { sheetFigure = it },
+              onGoToCast = { navigateToTab(ROUTE_CAST) },
+            )
+          }
+
+          composable(ROUTE_LEARNING) {
+            LearningPathScreen(
+              onOpenFigureDetail = { sheetFigure = it },
+              onGoToCast = { navigateToTab(ROUTE_CAST) },
+            )
+          }
+
+          composable(ROUTE_SHAKLAS) {
+            ShaklasCalculatorScreen(
+              reading = uiState.currentReading,
+              onOpenFigureDetail = { sheetFigure = it },
+              onGoToCast = { navigateToTab(ROUTE_CAST) },
+            )
+          }
+
+          composable(ROUTE_ELEMENTS) {
+            ElementsPanelScreen(
+              reading = uiState.currentReading,
+              elementDoctrine = uiState.elementDoctrine,
+              onOpenFigureDetail = { sheetFigure = it },
+              onGoToCast = { navigateToTab(ROUTE_CAST) },
+            )
+          }
+
+          composable(ROUTE_GLOSSARY) {
+            GlossaryScreen(
+              onOpenFigureDetail = { sheetFigure = it },
+              onGoToCast = { navigateToTab(ROUTE_CAST) },
+            )
+          }
+
+          composable(ROUTE_QUIZ) {
+            QuizScreen(
+              onOpenFigureDetail = { sheetFigure = it },
+              onGoToCast = { navigateToTab(ROUTE_CAST) },
+            )
+          }
+
+          composable(ROUTE_LEARNING) {
+            LearningPathScreen(
+              onOpenFigureDetail = { sheetFigure = it },
+              onGoToCast = { navigateToTab(ROUTE_CAST) },
             )
           }
 

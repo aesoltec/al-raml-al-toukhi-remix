@@ -204,6 +204,15 @@ private fun ThemeExampleCard(example: ThemeExample) {
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
       )
+      Text(
+        text = if (example.sourceRef.isEmpty()) {
+          "Livre et page : exemple pédagogique du projet, sans référence imprimée."
+        } else {
+          "Livre et page : ${example.sourceRef}"
+        },
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+      )
       TakhtChartLayout(
         cells = cells,
         onHouseClick = {},

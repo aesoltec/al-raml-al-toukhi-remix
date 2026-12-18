@@ -427,6 +427,7 @@ private fun CourseBookSelectorCard(
   }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ActiveCourseBookCard(
   book: CourseBook,
@@ -467,6 +468,27 @@ private fun ActiveCourseBookCard(
         style = MaterialTheme.typography.titleSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
       )
+      FlowRow(
+        modifier = Modifier.fillMaxWidth().testTag("course_domains"),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+      ) {
+        GeomancyCoursesCatalog.domainsFor(book.id).forEach { domain ->
+          Surface(
+            shape = RoundedCornerShape(8.dp),
+            color = accentColor.copy(alpha = 0.14f),
+            border = BorderStroke(1.dp, accentColor.copy(alpha = 0.4f)),
+          ) {
+            Text(
+              text = domain.label,
+              style = MaterialTheme.typography.labelSmall,
+              fontWeight = FontWeight.SemiBold,
+              color = accentColor,
+              modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+            )
+          }
+        }
+      }
       Surface(
         shape = RoundedCornerShape(10.dp),
         color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),

@@ -120,9 +120,14 @@ fun TaskinReferenceScreen(
               color = reliabilityColor,
             )
             Text(
-              text = if (reference.source.isEmpty()) "Source non confirmée" else "Source : ${reference.source}",
+              text = if (reference.source.isEmpty()) {
+                "Livre et page : source non trouvée (grille neutre)"
+              } else {
+                "Livre et page : ${reference.source}"
+              },
               style = MaterialTheme.typography.labelSmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
+              modifier = Modifier.testTag("taskin_ref_source_${taskin.name}"),
             )
             if (reference.note.isNotEmpty()) {
               Text(
@@ -131,6 +136,14 @@ fun TaskinReferenceScreen(
                 color = MaterialTheme.colorScheme.onSurface,
               )
             }
+            Text(
+              text = AlTourabTaskins.restTheme(taskin).joinToString(" · ") { rest ->
+                "M${rest.houseNumber} ${MandingAliases.label(rest.figure)} (${rest.figure.code})"
+              },
+              style = MaterialTheme.typography.labelSmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+              modifier = Modifier.testTag("taskin_ref_houses_${taskin.name}"),
+            )
             if (taskin == TaskinType.ABDAAH || taskin == TaskinType.BAZDAA) {
               val rows = if (taskin == TaskinType.ABDAAH) {
                 TaskinWeighting.abdaTable()

@@ -104,4 +104,24 @@ class AlTourabTaskinsTest {
     assertTrue(reference.note.contains("Grille invalide"))
     assertTrue(TaskinType.AYQAGH !in AlTourabHouses.allTaskinTypes)
   }
+
+  @Test
+  fun `unconfirmed taskin grids tusi shushtari habashi fifth are documented as C with neutral grid`() {
+    val unconfirmed = listOf(TaskinType.TUSI, TaskinType.SHUSHTARI, TaskinType.HABASHI, TaskinType.FIFTH)
+    unconfirmed.forEach { taskin ->
+      val reference = AlTourabTaskins.references.getValue(taskin)
+      assertEquals("$taskin doit etre marque [C]", 'C', reference.reliability)
+      assertEquals(
+        "Grille $taskin doit etre neutre (1..16)",
+        (1..16).toList(),
+        AlTourabTaskins.allFiguresFor(taskin),
+      )
+      assertTrue(
+        "$taskin doit mentionner l'absence de source manuscrite",
+        reference.note.contains("non disponible") || reference.note.contains("absente"),
+      )
+      assertTrue("$taskin doit rester disponible avec un avertissement", taskin in AlTourabHouses.allTaskinTypes)
+      assertTrue("$taskin ne doit pas etre une grille confirmee", taskin !in AlTourabTaskins.confirmedTypes)
+    }
+  }
 }

@@ -50,4 +50,71 @@
     <string name="tab_courses">Cours</string>
     <string name="tab_timeline">Chronologie</string>
     <string name="tab_guide">Méthode</string>
+
+    <!-- Navigation secondaire -->
+    <string name="nav_sakira">Sakira</string>
+    <string name="nav_shaklas">Shaklas</string>
+    <string name="nav_elements">Éléments</string>
+    <string name="nav_glossary">Glossaire</string>
+    <string name="nav_quiz">Quiz Figures</string>
+
+    <!-- Sakira (p. 582-583) -->
+    <string name="sakira_title">Sakira — Signe qui parle</string>
+    <string name="sakira_subtitle">Procédé de Kaïtina : détection du signe qui parle à partir des maisons éligibles I, III, VII, VIII, IX, X, XI, XII, XIV, XV.</string>
+    <string name="sakira_speaking_sign">Signe qui parle</string>
+    <string name="sakira_speaking_sign_desc">Le signe issu des combinaisons de maisons, indiquant la tendance dominante de l’affaire.</string>
+    <string name="sakira_dominant_element">Élément dominant</string>
+    <string name="sakira_group_1_title">Groupe 1 — Foroba Sakira (commun)</string>
+    <string name="sakira_foroba_subtitle">Thèmes d’intérêt commun. Opération sur les figures des maisons XI, XV, III, VII.</string>
+    <string name="sakira_group_medium_title">Groupe %1$d — Sakira moyenne</string>
+    <string name="sakira_medium_subtitle">Regroupement par quatre maisons ; utilisation selon la question posée.</string>
+    <string name="sakira_group_secret_title">Groupe %1$d — Sakira secrète</string>
+    <string name="sakira_secret_note">Groupe secret : adversité, mort, complot et pouvoir.</string>
+    <string name="sakira_major_title">Sakira majeure</string>
+    <string name="sakira_major_subtitle">Groupement par paires des maisons éligibles.</string>
+    <string name="sakira_note_source">Source : Kaïtina, d’après Ez Zenati — pages 582-583 du corpus.</string>
+    <string name="sakira_note_method">Les opérations portent sur les figures qui occupent les maisons, non sur les maisons elles-mêmes.</string>
+    <string name="sakira_empty_title">Aucun thème à analyser</string>
+    <string name="sakira_empty_desc">Érige d’abord un Takht à 16 maisons sur l’écran Tirer, puis reviens ici pour calculer la Sakira.</string>
+    <string name="sakira_empty_hint">Va sur « Tirer » pour générer un thème, puis consulte la Sakira depuis le menu Plus.</string>
+
+    <!-- Éléments 16 maisons -->
+    <string name="elements_title">Éléments des 16 Maisons</string>
+    <string name="elements_subtitle">Vérification élémentaire par maison d’après Manbaʿ uṣūl ar-raml : élément de la maison au repos vs élément de la figure occupante.</string>
+    <string name="elements_summary_title">Répartition élémentaire du thème</string>
+    <string name="elements_note_source">Source : Manbaʿ uṣūl ar-raml — correspondance Feu/Air/Eau/Terre par maison.</string>
+    <string name="elements_empty_title">Aucun thème à vérifier</string>
+    <string name="elements_empty_desc">Érige d’abord un Takht à 16 maisons, puis consulte les éléments ici depuis le menu Plus.</string>
+
+    <!-- Shaklas -->
+    <string name="shaklas_title">Shaklas — Figures Filles &amp; Figure Finale</string>
+    <string name="shaklas_subtitle">Calcul des filles (M5–M8), nièces (M9–M12), témoins (M13–M14), Juge (M15) et figure finale F (M16).</string>
+    <string name="shaklas_mothers">Mères (M1–M4)</string>
+    <string name="shaklas_daughters">Filles (M5–M8)</string>
+    <string name="shaklas_nièces">Nièces (M9–M12)</string>
+    <string name="shaklas_witnesses">Témoins (M13–M14)</string>
+    <string name="shaklas_judge">Juge (M15)</string>
+    <string name="shaklas_final">Figure finale F (M16)</string>
+    <string name="shaklas_empty_title">Aucun Shakla à afficher</string>
+    <string name="shaklas_empty_desc">Érige d’abord un Takht à 16 maisons.</string>
+
+    <!-- Thème détaillé -->
+    <string name="theme_detail_empty_title">Aucun thème sélectionné</string>
+    <string name="theme_detail_empty_desc">Ouvrez un thème depuis « Thèmes enregistrés » pour en consulter le détail.</string>
+
+    <!-- Glossaire -->
+    <string name="glossary_title">Glossaire Géomancie Ouest-Africaine</string>
+    <string name="glossary_subtitle">Vocabulaire traditionnel : Tars, N’Toro, figures mères, témoins, juge, sacrifice, etc.</string>
+    <string name="glossary_empty">Aucune entrée de glossaire disponible.</string>
+    <string name="glossary_search">Rechercher un terme…</string>
+
+    <!-- Quiz -->
+    <string name="quiz_title">Quiz — Reconnaître les 16 Figures</string>
+    <string name="quiz_subtitle">Mode d’apprentissage guidé : identifie chaque figure géomantique par son tracé.</string>
+    <string name="quiz_question">Quelle est cette figure ?</string>
+    <string name="quiz_next">Suivante</string>
+    <string name="quiz_score">Score : %1$d / %2$d</string>
+    
+    <!-- Takht -->
+    <string name="takht_title">Takht — Tableau à 16 maisons</string>
 </resources>

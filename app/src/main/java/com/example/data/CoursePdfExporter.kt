@@ -20,7 +20,7 @@ import java.util.Locale
 
 /**
  * Générateur PDF multi-pages A4 (595 × 842 pts) pour exporter un livre sélectionné ou
- * l'intégralité des 7 traités et manuscrits (avec leçons traduites, formules,
+ * l'intégralité des cours et traités (avec leçons traduites, formules,
  * figures géomantiques dessinées et thèmes Takht à 16 maisons).
  *
  * Utilise nativement [android.graphics.pdf.PdfDocument] sur appareil Android, avec repli
@@ -81,7 +81,9 @@ object CoursePdfExporter {
       books = books,
       documentTitle = "Al-Raml Al-Toukhi — Cursus Complet en Français (${books.size} Traités)",
       documentSubtitle =
-        "Bulūgh al-Amal & Manbaʿ Uṣūl al-Raml (80 Leçons d'Al-Ṭūkhī), Al-Fulk al-Mashḥūn, Al-Qawl al-Jāmiʿ, Ḥāwī al-Akhbār, MS 2380 & MS 2405",
+        "Bulūgh al-Amal & Manbaʿ Uṣūl al-Raml (80 Leçons d'Al-Ṭūkhī), Al-Fulk al-Mashḥūn, Al-Qawl al-Jāmiʿ, " +
+          "Ḥāwī al-Akhbār, MS 2380, MS 2405, Fondements, Doctrines comparées, " +
+          "Traductions FR-Complet (Salernus, Aide, Kassibo, Jansen, Hébert, Shaklas & Taskîns, Sakira, Meade Layne)",
       outputStream = outputStream,
     )
   }

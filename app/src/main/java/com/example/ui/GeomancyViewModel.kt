@@ -255,6 +255,10 @@ class GeomancyViewModel(
       initialValue = emptyList(),
     )
 
+  private var _currentSavedTheme: SavedThemeEntity? = null
+  val currentSavedTheme: SavedThemeEntity?
+    get() = _currentSavedTheme
+
   val calibratedWeightsConfig: StateFlow<CalibratedWeightsEntity?> =
     repository.calibratedWeightsConfig.stateIn(
       scope = viewModelScope,
@@ -1059,6 +1063,7 @@ class GeomancyViewModel(
   ): String = ArchiveReportExporter.suggestedFileName(targetEntity, targetCategory, format)
 
   fun loadSavedTheme(entity: SavedThemeEntity) {
+    _currentSavedTheme = entity
     castSequence++
     val reconstructed = repository.reconstructReading(entity, activeWeightTable.value)
     val (outcome, score) =
