@@ -102,7 +102,7 @@ object SakiraCalculator {
         groupNumber = index + 1,
         houses = group,
         figures = figures,
-        sakiraType = SakiraType.MOYENNE,
+        sakiraType = if (index == 0) SakiraType.FOROBA else SakiraType.SECRETE,
         speakingSign = speaking,
         isSecret = index != 0, // groupe 1 = foroba (commun), groupes 2 et 3 = secret
       )
@@ -110,7 +110,6 @@ object SakiraCalculator {
 
     val forobaResult = mediumResults.firstOrNull { it.groupNumber == 1 }
     val secretResults = mediumResults.filter { it.isSecret }
-    val mediumNonForoba = mediumResults.filter { it.groupNumber != 1 }
 
     // Signe qui parle global : le signe le plus répété / dominant parmi les résultats
     val allSpeakingSigns =
@@ -127,7 +126,7 @@ object SakiraCalculator {
     return SakiraCalculation(
       reading = reading,
       majorResult = majorPairs.firstOrNull { it.speakingSign == speakingSign },
-      mediumResults = mediumNonForoba,
+      mediumResults = mediumResults,
       secretResults = secretResults,
       forobaResult = forobaResult,
       speakingSign = speakingSign,
@@ -139,7 +138,7 @@ object SakiraCalculator {
   fun interpret(result: SakiraGroupResult): String {
     val figuresText = result.figures.joinToString(" + ") { it.westAfricanName }
     val signText = result.speakingSign?.let { "→ ${it.westAfricanName} (${it.transliteration})" } ?: "indéterminé"
-    val houseText = result.houses.joinToString("M") { "M$it" }.removePrefix("M").replace(" ", " M")
+    val houseText = result.houses.joinToString(" · ") { "M$it" }
     val typeLabel = when (result.sakiraType) {
       SakiraType.MAJEURE -> "Sakira majeure (paires)"
       SakiraType.MOYENNE -> "Sakira moyenne (groupe de 4)"

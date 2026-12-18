@@ -156,14 +156,14 @@ fun LearningPathScreen(
         }
       }
 
-      val progress = (currentIndex + 1) / figures.size.toFloat()
+      val progress = if (figures.isEmpty()) 0f else (currentIndex + 1) / figures.size.toFloat()
       Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(8.dp),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
       ) {
         LinearProgressIndicator(
-          progress = progress,
+          progress = { progress },
           color = MaterialTheme.colorScheme.primary,
           modifier = Modifier.padding(horizontal = 4.dp).height(6.dp),
         )

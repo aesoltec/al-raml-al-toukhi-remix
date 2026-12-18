@@ -39,7 +39,7 @@ object CoursePdfExporter {
 
   fun suggestedPdfFileName(book: CourseBook?): String {
     if (book == null) {
-      return "al_raml_cours_complet_7_livres.pdf"
+      return "al_raml_cours_complet.pdf"
     }
     val slug =
       book.id

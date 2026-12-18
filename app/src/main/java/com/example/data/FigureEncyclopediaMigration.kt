@@ -13,10 +13,10 @@ import androidx.sqlite.db.SupportSQLiteDatabase
  * - isFavorite : Marque si la figure est un favori
  */
 val MIGRATION_1_2 = object : Migration(1, 2) {
-  override fun migrate(database: SupportSQLiteDatabase) {
-    database.execSQL("ALTER TABLE geomantic_figures ADD COLUMN simpleExplanation TEXT NOT NULL DEFAULT ''")
-    database.execSQL("ALTER TABLE geomantic_figures ADD COLUMN detailedDescription TEXT NOT NULL DEFAULT ''")
-    database.execSQL("ALTER TABLE geomantic_figures ADD COLUMN visualRepresentation TEXT NOT NULL DEFAULT ''")
-    database.execSQL("ALTER TABLE geomantic_figures ADD COLUMN isFavorite INTEGER NOT NULL DEFAULT 0")
+  override fun migrate(db: SupportSQLiteDatabase) {
+    db.execSQL("ALTER TABLE geomantic_figures ADD COLUMN simpleExplanation TEXT NOT NULL DEFAULT ''")
+    db.execSQL("ALTER TABLE geomantic_figures ADD COLUMN detailedDescription TEXT NOT NULL DEFAULT ''")
+    db.execSQL("ALTER TABLE geomantic_figures ADD COLUMN visualRepresentation TEXT NOT NULL DEFAULT ''")
+    db.execSQL("ALTER TABLE geomantic_figures ADD COLUMN isFavorite INTEGER NOT NULL DEFAULT 0")
   }
 }

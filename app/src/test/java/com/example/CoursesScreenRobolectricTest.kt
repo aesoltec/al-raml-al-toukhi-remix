@@ -172,6 +172,6 @@ class CoursesScreenRobolectricTest {
     assertTrue("Full curriculum PDF must be larger than single book", allBytes.size > toukhiBytes.size)
     assertTrue("Full PDF must contain PDF pages", allText.contains("/Type /Page"))
     assertEquals("al_raml_cours_book_1_toukhi.pdf", CoursePdfExporter.suggestedPdfFileName(toukhiBook))
-    assertEquals("al_raml_cours_complet_7_livres.pdf", CoursePdfExporter.suggestedPdfFileName(null))
+    assertEquals("al_raml_cours_complet.pdf", CoursePdfExporter.suggestedPdfFileName(null))
   }
 }

@@ -170,7 +170,8 @@ fun SakiraCalculatorScreen(
           }
         }
 
-        if (calc.speakingSign != null) {
+        val speakingSign = calc.speakingSign
+        if (speakingSign != null) {
           LiquidGlassCard(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
@@ -195,23 +196,23 @@ fun SakiraCalculatorScreen(
                 verticalAlignment = Alignment.CenterVertically,
               ) {
                 GeomanticFigureGlyph(
-                  figure = calc.speakingSign!!,
+                  figure = speakingSign,
                   size = 40.dp,
                   useElementColors = true,
-                  modifier = Modifier.clickable { onOpenFigureDetail(calc.speakingSign!!) },
+                  modifier = Modifier.clickable { onOpenFigureDetail(speakingSign) },
                 )
                 Text(
-                  text = "${calc.speakingSign!!.westAfricanName} (${calc.speakingSign!!.transliteration})",
+                  text = "${speakingSign.westAfricanName} (${speakingSign.transliteration})",
                   style = MaterialTheme.typography.titleMedium,
                   color = MaterialTheme.colorScheme.onSurface,
                 )
                 Spacer(modifier = Modifier.weight(1f))
                 ElementTag(
-                  element = calc.speakingSign!!.dominantElement,
+                  element = speakingSign.dominantElement,
                 )
               }
               Text(
-                text = calc.speakingSign!!.generalMeaning,
+                text = speakingSign.generalMeaning,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
@@ -219,7 +220,8 @@ fun SakiraCalculatorScreen(
           }
         }
 
-        if (calc.dominantElement != null) {
+        val dominantElement = calc.dominantElement
+        if (dominantElement != null) {
           LiquidGlassCard(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
@@ -235,9 +237,9 @@ fun SakiraCalculatorScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
               ) {
-                ElementTag(element = calc.dominantElement!!)
+                ElementTag(element = dominantElement)
                 Text(
-                  text = "${calc.dominantElement!!.englishName} — ${calc.dominantElement!!.quality} · ${calc.dominantElement!!.direction}",
+                  text = "${dominantElement.englishName} — ${dominantElement.quality} · ${dominantElement.direction}",
                   style = MaterialTheme.typography.bodyMedium,
                   color = MaterialTheme.colorScheme.onSurface,
                 )
